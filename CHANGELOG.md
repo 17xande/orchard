@@ -95,6 +95,8 @@ is missing or empty.
   device tree's corner radius, Xcode's screen masks) for all 21 iPhones and
   iPads with rounded corners or a notch; each one reaches the file once its
   Linux device tree is in orchard (the iPhone X now).
+- iPad Air (Wi-Fi): the two built-in microphones record. Checked with ALSA
+  in a RAM boot; recording from the desktop is untested. Tested by ricktav.
 
 ### Hardware
 
