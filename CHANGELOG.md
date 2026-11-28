@@ -17,6 +17,9 @@ is missing or empty.
 - iPad Air and iPad mini 2/3: Wi-Fi starts again after a stop in the same
   boot, so a Wi-Fi restart no longer leaves it off until a reboot. Tested by
   ricktav.
+- iPad Air and iPad mini 2/3: the GPU runs Vulkan compute shaders with
+  bitwise operations, shared memory and atomics, and draws its first
+  renders (a clear and a triangle) behind a developer switch. By ricktav.
 
 ### Install & launch
 
