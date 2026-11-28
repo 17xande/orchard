@@ -40,7 +40,7 @@ backlight = "working" # README.md, J72-PROGRESS.md: brightness changes confirmed
 gpu_desktop = "missing"
 touch = "working" # Orchard's apple_z2 J72 variant: 2,252 events in a 20 s hardware-check touch run, no apple-z2/SPI error (thisiscamk, 2026-11-22)
 buttons = "working" # README.md, J72-PROGRESS.md: Home button confirmed
-accelerometer = "untested" # apple-oscar on the M7 (UART4), as on the J71 where it works; same ADT wiring
+accelerometer = "working" # apple-oscar native IIO, identity mount matrix: 50/50 samples in each pose gave Home-right x=-47060, Home-left x=+50873, Home-bottom y=-66121 and Home-top y=+50549; no Oscar or UART fault; RAM boot, linux main 6e58c497, J72 2026-11-28
 gyroscope = "untested" # apple-oscar on the M7 (UART4); its axes are the accelerometer's on the iPad Air (Wi-Fi), J71 2026-11-27; not read on this board
 light_sensor = "untested" # CT819 at 0x39 on i2c0 or i2c3 (ADT als-i2c0/als-i2c3, probe-for-hardware) with tsl2583; uncalibrated lux, the ADT carries no LSCI; works on the J71; not yet run on this board
 touch_id = "none"
