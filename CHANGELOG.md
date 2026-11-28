@@ -9,6 +9,22 @@ releasing, rename that section to the version (`## [0.3.0] - YYYY-MM-DD`). The
 release workflow uses that section as the GitHub release notes and fails if it
 is missing or empty.
 
+## Unreleased
+
+### Devices
+
+- iPad Air: the built-in microphones record. Tested by ricktav.
+- iPad Air and iPad mini 2/3: Wi-Fi starts again after a stop in the same
+  boot, so a Wi-Fi restart no longer leaves it off until a reboot. Tested by
+  ricktav.
+
+### Install & launch
+
+- Faster startup: the startup image finds the root file system sooner and
+  unpacks faster; internal storage on A7 to A9 devices uses no I/O
+  scheduler; the battery is read every 30 s instead of every 10 s. By
+  tcballard.
+
 ## [0.3.12] - 2026-11-28
 
 ### Devices
