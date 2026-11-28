@@ -23,6 +23,11 @@ is missing or empty.
 
 ### Install & launch
 
+- The "Does my device work?" table lists every device `orchard install`
+  takes over once it finds it prepared: the iPad mini 1 (a Pico checkm8
+  stick or kDFU) and the iPhone XR and the other A12 devices (usbliter8),
+  not only those the Mac starts by checkm8 itself.
+
 - Faster startup: the startup image finds the root file system sooner and
   unpacks faster; internal storage on A7 to A9 devices uses no I/O
   scheduler; the battery is read every 30 s instead of every 10 s. By
