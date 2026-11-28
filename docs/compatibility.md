@@ -15,6 +15,7 @@ Every device Orchard installs on. ✅ works · ❌ doesn't work yet · – no su
 
 | Device | Chip | Installs | GPU | Touch | Wi-Fi | Bluetooth | Sound | Charges | Sleep | Rotation | Tested by |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| iPad mini 1 (Wi-Fi) | A5 | ✅ | ❌ | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | ❌ | ❌ | [shaynelegault](https://github.com/shaynelegault) |
 | iPad Air (Cellular) | A7 | ✅ | ❌ | ✅ | ✅ | 🤔 | ✅ | ✅ | 🤔 | 🤔 | [thisiscamk](https://github.com/thisiscamk) |
 | iPad Air (China) | A7 | 🤔 | ❌ | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | – |
 | iPad Air (Wi-Fi) | A7 | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [ricktav](https://github.com/ricktav) |
@@ -61,6 +62,16 @@ Every device Orchard installs on. ✅ works · ❌ doesn't work yet · – no su
 | iPhone 8 Plus (Global) | A11 | 🤔 | ❌ | ✅ | ✅ | ✅ | ❌ | ❌ | 🤔 | ✅ | [ryzensnyper](https://github.com/ryzensnyper) |
 | iPhone X (GSM) | A11 | ✅ | ❌ | ✅ | 🤔 | ❌ | ❌ | ❌ | 🤔 | ❌ | [edulmartins](https://github.com/edulmartins) |
 | iPhone X (Global) | A11 | 🤔 | ❌ | 🤔 | 🤔 | ❌ | ❌ | ❌ | 🤔 | ❌ | – |
+| iPad 8 (Cellular) | A12 | 🤔 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🤔 | ❌ | – |
+| iPad 8 (Wi-Fi) | A12 | 🤔 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🤔 | ❌ | – |
+| iPad Air 3 (Cellular) | A12 | 🤔 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🤔 | ❌ | – |
+| iPad Air 3 (Wi-Fi) | A12 | 🤔 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🤔 | ❌ | – |
+| iPad mini 5 (Cellular) | A12 | 🤔 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🤔 | ❌ | – |
+| iPad mini 5 (Wi-Fi) | A12 | 🤔 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🤔 | ❌ | – |
+| iPhone XR | A12 | ✅ | ❌ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | ❌ | [henrikklee](https://github.com/henrikklee) |
+| iPhone XS | A12 | 🤔 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🤔 | ❌ | – |
+| iPhone XS Max | A12 | 🤔 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🤔 | ❌ | – |
+| iPhone XS Max (China) | A12 | 🤔 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🤔 | ❌ | – |
 
 Not working on any device yet: Touch ID, cellular, cameras.
 
@@ -97,7 +108,7 @@ Which A9 do I have? iOS doesn't show it. In DFU mode, `orchard install` names th
 | A5 | iPad 2 (CDMA) | `k95` | iPad2,3 | known | – | – | – | – | 12H321 |
 | A5 | iPhone 4s | `n94` | iPhone4,1 | known | – | – | – | – | 12H321 |
 | A5 | iPad 2 (Mid 2012) | `k93a` | iPad2,4 | known | – | – | – | – | 12H321 |
-| A5 | iPad mini 1 (Wi-Fi) | `p105` | iPad2,5 | experimental | – | jailbreak-kdfu, recovery-autogo | yes | yes | 12H321 |
+| A5 | iPad mini 1 (Wi-Fi) | `p105` | iPad2,5 | experimental | yes | jailbreak-kdfu, recovery-autogo | yes | yes | 12H321 |
 | A5 | iPad mini (GSM) | `p106` | iPad2,6 | known | – | – | – | – | 12H321 |
 | A5 | iPad mini (Global) | `p107` | iPad2,7 | known | – | – | – | – | 12H321 |
 | A5X | iPad 3 (Wi-Fi) | `j1` | iPad3,1 | experimental | – | jailbreak-kdfu | yes | yes | 13G36 |
@@ -160,16 +171,16 @@ Which A9 do I have? iOS doesn't show it. In DFU mode, `orchard install` names th
 | A11 | iPhone 8 Plus (GSM) | `d211` | iPhone10,5 | experimental | yes | checkm8-pongo | yes | yes | 20H392 |
 | A11 | iPhone X (Global) | `d22` | iPhone10,3 | experimental | yes | checkm8-pongo | yes | yes | 20H392 |
 | A11 | iPhone X (GSM) | `d221` | iPhone10,6 | experimental | yes | checkm8-pongo | yes | yes | 20H392 |
-| A12 | iPhone XS | `d321` | iPhone11,2 | experimental | – | custom-dfu-recovery | yes | yes | 22H374 |
-| A12 | iPhone XS Max (China) | `d331` | iPhone11,4 | experimental | – | custom-dfu-recovery | yes | yes | 22H374 |
-| A12 | iPhone XS Max | `d331p` | iPhone11,6 | experimental | – | custom-dfu-recovery | yes | yes | 22H374 |
-| A12 | iPad 8 (Wi-Fi) | `j171a` | iPad11,6 | experimental | – | custom-dfu-recovery | yes | yes | 22G100 |
-| A12 | iPad 8 (Cellular) | `j172a` | iPad11,7 | experimental | – | custom-dfu-recovery | yes | yes | 22G100 |
-| A12 | iPad mini 5 (Wi-Fi) | `j210` | iPad11,1 | experimental | – | custom-dfu-recovery | yes | yes | 22G100 |
-| A12 | iPad mini 5 (Cellular) | `j211` | iPad11,2 | experimental | – | custom-dfu-recovery | yes | yes | 22G100 |
-| A12 | iPad Air 3 (Wi-Fi) | `j217` | iPad11,3 | experimental | – | custom-dfu-recovery | yes | yes | 22G100 |
-| A12 | iPad Air 3 (Cellular) | `j218` | iPad11,4 | experimental | – | custom-dfu-recovery | yes | yes | 22G100 |
-| A12 | iPhone XR | `n841` | iPhone11,8 | experimental | – | custom-dfu-recovery | yes | yes | 22H374 |
+| A12 | iPhone XS | `d321` | iPhone11,2 | experimental | yes | custom-dfu-recovery | yes | yes | 22H374 |
+| A12 | iPhone XS Max (China) | `d331` | iPhone11,4 | experimental | yes | custom-dfu-recovery | yes | yes | 22H374 |
+| A12 | iPhone XS Max | `d331p` | iPhone11,6 | experimental | yes | custom-dfu-recovery | yes | yes | 22H374 |
+| A12 | iPad 8 (Wi-Fi) | `j171a` | iPad11,6 | experimental | yes | custom-dfu-recovery | yes | yes | 22G100 |
+| A12 | iPad 8 (Cellular) | `j172a` | iPad11,7 | experimental | yes | custom-dfu-recovery | yes | yes | 22G100 |
+| A12 | iPad mini 5 (Wi-Fi) | `j210` | iPad11,1 | experimental | yes | custom-dfu-recovery | yes | yes | 22G100 |
+| A12 | iPad mini 5 (Cellular) | `j211` | iPad11,2 | experimental | yes | custom-dfu-recovery | yes | yes | 22G100 |
+| A12 | iPad Air 3 (Wi-Fi) | `j217` | iPad11,3 | experimental | yes | custom-dfu-recovery | yes | yes | 22G100 |
+| A12 | iPad Air 3 (Cellular) | `j218` | iPad11,4 | experimental | yes | custom-dfu-recovery | yes | yes | 22G100 |
+| A12 | iPhone XR | `n841` | iPhone11,8 | experimental | yes | custom-dfu-recovery | yes | yes | 22H374 |
 | A12X | iPad Pro 3 (11-inch, Wi-Fi) | `j317` | iPad8,1 | known | – | – | – | – | 22G100 |
 | A12X | iPad Pro 3 (11-inch, Wi-Fi, 1TB Model) | `j317x` | iPad8,2 | known | – | – | – | – | 22G100 |
 | A12X | iPad Pro 3 (11-inch, Cellular) | `j318` | iPad8,3 | known | – | – | – | – | 22G100 |
