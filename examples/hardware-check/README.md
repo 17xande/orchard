@@ -4,7 +4,8 @@ A RAM-only system that checks what a device offers and writes a report you can
 send back. It works on every Orchard device: each check looks at what is
 present first, and what the device doesn't have is reported as SKIP, not FAIL.
 The RAM session keeps internal volumes unmounted and sets NVMe and P105 SFTL
-block devices read-only as they appear.
+block devices read-only as they appear. Besides BusyBox it carries `sfdisk`,
+which reads and writes GPT partition tables.
 
 ## Run it
 
