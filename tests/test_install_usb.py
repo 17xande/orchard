@@ -71,10 +71,12 @@ def adt(ecid):
     return struct.pack('<II', 1, 1) + prop('name', b'device-tree\0') + chosen
 
 
-def write_gpt(path):
-    """A disk with an APFS container in its first GiB and free space after it, both GPT copies."""
+def write_gpt(path, container=True):
+    """A disk with an APFS container in its first GiB and free space after it, both GPT copies.
+    Without CONTAINER the table is empty: what is left once Apple's partition was deleted by hand."""
     table = bytearray(128 * 128)
-    table[:128] = host_tables.entry_bytes(APFS, str(uuid.uuid4()), 6, 262144, 'Container')
+    if container:
+        table[:128] = host_tables.entry_bytes(APFS, str(uuid.uuid4()), 6, 262144, 'Container')
     first, last = 6, BLOCKS - 6
 
     def header(current, backup, entries):
@@ -90,8 +92,9 @@ def write_gpt(path):
         disk.truncate(BLOCKS * BLOCK)
         disk.seek(BLOCK)
         disk.write(header(1, BLOCKS - 1, 2) + table)
-        disk.seek(6 * BLOCK + 32)
-        disk.write(b'NXSB')
+        if container:
+            disk.seek(6 * BLOCK + 32)
+            disk.write(b'NXSB')
         disk.seek((BLOCKS - 5) * BLOCK)
         disk.write(table + header(BLOCKS - 1, 1, BLOCKS - 5))
 
@@ -171,6 +174,7 @@ class Link:
 @unittest.skipUnless(shutil.which('cc'), 'no C compiler')
 class Receiver(unittest.TestCase):
     ecid = ECID
+    container = True
 
     @classmethod
     def setUpClass(cls):
@@ -190,7 +194,7 @@ class Receiver(unittest.TestCase):
         for name in ('run', 'bin', 'newroot'):
             (self.dir / name).mkdir()
         self.disk = self.dir / 'disk'
-        write_gpt(self.disk)
+        write_gpt(self.disk, self.container)
         for number in range(1, 9):     # the partition nodes the kernel would add
             (self.dir / f'disk{number}').touch()
         (self.dir / 'ecid').write_text(f'{ECID:x}\n')
@@ -394,6 +398,41 @@ class Plans(Receiver):
         self.refused(self.link.request(PLAN, {**plan, 'version': 3}), 'plan-version')
         self.assertEqual(self.head(), before)
         self.assertEqual(self.ok(self.link.request(INFO))['phase'], 'ready')
+
+
+class NoContainer(Receiver):
+    """A disk whose APFS container was deleted by hand: the whole disk is free."""
+    container = False
+
+    def test_inspect_reports_no_partition_and_one_free_range(self):
+        layout = self.ok(self.link.request(INSPECT))
+        self.assertEqual(layout['partitions'], [])
+        self.assertEqual(layout['free'], [{'start': 6, 'blocks': BLOCKS - 6 - 6 + 1}])
+
+    def test_the_plan_takes_the_disk_from_its_first_aligned_block(self):
+        layout = self.ok(self.link.request(INSPECT))
+        plan = self.make_plan(layout)
+        self.assertEqual((plan['boot']['create'], plan['boot']['start'], plan['remove']), (True, 256, None))
+        header, entries = read_gpt(self.disk)
+        writes, numbers = host_tables.new_tables(plan, BLOCK, header, entries)
+        self.assertEqual(numbers, {plan['boot']['partuuid']: 1, plan['root']['partuuid']: 2})
+        answer = self.ok(self.link.request(PLAN, plan))
+        self.assertEqual((answer['boot'], answer['root']), (f'{self.disk}1', f'{self.disk}2'))
+        with open(self.disk, 'rb') as disk:
+            for lba, data in writes:
+                disk.seek(lba * BLOCK)
+                self.assertEqual(disk.read(len(data)), data, lba)
+        _, partitions, _ = D.parse_gpt('disk', BLOCK, *read_gpt(self.disk))
+        self.assertEqual({p['type'] for p in partitions}, {D.XBOOTLDR, D.ROOT_ARM64})
+        self.assertEqual(set(json.loads((self.dir / 'run/plan.json').read_text())['present']),
+                         {plan['boot']['partuuid'], plan['root']['partuuid']})
+
+    def test_the_finishing_program_accepts_the_same_plan(self):
+        info, partitions, free = D.parse_gpt(str(self.disk), BLOCK, *read_gpt(self.disk))
+        self.assertEqual((partitions, free), ([], [{'start': 6, 'blocks': BLOCKS - 6 - 6 + 1}]))
+        plan = self.make_plan({'disk': info, 'partitions': partitions, 'free': free})
+        D.check_plan(plan, info, partitions, free)
+        self.assertEqual(D.free_numbers(partitions, 2), [1, 2])
 
 
 class Streams(Receiver):

@@ -38,6 +38,29 @@ class InstallLayout(unittest.TestCase):
         self.assertEqual(plan['root']['start'], plan['boot']['start'] + plan['boot']['blocks'])
         self.assertLessEqual(plan['root']['start'] + plan['root']['blocks'], END + 1)
 
+    def test_a_disk_without_apple_s_container_is_all_free_space(self):
+        # The container deleted by hand: an empty table, free from the first usable block to the last.
+        disk = layout([], [(6, END - 6 + 1)])
+        (option,) = L.options(disk)
+        self.assertEqual((option.kind, option.start), ('free', 256))      # the first aligned block
+        self.assertEqual(option.start + option.blocks, END // 256 * 256)   # to the disk's end
+        plan = L.plan(disk, option, IMAGE, ENTRY, LAYER)
+        self.assertIsNone(plan['remove'])
+        self.assertEqual((plan['boot']['create'], plan['boot']['start']), (True, 256))
+        self.assertEqual(plan['root']['start'] + plan['root']['blocks'], END // 256 * 256)
+
+    def test_a_disk_with_only_our_partitions_keeps_its_boot_partition(self):
+        # The container deleted after an install beside it: its space is free, ours are still there.
+        boot = part(2, 14648576, 14910719, L.XBOOTLDR, fs='vfat')
+        root = part(3, 14910720, END, L.ROOT_ARM64, fs='ext4')
+        disk = layout([boot, root], [(6, 14648576 - 6)])
+        free, replace = L.options(disk)
+        self.assertEqual((free.kind, free.start, free.creates_boot), ('free', 256, False))
+        self.assertEqual((replace.kind, replace.partition['number']), ('replace', 3))
+        for option in (free, replace):
+            plan = L.plan(disk, option, IMAGE, ENTRY, LAYER)
+            self.assertEqual(plan['boot'], {'create': False, 'partuuid': boot['partuuid'], 'number': 2})
+
     def test_b_old_linux_partition_can_be_replaced_never_apfs(self):
         old = part(3, 15690544, END, L.LINUX_DATA, fs='ext4', label='OrchardLinux')
         disk = layout([APFS_PART, old], [])
