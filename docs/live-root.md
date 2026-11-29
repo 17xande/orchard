@@ -49,36 +49,36 @@ partition, the same layout the installer writes on the device
 disk, `install_device.py`'s finish step runs on it unchanged, and `launch`
 reads its boot entries the way it reads the device's.
 
-- Made by the computer, not the device: `orchard install omarchy-a --disk
-  [FILE]` writes the plan, the root image and the platform layer straight into the
-  file. No USB transfer, so it takes as long as unpacking the image.
-- `FILE` is any path (`--disk ~/Desktop/omarchy.img`). Without it the file
-  is `<distribution>-<board>.img` (`omarchy-a-j71b.img`) in Orchard's disks
-  folder: `~/Library/Application Support/Orchard/disks` on macOS,
-  `~/.local/share/orchard/disks` on Linux. The board is in the name because
-  the first start adds that device's firmware and device tree, so a disk
-  belongs to one kind of device. The device's ECID is recorded inside the
-  disk (on the boot partition) when it is made, not in the name: a readable name, and the
-  exact device still known. Not in the cache: the cache may be cleared
-  at any time, and this file holds the user's own data. `.img` because it is
-  a plain whole-disk image.
-- Like every install it needs the device: its board and ECID name and
-  record the disk from the start. Once the file is made, `install` goes on
-  to start it as `launch --disk` would, so one command takes the device
-  from DFU mode to the running system.
+`orchard install omarchy-a --disk [FILE]` is the ordinary install with
+another target. Its flow doesn't change: it starts with or without the
+device plugged in, waits for it and boots the install system as always.
+Only where the root would be written onto the device's storage, the disk
+file takes its place:
+
+- Then the device is known, so that is where the file is named and every
+  clash is settled. `FILE` is any path (`--disk ~/Desktop/omarchy.img`).
+  Without it the file is `<distribution>-<board>.img` (`omarchy-a-j71b.img`)
+  in Orchard's disks folder: `~/Library/Application Support/Orchard/disks`
+  on macOS, `~/.local/share/orchard/disks` on Linux. The board is in the
+  name because the disk gets that device's firmware and device tree. Not in
+  the cache: the cache may be cleared at any time, and this file holds the
+  user's own data. `.img` because it is a plain whole-disk image.
+- The device's ECID is recorded inside the disk (on the boot partition),
+  not in the name: a readable name, and the exact device still known.
 - A disk recorded for that device (and distribution) already exists:
   `install` asks whether to replace it or make a second one, which gets
   `-2` (then `-3` …) in its name: `omarchy-a-j71b-2.img`. Replacing erases
   what the user kept on it, so it says so and is never the default; without
   a terminal to ask, `--replace` or `--another` answers. A given `FILE`
   that exists is never overwritten without the same question.
-- Sparse, and an APFS clone of the unpacked root where the computer's
-  filesystem can, so a second disk file costs almost nothing.
-- Grown on demand: the root partition is made large (the file stays sparse)
-  and ext4 grows into it on first start.
-- The finish step (firmware from the device, the kernel package, the account)
-  needs the device, so it runs on the first start, from stage 1, against the
-  attached disk, exactly as after an install.
+- The computer writes the layout and the root image into the file itself:
+  the same bytes it would stream, with no USB transfer. The file is sparse,
+  and the root partition is made large and grown into on first start.
+- The install system on the device then attaches the file over USB (part 2)
+  and runs the finish step on it as on its own storage: firmware, the
+  kernel package, the account, the boot entry.
+- The install ends as an install ends. Starting the system later, with or
+  without the device plugged in at that moment, is `launch` (part 5).
 
 ### 2. Serving the file over raw USB
 
@@ -155,8 +155,7 @@ data read from the first device (calibration, its addresses) may not fit:
 2. boots the chosen entry's kernel and device tree through m1n1, with
    orchard's stage 1 as the initramfs (it has the device program; the
    distribution's own initramfs doesn't);
-3. stage 1 starts the gadget with `orchard-live-usb`, attaches the disk,
-   runs the finish step if the file is fresh, then switches to the root
+3. stage 1 starts the gadget with `orchard-live-usb`, attaches the disk, then switches to the root
    partition and starts the distribution's init;
 4. the computer keeps serving until the device shuts down.
 
@@ -164,10 +163,10 @@ Serial console and SSH over USB come up as on every boot.
 
 ## Order
 
-1. Disk file: `install --disk [FILE]`, with the finish step on first start.
-   Checked in the VM, as the prototype was.
-2. `orchard-live-usb` and the NBD server in `crates/usb`, read-write, flush
-   to fsync. VM first, then the J71b: a full Omarchy desktop from the file.
+1. `orchard-live-usb` and the NBD server in `crates/usb`, read-write, flush
+   to fsync. Checked in the VM, as the prototype was.
+2. `install --disk [FILE]`: the install's target as a file, finished by the
+   install system over USB. VM first, then the J71b.
 3. Reconnect. Tested by pulling the cable under load, then fsck.
 4. `launch --disk`, then the launcher window.
 5. Sleep: the dwc2 change in OrchardLinux/linux, then sleep and wake with
