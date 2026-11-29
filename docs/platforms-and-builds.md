@@ -162,7 +162,7 @@ declared by the project:
 | RAM | the whole root image, loaded with the kernel | `orchard run --root ram`; refused early if it does not fit the device's memory (device data) |
 | Recovery / installer | orchard's installer system as stage 2, the release as data | the default of `orchard run` for an installable project |
 | Installed | a partition on the device (BLS, read by m1n1) | `orchard launch` |
-| Live | the host over USB (NBD or NFS over the gadget network), later USB storage; a tmpfs overlay makes it writable | `--root host` |
+| Live | a disk file on the host, over raw USB (NBD); writes stay in the file ([live-root.md](live-root.md)) | `orchard launch --disk FILE` |
 
 Working in an existing system (`orchard launch`, then `push`, `pull`,
 `exec`) is a session with a device, not a build, and is not declared.
@@ -222,8 +222,7 @@ prints. The script's own steps are the distribution's
 - Recovery semantics: whether a distribution can bring its own recovery, or
   only data (name, splash) for orchard's.
 - The root image format.
-- Live boot is its own later item: the stage-1 sources (host over USB, then
-  USB storage) and the launcher side.
+- Live boot is its own later item, planned in [live-root.md](live-root.md).
 
 ### Order
 
