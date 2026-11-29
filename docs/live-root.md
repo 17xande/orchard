@@ -52,6 +52,10 @@ reads its boot entries the way it reads the device's.
 - Made by the computer, not the device: `orchard install --disk FILE`
   writes the plan, the root image and the platform layer straight into the
   file. No USB transfer, so it takes as long as unpacking the image.
+- `FILE` is optional: without it the file is `<distribution>.img` in the
+  current folder (`omarchy-a.img`, `minimal-linux.img`). `.img` because it
+  is a plain whole-disk image; an existing file of that name is used, never
+  overwritten.
 - Sparse, and an APFS clone of the unpacked root where the computer's
   filesystem can, so a second disk file costs almost nothing.
 - Grown on demand: the root partition is made large (the file stays sparse)
@@ -123,7 +127,9 @@ says so.
 
 ### 5. Starting it: `launch` treats the file like internal storage
 
-`orchard launch --disk FILE` (and the launcher window, picking a disk file):
+`orchard launch --disk [FILE]` (and the launcher window, picking a disk
+file). Without `FILE` it takes the one `.img` in the current folder, and
+lists them when there are several:
 
 1. reads the boot entries from the file's boot partition, the same entries
    m1n1 reads from the device;
