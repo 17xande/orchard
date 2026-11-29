@@ -87,6 +87,15 @@ class PlatformsIndex(unittest.TestCase):
         platforms_index.write_install_tools(self.tools, archive)
         self.assertEqual(archive.read_bytes(), first)
 
+    def test_the_disk_carrier_is_packed_where_the_tools_have_it(self):
+        self.build()
+        (self.tools / 'orchard-disk-usb').write_bytes(b'carrier')
+        archive = self.published / 'with-carrier.tar.gz'
+        platforms_index.write_install_tools(self.tools, archive)
+        with tarfile.open(archive) as opened:
+            self.assertEqual(opened.extractfile('orchard-disk-usb').read(), b'carrier')
+            self.assertEqual(opened.getmember('orchard-disk-usb').mode, 0o755)
+
 
 if __name__ == '__main__':
     unittest.main()
