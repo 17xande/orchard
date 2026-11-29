@@ -1,0 +1,115 @@
+# Disk protocol
+
+How a disk file on the computer becomes a block device on the device over
+raw USB: no network, no drivers. The device side is `orchard-disk-usb`
+(`boot/initramfs/recovery/orchard-disk-usb.c`, shipped in
+`install-tools.tar.gz`); the computer's side is `crates/usb/src/disk.rs` in
+OrchardLinux/tools. It carries the live root and `install --disk`
+([live-root.md](live-root.md)).
+
+Status: version 1. Tested against a real Linux kernel in a VM (a 100 MB
+write across a dropped link, read back equal, `e2fsck` clean); not run over
+real USB yet.
+
+## How it works
+
+The kernel's network block device (`BLK_DEV_NBD=y` on every platform) takes
+any connected socket. `orchard-disk-usb` makes a socket pair, gives the
+kernel one end (`NBD_CMD_CONNECT` over generic netlink) and keeps the other.
+The kernel's requests come out of that socket in the standard NBD
+transmission format; the program sends them to the computer as they are,
+and puts the computer's answers back into the socket.
+
+Every request stays with the program until it is answered. When the link
+drops, the kernel doesn't notice: its socket stays open, the disk has no
+request timeout, so programs that use the disk wait. Once the computer is
+back with the same disk, the program sends everything still owed again, in
+its order, and carries on. Sending a request twice is safe: a read reads
+again, a write writes the same bytes again, and nothing was answered before
+the computer had done it.
+
+The program locks itself in memory and marks itself as an I/O flusher
+(`PR_SET_IO_FLUSHER`), so it never waits on the disk it serves. It limits a
+request to 512 KiB (`max_sectors_kb`), which bounds what waits in memory
+while the link is gone. It never exits while the gadget is up: a FunctionFS
+function whose ep0 closes unbinds the whole gadget.
+
+## Finding it
+
+| | |
+|---|---|
+| Interface | class `0xff`, subclass `0x4f`, protocol `0x02`, string `Orchard Disk`, one bulk OUT and one bulk IN endpoint |
+| FunctionFS instance | `/dev/usb-ffs/disk` |
+| Serial number | the gadget's; when it names an ECID, the computer checks it against the device it means |
+
+The interface sits beside the gadget's others (serial, USB network, the
+install receiver) in one configuration.
+
+## Sessions
+
+The computer claims the interface and selects alternate setting 0
+(`SET_INTERFACE`). That, like a new configuration or a replug, starts a
+fresh session: whatever was half-sent in the old one is dropped. The
+computer then sends Hello; the device answers; then requests and answers
+flow until the link goes.
+
+Hello, computer to device, 32 bytes:
+
+| Offset | Size | Field |
+|---|---|---|
+| 0 | 4 | `ORDK` |
+| 4 | 4 | version, little-endian: 1 |
+| 8 | 8 | disk size in bytes, little-endian: whole 4096-byte blocks |
+| 16 | 16 | disk id: the disk file's GPT disk GUID |
+
+The answer, device to computer, 32 bytes:
+
+| Offset | Size | Field |
+|---|---|---|
+| 0 | 4 | `ORDK` |
+| 4 | 4 | version, little-endian: 1 |
+| 8 | 4 | status, little-endian |
+| 12 | 4 | reserved, 0 |
+| 16 | 16 | the id of the disk the device has, zero before the first |
+
+| Status | Meaning |
+|---|---|
+| 0 | attached: the device serves this disk (attached now, or the one it had) |
+| 1 | the device already has another disk; nothing more happens in this session |
+| 2 | the device has this disk with another size; nothing more happens |
+| 3 | not attached: not whole blocks, another version, or the kernel refused it (the device's log says) |
+
+The first Hello the device takes decides its disk for the rest of the boot.
+
+## Requests and answers
+
+After an attached answer, the device sends NBD requests and the computer
+answers them, both exactly as the NBD protocol's transmission phase defines
+them (big-endian):
+
+- a request: magic `0x25609513`, command flags (16 bits), type (16 bits),
+  handle (64 bits), offset (64 bits), length (32 bits), then a write's data;
+- an answer: magic `0x67446698`, error (32 bits, 0 or an errno), handle
+  (64 bits), then a successful read's data.
+
+| Type | | The computer |
+|---|---|---|
+| 0 | read | reads the range from the file |
+| 1 | write | writes it; with the FUA flag (1), on the disk before answering |
+| 2 | disconnect | syncs the file and ends; no answer |
+| 3 | flush | syncs the file to the disk (`F_FULLFSYNC` on macOS) |
+| 4 | trim | gives the range back to its filesystem where it can (punches a hole); always answered 0 |
+| other | | answers `EINVAL` (22), as for a range outside the disk |
+
+The computer answers in the order requests came. Each request is one USB
+transfer, and so is each answer: 28 or 16 bytes plus whole blocks never
+fill their last packet, so a read on either side ends with the transfer and
+no zero-length packets are needed. A larger message may arrive over several
+reads; both sides parse a byte stream.
+
+## Tests
+
+`orchard-disk-usb --test DIR` takes the computer on the Unix socket
+`DIR/socket` (one connection per session) and plays the kernel's side on
+`DIR/nbd`; `tests/test_disk_usb.py` drives it. With `--kernel` it attaches
+the real network block device instead, for a check as root in a Linux VM.

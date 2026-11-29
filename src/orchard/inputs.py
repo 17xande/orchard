@@ -34,6 +34,8 @@ SCHEMA = 1
 
 TOOLS = ('busybox', 'dropbear', 'dropbearkey', 'wpa_supplicant', 'wpa_cli', 'iw', 'orchard-write', 'orchard-install-usb',
          'resize2fs', 'tune2fs')
+# Taken where the tools directory has them (newer than some published tools).
+OPTIONAL_TOOLS = ('orchard-disk-usb',)
 
 
 def _missing(what):
@@ -86,7 +88,8 @@ def resolve(platforms=None, explicit=None, *, hardware=None, shared=None, loader
                              'boards': platform.boards(name, hardware)}
                       for name in selected},
         'shared': {'m1n1': str(Path(m1n1).resolve()), 'pongo': str(Path(pongo).resolve()),
-                   'tools': {name: str((tools / name).resolve()) for name in TOOLS}},
+                   'tools': {name: str((tools / name).resolve())
+                             for name in (*TOOLS, *OPTIONAL_TOOLS) if name in TOOLS or (tools / name).is_file()}},
     }
 
 

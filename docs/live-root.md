@@ -1,8 +1,9 @@
 # Live root: a system that runs from the computer
 
-Status: plan, nothing built. It turns the "Live" mode in
+It turns the "Live" mode in
 [platforms-and-builds.md](platforms-and-builds.md#projects-producers-and-boot-planned)
-into steps.
+into steps. Status: part 2, serving the file over raw USB, is built and
+tested in a VM ([disk-protocol.md](disk-protocol.md)); the rest is a plan.
 
 ## What the user gets
 
@@ -83,7 +84,7 @@ file takes its place:
 ### 2. Serving the file over raw USB
 
 The kernel's network block device takes any connected socket. On the device
-a small program (`orchard-live-usb`, in C next to `orchard-install-usb`)
+a small program (`orchard-disk-usb`, in C next to `orchard-install-usb`; [disk-protocol.md](disk-protocol.md))
 holds the FunctionFS endpoints and one end of a socket pair, hands the other
 end to the kernel (`NBD_CMD_CONNECT` over netlink), and copies between the
 two. On the computer, `crates/usb` speaks the standard NBD protocol on the
@@ -155,7 +156,7 @@ data read from the first device (calibration, its addresses) may not fit:
 2. boots the chosen entry's kernel and device tree through m1n1, with
    orchard's stage 1 as the initramfs (it has the device program; the
    distribution's own initramfs doesn't);
-3. stage 1 starts the gadget with `orchard-live-usb`, attaches the disk, then switches to the root
+3. stage 1 starts the gadget with `orchard-disk-usb`, attaches the disk, then switches to the root
    partition and starts the distribution's init;
 4. the computer keeps serving until the device shuts down.
 
@@ -163,11 +164,13 @@ Serial console and SSH over USB come up as on every boot.
 
 ## Order
 
-1. `orchard-live-usb` and the NBD server in `crates/usb`, read-write, flush
-   to fsync. Checked in the VM, as the prototype was.
+1. Done: `orchard-disk-usb` and the server in `crates/usb`, read-write,
+   flush to fsync, with the reconnect of part 3 (requests owed are sent
+   again). Checked against a real kernel in the VM; not yet over real USB.
 2. `install --disk [FILE]`: the install's target as a file, finished by the
    install system over USB. VM first, then the J71b.
-3. Reconnect. Tested by pulling the cable under load, then fsck.
+3. Reconnect on real USB: the computer reopens the device when it comes back
+   (in `launch`). Tested by pulling the cable under load, then fsck.
 4. `launch --disk`, then the launcher window.
 5. Sleep: the dwc2 change in OrchardLinux/linux, then sleep and wake with
    the cable in and out.
