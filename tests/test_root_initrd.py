@@ -8,6 +8,7 @@ import unittest
 import uuid
 
 INIT = Path(__file__).resolve().parents[1] / 'boot/initramfs/root/init'
+INSTALL_USB = Path(__file__).resolve().parents[1] / 'boot/initramfs/recovery/orchard-install-usb.c'
 
 
 def gpt(path, sector, guids):
@@ -47,6 +48,23 @@ class RootLookup(unittest.TestCase):
             image = Path(directory) / 'apfs'
             image.write_bytes(b'\0' * 4096 * 4)
             self.assertIsNone(self.lookup(image, 4096, 1))
+
+
+class Commands(unittest.TestCase):
+    """Programs that run in this initrd call commands by name, not only init itself: the
+    installer's finishing step runs `chroot` and its mount scripts `mount`, `umount` and
+    more. Those exist only because init links every BusyBox applet (#336: a hand-picked
+    list without `chroot` stopped every install at its finishing step)."""
+
+    def test_init_links_every_busybox_applet_on_every_start(self):
+        lines = [line.strip() for line in INIT.read_text().splitlines() if not line.lstrip().startswith('#')]
+        self.assertTrue('/bin/busybox --install -s /bin' in lines,
+                        'init must link every BusyBox applet unconditionally; other programs run them by name')
+
+    def test_the_finishing_step_runs_chroot_by_name(self):
+        # If this changes, the test above may no longer be what keeps installs working.
+        named = re.findall(r'char \*\w+\[\] = \{"([^"/]+)"', INSTALL_USB.read_text())
+        self.assertIn('chroot', named)
 
 
 if __name__ == '__main__':
