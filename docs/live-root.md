@@ -57,7 +57,9 @@ reads its boot entries the way it reads the device's.
   folder: `~/Library/Application Support/Orchard/disks` on macOS,
   `~/.local/share/orchard/disks` on Linux. The board is in the name because
   the first start adds that device's firmware and device tree, so a disk
-  belongs to one kind of device. Not in the cache: the cache may be cleared
+  belongs to one kind of device. The device's ECID is recorded inside the
+  disk (on the boot partition), not in the name: a readable name, and the
+  exact device still known. Not in the cache: the cache may be cleared
   at any time, and this file holds the user's own data. `.img` because it is
   a plain whole-disk image.
 - If the file exists, `install` stops and says to start it with
@@ -134,9 +136,11 @@ says so.
 ### 5. Starting it: `launch` treats the file like internal storage
 
 `orchard launch --disk [FILE]` (and the launcher window, picking a disk
-file). Without `FILE` it takes the disks folder's file for the connected
-board and distribution (`launch omarchy-a --disk`), and lists the board's
-disks when it is ambiguous:
+file). Without `FILE` it takes the disks folder's disk recorded for the
+connected device (its ECID) and distribution (`launch omarchy-a --disk`),
+and lists the board's disks when there is none or more than one. A disk
+made with another device of the same model starts after a question, since
+data read from the first device (calibration, its addresses) may not fit:
 
 1. reads the boot entries from the file's boot partition, the same entries
    m1n1 reads from the device;
