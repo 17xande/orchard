@@ -9,7 +9,13 @@ releasing, rename that section to the version (`## [0.3.0] - YYYY-MM-DD`). The
 release workflow uses that section as the GitHub release notes and fails if it
 is missing or empty.
 
-## Unreleased
+## [0.3.14] - 2026-11-30
+
+### Install
+
+- Installs finish again: since 0.3.13 every install stopped at its
+  finishing step ("it stopped without finishing"), on every device and
+  distribution, because the start-up program had dropped `chroot` (#338).
 
 ### Distributions
 
