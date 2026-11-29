@@ -58,13 +58,14 @@ reads its boot entries the way it reads the device's.
   `~/.local/share/orchard/disks` on Linux. The board is in the name because
   the first start adds that device's firmware and device tree, so a disk
   belongs to one kind of device. The device's ECID is recorded inside the
-  disk (on the boot partition), not in the name: a readable name, and the
+  disk (on the boot partition) when it is made, not in the name: a readable name, and the
   exact device still known. Not in the cache: the cache may be cleared
   at any time, and this file holds the user's own data. `.img` because it is
   a plain whole-disk image.
-- The board and ECID come from the device that is plugged in. Without one,
-  `--device j71b` gives the board, and the ECID is recorded on the first
-  start.
+- Like every install it needs the device: its board and ECID name and
+  record the disk from the start. Once the file is made, `install` goes on
+  to start it as `launch --disk` would, so one command takes the device
+  from DFU mode to the running system.
 - A disk recorded for that device (and distribution) already exists:
   `install` asks whether to replace it or make a second one, which gets
   `-2` (then `-3` …) in its name: `omarchy-a-j71b-2.img`. Replacing erases
