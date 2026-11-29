@@ -3,7 +3,9 @@
 # root=PARTUUID= names (on a GPT or LwVM disk), start its init. The same for every distribution and
 # init system; only BusyBox and the platform's storage modules are inside.
 export PATH=/bin
-[ -e /bin/mount ] || /bin/busybox --install -s /bin
+# Every applet: the install system's finishing step and the recovery shell run programs such as
+# chroot by name, not only the ones this script uses. Links that exist already are kept.
+/bin/busybox --install -s /bin
 mount -t proc -o nodev,noexec,nosuid proc /proc
 mount -t sysfs -o nodev,noexec,nosuid sysfs /sys
 mount -t devtmpfs -o mode=0755,nosuid dev /dev
