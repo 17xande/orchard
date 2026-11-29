@@ -49,7 +49,7 @@ partition, the same layout the installer writes on the device
 disk, `install_device.py`'s finish step runs on it unchanged, and `launch`
 reads its boot entries the way it reads the device's.
 
-- Made by the computer, not the device: `orchard install --to-file FILE`
+- Made by the computer, not the device: `orchard install --disk FILE`
   writes the plan, the root image and the platform layer straight into the
   file. No USB transfer, so it takes as long as unpacking the image.
 - Sparse, and an APFS clone of the unpacked root where the computer's
@@ -139,7 +139,7 @@ Serial console and SSH over USB come up as on every boot.
 
 ## Order
 
-1. Disk file: `install --to-file`, with the finish step on first start.
+1. Disk file: `install --disk FILE`, with the finish step on first start.
    Checked in the VM, as the prototype was.
 2. `orchard-live-usb` and the NBD server in `crates/usb`, read-write, flush
    to fsync. VM first, then the J71b: a full Omarchy desktop from the file.
