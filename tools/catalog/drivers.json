@@ -482,6 +482,7 @@
     ],
     "j85": [
       "accelerometer",
+      "audio_input",
       "audio_output",
       "backlight",
       "battery",
@@ -499,6 +500,7 @@
     ],
     "j85m": [
       "accelerometer",
+      "audio_input",
       "audio_output",
       "backlight",
       "battery",
@@ -516,6 +518,7 @@
     ],
     "j86": [
       "accelerometer",
+      "audio_input",
       "audio_output",
       "backlight",
       "battery",
@@ -533,6 +536,7 @@
     ],
     "j86m": [
       "accelerometer",
+      "audio_input",
       "audio_output",
       "backlight",
       "battery",
@@ -550,6 +554,7 @@
     ],
     "j87": [
       "accelerometer",
+      "audio_input",
       "audio_output",
       "backlight",
       "battery",
@@ -567,6 +572,7 @@
     ],
     "j87m": [
       "accelerometer",
+      "audio_input",
       "audio_output",
       "backlight",
       "battery",
