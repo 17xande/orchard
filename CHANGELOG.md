@@ -9,6 +9,15 @@ releasing, rename that section to the version (`## [0.3.0] - YYYY-MM-DD`). The
 release workflow uses that section as the GitHub release notes and fails if it
 is missing or empty.
 
+## Unreleased
+
+### Devices
+
+- iPhone 6s (TSMC, n71m): first RAM boot. Display, backlight, touch,
+  accelerometer and gyroscope, internal storage reads, Wi-Fi (BCM4350),
+  battery, charging, USB serial and USB network work. Tested by
+  jeroentrappers.
+
 ## [0.3.14] - 2026-11-30
 
 ### Install
