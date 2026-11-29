@@ -13,6 +13,7 @@ is missing or empty.
 
 ### Devices
 
+- iPod touch 6: wakes from sleep on the RTC alarm. Tested by brkosebay.
 - iPad Air: the built-in microphones record. Tested by ricktav.
 - iPad Air and iPad mini 2/3: Wi-Fi starts again after a stop in the same
   boot, so a Wi-Fi restart no longer leaves it off until a reboot. Tested by
