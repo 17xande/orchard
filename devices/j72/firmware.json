@@ -44,6 +44,12 @@
       },
       "sha256": "05ac070b4f81a264f315222c32cbda9c8fcd196872cd8ce09c94a6b85e455289"
     },
+    "BlueTool": {
+      "ipsw": {
+        "rootfs": "usr/sbin/BlueTool"
+      },
+      "device": "/usr/sbin/BlueTool"
+    },
     "CoreMotionOscarFirmware.image": {
       "ipsw": {
         "rootfs": "usr/standalone/firmware/oscar/CoreMotionOscarFirmware.image"
@@ -89,6 +95,26 @@
           "input": "dureza.trx",
           "nvram": "dureza-u-kk.txt",
           "placeholder_mac": "02:00:00:00:00:00"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/BCM.apple,j72.hcd",
+      "sha256": "7d9947c1f159d293e196ce131a83684572f40e8f6e6e0fc7cd59c9a4b9833739",
+      "steps": [
+        {
+          "step": "bluetool-hcd@1",
+          "input": "BlueTool"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/BCM.apple,j72-MUR.hcd",
+      "sha256": "22f0e449d6e1da438071ec24ed2e87cecc1ba2253baf135a481e9547ca3683af",
+      "steps": [
+        {
+          "step": "bluetool-hcd@1",
+          "input": "BlueTool"
         }
       ]
     },
