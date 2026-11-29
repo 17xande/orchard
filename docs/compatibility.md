@@ -209,8 +209,8 @@ Boards Orchard builds for. States: working, untested, missing, none (no such har
 | `p105` | working | untested | untested | missing | untested | untested | missing | missing | missing | missing | working | working | untested | untested | untested | none | untested | untested | untested | missing | missing | working | working | missing | untested | missing | missing | missing |
 | `j1` | untested | missing | untested | missing | untested | missing | missing | missing | missing | none | missing | missing | untested | untested | missing | none | untested | missing | missing | missing | missing | untested | untested | missing | untested | untested | missing | missing |
 | `j71` | working | working | working | missing | working | working | working | working | working | none | working | working | working | working | working | none | working | working | working | working | working | working | working | missing | working | working | missing | none |
-| `j72` | working | working | working | missing | working | working | working | untested | untested | none | working | working | working | working | working | missing | working | working | working | working | working | working | working | missing | working | missing | missing | none |
-| `j73` | untested | untested | untested | missing | untested | untested | untested | untested | untested | none | untested | untested | untested | untested | untested | missing | untested | untested | untested | untested | untested | untested | untested | missing | untested | missing | missing | none |
+| `j72` | working | working | working | missing | working | working | working | untested | untested | none | working | working | working | working | working | missing | working | working | working | working | working | working | working | missing | working | untested | missing | none |
+| `j73` | untested | untested | untested | missing | untested | untested | untested | untested | untested | none | untested | untested | untested | untested | untested | missing | untested | untested | untested | untested | untested | untested | untested | missing | untested | untested | missing | none |
 | `j85` | working | working | working | missing | working | working | untested | untested | working | none | working | working | working | working | working | missing | working | working | working | working | working | working | working | missing | working | working | missing | none |
 | `j85m` | untested | untested | untested | missing | untested | untested | untested | untested | untested | missing | untested | untested | missing | untested | untested | missing | untested | untested | untested | untested | untested | untested | untested | missing | untested | untested | missing | none |
 | `j86` | working | untested | untested | missing | working | untested | untested | untested | untested | none | working | working | working | untested | untested | missing | untested | working | untested | working | working | untested | working | missing | working | untested | missing | none |
@@ -275,9 +275,9 @@ A yes means an enabled device tree node binds a driver in `7.3.0-rc1-orchard-app
 
 | Board | Status | Backlight | Touchscreen | Buttons | Accelerometer | Gyroscope | Light sensor | Internal storage read | Internal storage write | Wi-Fi | Bluetooth input devices | Bluetooth audio | Battery status | Charging | USB serial | USB network | USB host | Speakers | Microphone | Hardware H.265 video decoding |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `j71` | experimental | yes | yes | yes | yes | yes | yes | yes | yes | – | yes | yes | yes | yes | yes | yes | – | yes | – | – |
-| `j72` | experimental | yes | yes | yes | yes | yes | yes | yes | yes | – | yes | yes | yes | yes | yes | yes | – | yes | – | – |
-| `j73` | experimental | yes | yes | yes | yes | yes | yes | yes | yes | – | yes | yes | yes | yes | yes | yes | – | yes | – | – |
+| `j71` | experimental | yes | yes | yes | yes | yes | yes | yes | yes | – | yes | yes | yes | yes | yes | yes | – | yes | yes | – |
+| `j72` | experimental | yes | yes | yes | yes | yes | yes | yes | yes | – | yes | yes | yes | yes | yes | yes | – | yes | yes | – |
+| `j73` | experimental | yes | yes | yes | yes | yes | yes | yes | yes | – | yes | yes | yes | yes | yes | yes | – | yes | yes | – |
 | `j85` | experimental | yes | yes | yes | yes | yes | yes | yes | yes | – | yes | yes | yes | yes | yes | yes | – | yes | yes | – |
 | `j85m` | experimental | yes | yes | yes | yes | yes | yes | yes | yes | – | yes | yes | yes | yes | yes | yes | – | yes | yes | – |
 | `j86` | experimental | yes | yes | yes | yes | yes | yes | yes | yes | – | yes | yes | yes | yes | yes | yes | – | yes | yes | – |
@@ -331,7 +331,6 @@ A yes means an enabled device tree node binds a driver in `7.3.0-rc1-orchard-app
 | Board | Feature | |
 | --- | --- | --- |
 | `j71` | Wi-Fi | working, but no driver binds |
-| `j71` | Microphone | working, but no driver binds |
 | `j72` | Wi-Fi | working, but no driver binds |
 | `j73` | Wi-Fi | untested, but no driver binds |
 | `j85` | Wi-Fi | working, but no driver binds |
