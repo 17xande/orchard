@@ -13,6 +13,9 @@ is missing or empty.
 
 ### Devices
 
+- iPhone XR: the installer no longer resets the phone into iOS at "Starting
+  m1n1": m1n1 leaves memory above RAM unmapped where it can't read the
+  carveouts.
 - iPod touch 6: wakes from sleep on the RTC alarm. Tested by brkosebay.
 - iPad Air: the built-in microphones record. Tested by ricktav.
 - iPad Air and iPad mini 2/3: Wi-Fi starts again after a stop in the same
