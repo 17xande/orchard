@@ -33,6 +33,11 @@ is missing or empty.
   scheduler; the battery is read every 30 s instead of every 10 s. By
   tcballard.
 
+### Building
+
+- RAM payloads carry a static `sfdisk` beside BusyBox, whose `fdisk` writes
+  no GPT. The hardware check has it at its shell.
+
 ## [0.3.12] - 2026-11-28
 
 ### Devices

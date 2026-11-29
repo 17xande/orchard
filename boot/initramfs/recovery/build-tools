@@ -49,7 +49,8 @@ for component, filename in (('busybox', 'busybox.deb'),
                             ('wpa_supplicant', 'wpa_supplicant.tar.gz'),
                             ('iw', 'iw.tar.xz'),
                             ('zstd', 'zstd.tar.gz'),
-                            ('e2fsprogs', 'e2fsprogs.tar.gz')):
+                            ('e2fsprogs', 'e2fsprogs.tar.gz'),
+                            ('util-linux', 'util-linux.tar.xz')):
     key = 'busybox_arm' if component == 'busybox' and sys.argv[3] == 'arm' else component
     item = lock[key]
     target = work / filename

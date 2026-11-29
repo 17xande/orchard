@@ -96,6 +96,18 @@ tar -xzf "$work/e2fsprogs.tar.gz" -C "$build"
   make -j2 -C misc tune2fs
   cp resize/resize2fs misc/tune2fs "$build/bin/"
 )
+# sfdisk, for a RAM session's own work on a partition table: BusyBox's fdisk writes no GPT.
+tar -xJf "$work/util-linux.tar.xz" -C "$build"
+(
+  cd "$build/util-linux-2.41.2"
+  ./configure -q ${host[@]+"${host[@]}"} --disable-all-programs --enable-libuuid --enable-libblkid \
+    --enable-libsmartcols --enable-libfdisk --enable-fdisks=check --enable-static-programs=sfdisk --disable-shared \
+    --disable-nls --without-ncurses --without-ncursesw --without-slang --without-readline --without-tinfo \
+    --without-python --without-systemd --without-udev --disable-bash-completion --disable-asciidoc --disable-poman \
+    --disable-liblastlog2
+  make -j2 sfdisk.static
+  cp sfdisk.static "$build/bin/sfdisk"
+)
 
 [[ $(dpkg-deb -f "$work/busybox.deb" Architecture) == "$deb_arch" ]] || {
   echo 'BusyBox package architecture differs from the target' >&2; exit 1;
