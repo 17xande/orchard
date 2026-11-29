@@ -62,8 +62,15 @@ reads its boot entries the way it reads the device's.
   exact device still known. Not in the cache: the cache may be cleared
   at any time, and this file holds the user's own data. `.img` because it is
   a plain whole-disk image.
-- If the file exists, `install` stops and says to start it with
-  `launch --disk` or to give another name; it never overwrites a disk file.
+- The board and ECID come from the device that is plugged in. Without one,
+  `--device j71b` gives the board, and the ECID is recorded on the first
+  start.
+- A disk recorded for that device (and distribution) already exists:
+  `install` asks whether to replace it or make a second one, which gets
+  `-2` (then `-3` …) in its name: `omarchy-a-j71b-2.img`. Replacing erases
+  what the user kept on it, so it says so and is never the default; without
+  a terminal to ask, `--replace` or `--another` answers. A given `FILE`
+  that exists is never overwritten without the same question.
 - Sparse, and an APFS clone of the unpacked root where the computer's
   filesystem can, so a second disk file costs almost nothing.
 - Grown on demand: the root partition is made large (the file stays sparse)
