@@ -54,8 +54,9 @@ reads its boot entries the way it reads the device's.
   file. No USB transfer, so it takes as long as unpacking the image.
 - `FILE` is optional: without it the file is `<distribution>.img` in the
   current folder (`omarchy-a.img`, `minimal-linux.img`). `.img` because it
-  is a plain whole-disk image; an existing file of that name is used, never
-  overwritten.
+  is a plain whole-disk image. If that file exists, `install` stops and
+  says to start it with `launch --disk` or to give another name; it never
+  overwrites a disk file.
 - Sparse, and an APFS clone of the unpacked root where the computer's
   filesystem can, so a second disk file costs almost nothing.
 - Grown on demand: the root partition is made large (the file stays sparse)
