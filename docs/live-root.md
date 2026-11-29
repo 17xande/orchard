@@ -49,14 +49,19 @@ partition, the same layout the installer writes on the device
 disk, `install_device.py`'s finish step runs on it unchanged, and `launch`
 reads its boot entries the way it reads the device's.
 
-- Made by the computer, not the device: `orchard install --disk FILE`
-  writes the plan, the root image and the platform layer straight into the
+- Made by the computer, not the device: `orchard install omarchy-a --disk
+  [FILE]` writes the plan, the root image and the platform layer straight into the
   file. No USB transfer, so it takes as long as unpacking the image.
-- `FILE` is optional: without it the file is `<distribution>.img` in the
-  current folder (`omarchy-a.img`, `minimal-linux.img`). `.img` because it
-  is a plain whole-disk image. If that file exists, `install` stops and
-  says to start it with `launch --disk` or to give another name; it never
-  overwrites a disk file.
+- `FILE` is any path (`--disk ~/Desktop/omarchy.img`). Without it the file
+  is `<distribution>-<board>.img` (`omarchy-a-j71b.img`) in Orchard's disks
+  folder: `~/Library/Application Support/Orchard/disks` on macOS,
+  `~/.local/share/orchard/disks` on Linux. The board is in the name because
+  the first start adds that device's firmware and device tree, so a disk
+  belongs to one kind of device. Not in the cache: the cache may be cleared
+  at any time, and this file holds the user's own data. `.img` because it is
+  a plain whole-disk image.
+- If the file exists, `install` stops and says to start it with
+  `launch --disk` or to give another name; it never overwrites a disk file.
 - Sparse, and an APFS clone of the unpacked root where the computer's
   filesystem can, so a second disk file costs almost nothing.
 - Grown on demand: the root partition is made large (the file stays sparse)
@@ -129,8 +134,9 @@ says so.
 ### 5. Starting it: `launch` treats the file like internal storage
 
 `orchard launch --disk [FILE]` (and the launcher window, picking a disk
-file). Without `FILE` it takes the one `.img` in the current folder, and
-lists them when there are several:
+file). Without `FILE` it takes the disks folder's file for the connected
+board and distribution (`launch omarchy-a --disk`), and lists the board's
+disks when it is ambiguous:
 
 1. reads the boot entries from the file's boot partition, the same entries
    m1n1 reads from the device;
@@ -146,7 +152,7 @@ Serial console and SSH over USB come up as on every boot.
 
 ## Order
 
-1. Disk file: `install --disk FILE`, with the finish step on first start.
+1. Disk file: `install --disk [FILE]`, with the finish step on first start.
    Checked in the VM, as the prototype was.
 2. `orchard-live-usb` and the NBD server in `crates/usb`, read-write, flush
    to fsync. VM first, then the J71b: a full Omarchy desktop from the file.
