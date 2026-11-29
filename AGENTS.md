@@ -1,5 +1,11 @@
 # Notes for coding agents
 
+This file is for every agent working in any OrchardLinux repository (orchard,
+tools, omarchy-a, linux, m1n1, mesa, packages and the rest), in any checkout
+anywhere, with or without a local orchard checkout. Each of those repositories'
+own AGENTS.md sends agents here first. Read this file at the start of every
+session, whatever the task.
+
 Several agents and people work on one machine at the same time, in different
 checkouts, sharing one Orchard cache (`~/.cache/orchard`), one Podman VM and
 the devices on the desk. The rules below keep that from breaking each other's
@@ -31,6 +37,24 @@ Nobody waits for something that has long failed.
   first failure, fix the cause, then start again.
 - CI: watch the run's jobs, not only its end; a failed job means the run has
   failed, so act on it at once instead of waiting for the rest.
+
+## Every build goes through `orchard build`
+
+Every image, payload, kernel, m1n1, initramfs, root file system and
+distribution is built with the orchard tool: `orchard build`, booted with
+`orchard run` or `orchard launch`. The tool calls orchard's producers in the
+right order, with the right inputs, cache and checks.
+
+- Never run a producer yourself (`producers/*.py`), never run a repository's
+  own build or release script in place of the tool (omarchy-a's
+  `release/package.py`, `make` in a kernel or m1n1 tree, `mkinitcpio`, a
+  hand-written `podman run`), and never copy their commands into a shell. A
+  result made that way is not what users get, and it is the most common
+  mistake agents make here.
+- To see what a build ran, use `orchard build --explain`; don't redo it by
+  hand.
+- If `orchard build` can't do what you need, fix or extend the tool or its
+  producers in a pull request. Don't work around it.
 
 ## Which orchard runs
 
