@@ -84,9 +84,9 @@ class DistributionContract(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             shared = self.components(root)
-            with self.assertRaisesRegex(ValueError, r'--kernel-dir apple-16k=DIRECTORY is not given.*orchard build'):
+            with self.assertRaisesRegex(ValueError, r'--kernel-dir apple-16k=DIRECTORY is not given: orchard\'s kernel/build makes it'):
                 inputs.resolve(['apple-16k'], {}, shared=shared)
-            with self.assertRaisesRegex(ValueError, '--pongo is not given'):
+            with self.assertRaisesRegex(ValueError, '--pongo is not given: orchard\'s boot/quiet/build-pongo.py makes it'):
                 inputs.resolve(['apple-16k'], {'apple-16k': root}, shared={**shared, 'pongo': None})
 
     def test_the_command_writes_the_document(self):

@@ -9,6 +9,18 @@ releasing, rename that section to the version (`## [0.3.0] - YYYY-MM-DD`). The
 release workflow uses that section as the GitHub release notes and fails if it
 is missing or empty.
 
+## Unreleased
+
+### Distributions
+
+- A distribution declares the orchard parts its release takes in its
+  `orchard.toml` (`[release] inputs = ["kernel", "m1n1", ...]`), and its
+  build script gets them handed over as `--inputs FILE` instead of calling
+  the `orchard` command back (`ORCHARD_TOOL` is gone). Run by hand, a build
+  says which part is missing and which orchard producer makes it.
+  `orchard.inputs` records m1n1's 32-bit build (`--m1n1-armv7`), and m1n1 and
+  Pongo for 32-bit roots where given.
+
 ## [0.3.13] - 2026-11-29
 
 ### Devices
