@@ -38,6 +38,14 @@ class ProjectFile(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'true or false'):
             distro.settings(self.root)
 
+    def test_inputs_lists_orchards_parts(self):
+        self.release('inputs = ["kernel", "m1n1-armv7", "tools"]\n')
+        self.assertEqual(distro.settings(self.root)['inputs'], ['kernel', 'm1n1-armv7', 'tools'])
+        for bad in ('inputs = ["kernel", "grub"]\n', 'inputs = "kernel"\n'):
+            self.release(bad)
+            with self.assertRaisesRegex(ValueError, 'orchard parts'):
+                distro.settings(self.root)
+
     def test_a_payload_project_is_no_distribution(self):
         (self.root / 'orchard.toml').write_text('name = "check"\n[payload]\nmodules = true\n')
         self.assertIsNone(distro.find(self.root))

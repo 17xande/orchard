@@ -187,11 +187,13 @@ name = "minimal-boot"            name = "minimal-linux"
 [payload]                        [release]
 transport = false                build = "tools/build.py"   # its own script composes the release
                                  selects-platform = true
+                                 inputs = ["kernel", "m1n1", "pongo", "tools"]
 ```
 
-In a distribution `orchard build` runs the script with `ORCHARD_CHECKOUT` (the
-snapshot whose producers it calls), with `--kernel-tree`,
-`ORCHARD_KERNEL_TREE`, which `orchard.inputs` builds the kernels from, and
+In a distribution `orchard build` gets the parts the release declares
+(`inputs`; with `--kernel-tree`, the kernels built from that tree) and runs
+the script with them as `--inputs FILE`, with `ORCHARD_CHECKOUT` (the
+snapshot whose producers it calls), and
 with `--packages`, `ORCHARD_PACKAGES`, a checkout of OrchardLinux/packages the
 distribution builds its image's changed `[orchard]` packages from (without
 a setting, a `packages` checkout beside the distribution's; the build prints

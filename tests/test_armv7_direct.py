@@ -134,13 +134,23 @@ class Inputs(unittest.TestCase):
     def test_one_document_is_one_root_architecture(self):
         with self.assertRaisesRegex(ValueError, 'one root architecture'):
             inputs.resolve(['apple-16k', 'apple-armv7'])
-        with self.assertRaisesRegex(ValueError, 'no m1n1 or Pongo'):
-            inputs.resolve(['apple-armv7'], shared={'m1n1': self.work / 'm1n1'})
         with self.assertRaisesRegex(ValueError, 'for ARMv7'):
             inputs.resolve(['apple-16k'], loaders={'p105': self.work / 'loader.bin'})
+        with self.assertRaisesRegex(ValueError, 'for ARMv7'):
+            inputs.resolve(['apple-16k'], shared={'m1n1_armv7': self.work / 'm1n1-armv7.macho'})
+
+    def test_m1n1s_32_bit_build_and_the_installers_loaders_are_recorded_where_given(self):
+        for name in ('m1n1-armv7.macho', 'm1n1.bin', 'pongo.bin'):
+            (self.work / name).write_bytes(name.encode())
+        document = inputs.resolve(['apple-armv7'], {'apple-armv7': self.work},
+                                  shared={'tools': self.tools, 'm1n1_armv7': self.work / 'm1n1-armv7.macho',
+                                          'm1n1': self.work / 'm1n1.bin', 'pongo': self.work / 'pongo.bin'},
+                                  loaders={'p105': self.work / 'loader.bin'})
+        self.assertEqual(document['shared']['m1n1_armv7'], str((self.work / 'm1n1-armv7.macho').resolve()))
+        self.assertEqual(set(document['shared']), {'tools', 'm1n1_armv7', 'm1n1', 'pongo'})
 
     def test_a_board_with_a_profile_needs_its_loader(self):
-        with self.assertRaisesRegex(ValueError, '--loader p105=FILE is not given'):
+        with self.assertRaisesRegex(ValueError, '--loader p105=FILE is not given: orchard\'s producers/cascadia.py makes it'):
             inputs.resolve(['apple-armv7'], {'apple-armv7': self.work}, shared={'tools': self.tools})
 
 
