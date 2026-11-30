@@ -68,7 +68,7 @@ Every device Orchard installs on. ✅ works · ❌ doesn't work yet · – no su
 | iPad Air 3 (Wi-Fi) | A12 | 🤔 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🤔 | ❌ | – |
 | iPad mini 5 (Cellular) | A12 | 🤔 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🤔 | ❌ | – |
 | iPad mini 5 (Wi-Fi) | A12 | 🤔 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🤔 | ❌ | – |
-| iPhone XR | A12 | ✅ | ❌ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | ❌ | [henrikklee](https://github.com/henrikklee) |
+| iPhone XR | A12 | ✅ | ❌ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | [henrikklee](https://github.com/henrikklee) |
 | iPhone XS | A12 | 🤔 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🤔 | ❌ | – |
 | iPhone XS Max | A12 | 🤔 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🤔 | ❌ | – |
 | iPhone XS Max (China) | A12 | 🤔 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🤔 | ❌ | – |
@@ -267,7 +267,7 @@ Boards Orchard builds for. States: working, should work, missing, none (no such 
 | `j211` | should work | missing | missing | missing | missing | should work | missing | missing | missing | missing | should work | should work | missing | missing | missing | missing | should work | missing | missing | should work | should work | should work | should work | missing | missing | missing | missing | missing |
 | `j217` | should work | missing | missing | missing | missing | should work | missing | missing | missing | missing | should work | should work | missing | missing | missing | missing | should work | missing | missing | should work | should work | should work | should work | missing | missing | missing | missing | missing |
 | `j218` | should work | missing | missing | missing | missing | should work | missing | missing | missing | missing | should work | should work | missing | missing | missing | missing | should work | missing | missing | should work | should work | should work | should work | missing | missing | missing | missing | missing |
-| `n841` | working | working | working | missing | working | working | missing | missing | missing | none | working | working | working | working | missing | missing | working | working | working | working | working | working | working | missing | missing | missing | missing | missing |
+| `n841` | working | working | working | missing | working | working | working | working | missing | none | working | working | working | working | missing | missing | working | working | working | working | working | working | working | missing | missing | missing | missing | missing |
 
 ## Drivers
 

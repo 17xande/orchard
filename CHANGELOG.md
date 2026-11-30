@@ -13,6 +13,11 @@ is missing or empty.
 
 ### Devices
 
+- iPhone XR: the accelerometer and gyroscope work, so the screen can
+  rotate with the phone. Orchard installs the phone's motion-sensor
+  firmware, and the kernel starts it and sets up its link to the
+  power controller.
+
 - Every device Orchard installs on is listed as supported: the
   compatibility table and device data no longer call any board
   "experimental", features nobody has tried yet read "should work", and
