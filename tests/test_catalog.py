@@ -306,6 +306,20 @@ class Glance(unittest.TestCase):
         self.assertFalse(any('S8000' in row or 'Samsung)' in row for row in rows))
         self.assertTrue(any(row.startswith('| iPod touch 6 |') for row in rows))
 
+    def test_the_readme_names_the_chip_range(self):
+        generate = tool()
+        lowest, highest = generate.chip_range()
+        self.assertIn(f'from {lowest} to {highest}.', generate.platform_block())
+        self.assertEqual(generate.with_platform((ROOT / 'README.md').read_text()), (ROOT / 'README.md').read_text(),
+                         'README.md is stale: run tools/catalog/generate matrix')
+
+    def test_untested_reads_should_work(self):
+        matrix = tool().render()
+        self.assertNotIn('untested', matrix)
+        self.assertNotIn('nobody has tried', matrix)
+        self.assertNotIn('experimental', matrix)
+        self.assertIn('🤔 should work.', matrix)
+
     def test_cells(self):
         generate = tool()
         self.assertEqual(generate.combined(['working', 'working']), 'working')

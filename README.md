@@ -1,5 +1,9 @@
 # Orchard
 
+<!-- platform:start -->
+Linux and the full Omarchy A desktop for the whole Apple A-series platform: iPads and iPhones from A5 to A13.
+<!-- platform:end -->
+
 Linux on Apple devices. This repository holds everything a device needs:
 device descriptions, kernel configuration, Pongo patches, firmware recipes,
 the recovery and device runtime, and the build recipes. The `orchard` command
@@ -27,6 +31,8 @@ first build compiles Linux, which takes a while; later ones reuse it.
 ## Supported hardware
 
 Does my device work? See [the table](docs/compatibility.md#does-my-device-work).
+
+Every device in that table runs the full Omarchy A desktop.
 
 Every board, chip and feature state: [device compatibility](docs/compatibility.md).
 

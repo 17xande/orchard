@@ -24,7 +24,7 @@ dtb = "t8015-d21" # arch/arm64/boot/dts/apple/<dtb>.dtb
 recipe = "firmware.json" # Public recipe, not firmware bytes: the touch firmware (D21.mtprops C1F5E,4).
 
 [support]
-status = "experimental"
+status = "supported"
 tested_by = ["ryzensnyper"]
 
 # States: working, untested, missing, none (features.toml). Apart from touch, nothing

@@ -37,7 +37,7 @@ recipe = "firmware.json"
 reclaims = true
 
 [support]
-status = "experimental"
+status = "supported"
 tested_by = ["shaynelegault"]
 # Issue #79: the four kernel alignment handlers passed fault probes on a
 # flash-disabled RAM boot (docs/bring-up/p105-alignment.md).

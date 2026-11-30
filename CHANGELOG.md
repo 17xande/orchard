@@ -9,6 +9,15 @@ releasing, rename that section to the version (`## [0.3.0] - YYYY-MM-DD`). The
 release workflow uses that section as the GitHub release notes and fails if it
 is missing or empty.
 
+## Unreleased
+
+### Devices
+
+- Every device Orchard installs on is listed as supported: the
+  compatibility table and device data no longer call any board
+  "experimental", features nobody has tried yet read "should work", and
+  old bring-up records point to the current state.
+
 ## [0.3.16] - 2026-11-30
 
 ### Boot

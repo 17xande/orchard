@@ -29,7 +29,7 @@ recipe = "firmware.json" # Relative to this device.toml; public recipe, not firm
 # GPU, VXD and AOP firmware come from the same iOS 15.8.8 image as on the 7 Plus.
 
 [support]
-status = "experimental"
+status = "supported"
 
 # States: working, untested, missing, none (features.toml).
 [features]

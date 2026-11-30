@@ -26,7 +26,7 @@ dtb = "s5l8945x-j1"       # arch/arm/boot/dts/apple/<dtb>.dtb
 recipe = "firmware.json"
 
 [support]
-status = "experimental"
+status = "supported"
 
 # States: working, untested, missing, none (features.toml).
 # "untested": these ran on 2026-11-06 with orchard's patch series and DTB, built

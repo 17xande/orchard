@@ -538,8 +538,8 @@ designed in detail:
 - **Per-distribution minimum requirements.** Installation follows from what a
   board has: a kernel and device tree, a boot method this Orchard implements
   (with its `boot.json` if it needs one), a firmware recipe and writable
-  internal storage (`hardware.install_blockers`). While this is experimental
-  that deliberately allows boards where other things don't work yet. A
+  internal storage (`hardware.install_blockers`). This deliberately allows boards
+  where some features don't work yet; the feature table says which. A
   distribution could later require more, such as working Wi-Fi or touch.
 - **The simulator as a target of the same workflow** (`--target simulator`):
   the same userspace and packaging as the devices with a VM kernel and

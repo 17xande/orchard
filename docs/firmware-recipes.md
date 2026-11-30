@@ -312,6 +312,6 @@ the J85 kernelcache of iOS 12.5.8 (16H88) and pin both:
 
 The J71, J85 and N51 kernelcaches of 16H88 hold the same files. J72's own
 image, 16H81, holds another LDR build
-(`9c9f33af3ce06f5b7ff80b07e150edc8169f69102b525a2bdf4fbf6ef9e2fac0`). The
-GPU is experimental there (`powervr.exp_hw_support=1`;
-[bring-up/gpu/a7-g3.md](bring-up/gpu/a7-g3.md)).
+(`9c9f33af3ce06f5b7ff80b07e150edc8169f69102b525a2bdf4fbf6ef9e2fac0`). There the
+GPU driver runs with `powervr.exp_hw_support=1`
+([bring-up/gpu/a7-g3.md](bring-up/gpu/a7-g3.md)).

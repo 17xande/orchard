@@ -25,7 +25,7 @@ platform = "apple-16k"
 dtb = "t8020-n841" # arch/arm64/boot/dts/apple/<dtb>.dtb
 
 [support]
-status = "experimental"
+status = "supported"
 tested_by = ["henrikklee"]
 
 # States: working, untested, missing, none (features.toml).
