@@ -1,5 +1,5 @@
 # iPad Pro (10.5-inch, Cellular) (J208): identity from public sources
-# (tools/catalog/generate). RAM sessions are recorded in docs/bring-up/j208.md; not in the build yet.
+# (tools/catalog/generate). RAM sessions are recorded in docs/bring-up/j208.md; what works: docs/devices/j208.md.
 schema = 1
 kind = "hardware.device"
 

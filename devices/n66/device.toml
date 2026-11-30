@@ -28,9 +28,9 @@ recipe = "firmware.json" # Pins this board's public IPSW; makes the touchscreen,
 status = "supported"
 tested_by = ["ricktav"]
 
-# States: working, untested, missing, none (features.toml). Nothing here has run on
-# this board with Orchard: "untested" means a driver binds in its device tree
-# (tools/catalog/drivers.json), plus the display's boot console.
+# States: working, untested, missing, none (features.toml). "working" was seen on this
+# board (ricktav); "untested" means a driver binds in its device tree
+# (tools/catalog/drivers.json) but it has not been shown to work here.
 [features]
 display = "working" # boot framebuffer, 1080x1920 (RAM boot and install 2026-11-23)
 screen_off = "working" # dark on Power, Home or Power lights it again in 1-15 ms (Omarchy A from storage, 2026-11-23)
