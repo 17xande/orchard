@@ -13,6 +13,13 @@ is missing or empty.
 
 ### Devices
 
+- iPhone XR: its SmartIO coprocessor runs under Linux. The phone's boot
+  data lists SmartIO's firmware (Apple's SIO component) as one iBoot
+  loads, and Orchard's tools give it to iBoot before m1n1, as iBoot does
+  on iOS. Any board's firmware can list such components
+  (`loaded_by_iboot` in boot.json); the catalog generator keeps the list
+  and reads each file from the IPSW.
+
 - iPhone XR: the accelerometer and gyroscope work, so the screen can
   rotate with the phone. Orchard installs the phone's motion-sensor
   firmware, and the kernel starts it and sets up its link to the
