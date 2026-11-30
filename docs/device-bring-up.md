@@ -4,8 +4,9 @@ Bring an unknown device, reuse the closest port, attempt a RAM boot, and contrib
 
 Field reports include the iPad mini 2 [Wi-Fi (J85)](bring-up/j85.md) and
 [Cellular (J86)](bring-up/j86.md), and the [iPhone XR (N841)](bring-up/n841.md),
-the first A12 board. These record experimental observations,
-not supported installation profiles.
+the first A12 board. They record those boards' first boots; all three now
+install and run the full Omarchy A desktop
+([compatibility](compatibility.md#does-my-device-work)).
 
 ## 1. Set up
 

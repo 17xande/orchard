@@ -28,6 +28,8 @@ first build compiles Linux, which takes a while; later ones reuse it.
 
 Does my device work? See [the table](docs/compatibility.md#does-my-device-work).
 
+Every device in that table runs the full Omarchy A desktop.
+
 Every board, chip and feature state: [device compatibility](docs/compatibility.md).
 
 ## Install a system

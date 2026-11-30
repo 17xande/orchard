@@ -306,6 +306,13 @@ class Glance(unittest.TestCase):
         self.assertFalse(any('S8000' in row or 'Samsung)' in row for row in rows))
         self.assertTrue(any(row.startswith('| iPod touch 6 |') for row in rows))
 
+    def test_untested_reads_should_work(self):
+        matrix = tool().render()
+        self.assertNotIn('untested', matrix)
+        self.assertNotIn('nobody has tried', matrix)
+        self.assertNotIn('experimental', matrix)
+        self.assertIn('🤔 should work.', matrix)
+
     def test_cells(self):
         generate = tool()
         self.assertEqual(generate.combined(['working', 'working']), 'working')

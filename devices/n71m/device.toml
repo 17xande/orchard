@@ -25,7 +25,7 @@ dtb = "s8003-n71m" # arch/arm64/boot/dts/apple/<dtb>.dtb
 recipe = "firmware.json" # Pins this board's public IPSW; makes the touchscreen, VXD, AOP, SmartIO, Wi-Fi and Bluetooth firmware, and the GPU firmware from the iPad 5's iPadOS 16.7.10.
 
 [support]
-status = "experimental"
+status = "supported"
 tested_by = ["jeroentrappers"] # RAM hardware-check on an iPhone 6s (TSMC) 2026-11-29
 
 # States: working, untested, missing, none (features.toml).
