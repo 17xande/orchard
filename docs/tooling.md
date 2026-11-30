@@ -31,9 +31,8 @@ There is no wheel: orchard runs from a checkout. One version for the repository 
 
 ## Getting started (done)
 
-`git clone`, `./setup`, `orchard run examples/minimal-boot`. `./setup` installs
-the `orchard` command with OrchardLinux/tools' `install.sh` and runs `orchard
-doctor`, which shows what the computer has and lacks, each with what it is
+OrchardLinux/tools' `install.sh`, `git clone`, `orchard run
+examples/minimal-boot`. `orchard doctor` shows what the computer has and lacks, each with what it is
 needed for; `orchard setup NAME` gets one. `orchard update` replaces the
 command with its newest build. Pongo comes from the latest release while its
 recipe is unchanged, so most builds need no Xcode.
