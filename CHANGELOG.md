@@ -24,6 +24,10 @@ is missing or empty.
   (`orchard install --disk`): it attaches the file over the USB cable as its
   disk, installs onto it as onto its own storage, records the device on the
   file's boot partition, and restarts the device into iOS.
+- A system installed into a disk file starts from it (`orchard launch
+  --disk`): orchard's initrd attaches the file over USB before it looks for
+  the root, the disk program keeps serving it from memory after the switch
+  to the root, and a clean shutdown tells the computer it is done.
 
 ## [0.3.14] - 2026-11-30
 

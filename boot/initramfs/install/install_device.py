@@ -55,6 +55,17 @@ STORAGE_FENCE = Path('/usr/libexec/orchard/storage-fence')
 STORAGE_READY = Path('/run/orchard/storage-ready')
 STORAGE_FAILED = Path('/run/orchard/storage-failed')
 
+DISK_SHUTDOWN = r'''#!/bin/sh
+# orchard: this root is a disk file on the computer (orchard launch --disk). systemd runs this
+# after the root is read-only; the disk program then lets the disk go, and the computer stops
+# serving it. The program's argv[0] starts with @, so systemd left it running.
+for dir in /proc/[0-9]*; do
+    case "$(tr '\000' ' ' < "$dir/cmdline" 2>/dev/null)" in
+    @*orchard-disk-usb*) kill -USR1 "${dir#/proc/}" ;;
+    esac
+done
+'''
+
 PIN_CHECK = r'''#!/bin/sh
 # Lock-screen PIN check for the orchard-pin PAM service (pam_exec expose_authtok).
 # The PIN arrives on stdin, NUL-terminated; /etc/orchard/pin holds user:sha512-crypt.
@@ -866,6 +877,11 @@ def finish(plan, target, present, secrets):
     if record:
         # A disk file on the computer (install --disk) says which device and system it was made for.
         write_text(boot_mount / 'orchard/disk.json', json.dumps(record, sort_keys=True) + '\n')
+        # At shutdown, once the root is read-only, the disk is let go: the computer then knows the
+        # system shut down, not that the cable dropped (orchard-disk-usb, SIGUSR1).
+        hook = target / 'usr/lib/systemd/system-shutdown/orchard-disk'
+        write_text(hook, DISK_SHUTDOWN)
+        hook.chmod(0o755)
 
 
 def install(plan, stream):

@@ -3,8 +3,9 @@
 It turns the "Live" mode in
 [platforms-and-builds.md](platforms-and-builds.md#projects-producers-and-boot-planned)
 into steps. Status: part 2, serving the file over raw USB, is built and
-tested in a VM ([disk-protocol.md](disk-protocol.md)); part 1,
-`install --disk`, is built and not yet run on a device; the rest is a plan.
+tested in a VM ([disk-protocol.md](disk-protocol.md)); parts 1, 3 and 5
+(`install --disk`, reconnecting, `launch --disk`) are built and not yet run
+on a device; part 4's kernel change and the launcher window are open.
 
 ## What the user gets
 
@@ -109,9 +110,9 @@ uses.
   memory it can't get. No swap on the network disk.
 - It starts in stage 1 and keeps running after the switch to the real root,
   from RAM.
-- On the computer, the server keeps running when the terminal closes (a
-  launchd or systemd user job started by `launch`) and asks the device to
-  shut down cleanly before it stops.
+- On the computer, `launch --disk` serves in the foreground until the system
+  shuts down; a second Ctrl-C stops it like pulling the power. Later: a
+  launchd or systemd user job, so it outlives the terminal.
 
 ### 3. Reconnecting after the cable drops
 
@@ -175,9 +176,14 @@ Serial console and SSH over USB come up as on every boot.
    again). Checked against a real kernel in the VM; not yet over real USB.
 2. Built: `install --disk [FILE]`, the install's target as a file, written
    and finished by the install system over USB. Next: the J71b.
-3. Reconnect on real USB: the computer reopens the device when it comes back
-   (in `launch`). Tested by pulling the cable under load, then fsck.
-4. `launch --disk`, then the launcher window.
+3. Built: reconnect on real USB: `launch --disk` finds the device again by
+   its ECID (in its USB serial), at any port. Next: pulling the cable under
+   load on the J71b, then fsck.
+4. Built: `launch --disk` (stage 1's `disk/run` hook from install-tools'
+   `disk-root`; the disk program named `@…` so systemd leaves it running; a
+   shutdown hook that lets the disk go once the root is read-only, so the
+   computer ends cleanly; the computer kept from idle sleep while it
+   serves). Open: the launcher window, which needs its design first.
 5. Sleep: the dwc2 change in OrchardLinux/linux, then sleep and wake with
    the cable in and out.
 

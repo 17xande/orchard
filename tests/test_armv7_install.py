@@ -96,12 +96,16 @@ class Finish(unittest.TestCase):
         self.assertEqual((root / 'boot/loader/loader.conf').read_text(), 'default omarchy-33333333-*\n')
 
         self.assertFalse((root / 'boot/orchard/disk.json').exists(), 'only a disk file says whose it is')
+        self.assertFalse((root / 'usr/lib/systemd/system-shutdown/orchard-disk').exists())
 
     def test_a_disk_file_says_which_device_and_system_it_was_made_for(self):
         import json
         record = {'ecid': '11223344556677', 'board': 'j71b', 'distribution': 'Omarchy A'}
         root = self.run_finish(b'KERNEL', {'partuuid': '44444444-0000-4000-8000-000000000001'}, disk_file=record)
         self.assertEqual(json.loads((root / 'boot/orchard/disk.json').read_text()), record)
+        hook = root / 'usr/lib/systemd/system-shutdown/orchard-disk'
+        self.assertTrue(hook.stat().st_mode & 0o100, 'systemd runs it at shutdown')
+        self.assertIn('kill -USR1', hook.read_text())
 
 
 if __name__ == '__main__':
