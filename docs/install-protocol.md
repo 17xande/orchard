@@ -15,6 +15,12 @@ The host boots the release's kernel with the install add-on appended to its
 initrd, as today (`install_direct.add_on`). The add-on needs only:
 
 - `install/ecid`: the device the host means, checked by the receiver;
+- `install/disk` and `install/orchard-disk-usb`, only for an install into a
+  disk file on the computer (`install --disk`): the hook starts
+  `orchard-disk-usb` on its own interface ([disk-protocol.md](disk-protocol.md)),
+  the receiver takes the disk it attaches (`/run/orchard/disk`, waiting up to
+  120 s for the host to serve it) instead of the internal one, and after
+  `done` the device restarts instead of starting the new root;
 - the programs and files of `install-tools.tar.gz`, unchanged.
 
 `authorized_keys` and `host_key` are optional: an install over raw USB needs

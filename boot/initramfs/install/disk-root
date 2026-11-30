@@ -1,0 +1,45 @@
+# A system whose root is a disk file on the computer (orchard launch --disk; docs/live-root.md),
+# sourced by orchard's initrd before it looks for the root. The computer appends it as /disk/run,
+# with /disk/orchard-disk-usb and /disk/ecid. It brings up the USB gadget with the disk's
+# interface beside serial and network, and waits until the computer serves the disk; the initrd
+# then finds root=PARTUUID= on it as on internal storage. orchard-disk-usb keeps running after
+# the switch to the root, from memory, until the device powers off.
+mkdir -p /run/orchard /sys/kernel/config /dev/usb-ffs/disk
+mount -t configfs -o nodev,noexec,nosuid configfs /sys/kernel/config 2>/dev/null
+g=/sys/kernel/config/usb_gadget/orchard-system
+board=$(tr '\000' '\n' < /proc/device-tree/compatible | head -1)
+identity=$(sh /etc/orchard/usb-identity 2>/dev/null) ||
+    identity="BOOT:$(cat /proc/sys/kernel/random/boot_id) BOARD:${board#apple,}"
+# The ECID first: the computer finds this device by it again after a replug, at any port.
+# Otherwise as the initrd's own gadget (its usb_gadget keeps this one).
+mkdir "$g" &&
+echo 0x05ac > "$g/idVendor" &&
+echo 0x1014 > "$g/idProduct" &&
+echo 0xef > "$g/bDeviceClass" &&
+echo 0x02 > "$g/bDeviceSubClass" &&
+echo 0x01 > "$g/bDeviceProtocol" &&
+mkdir -p "$g/strings/0x409" "$g/configs/c.1/strings/0x409" &&
+echo 'Orchard Linux' > "$g/strings/0x409/manufacturer" &&
+echo 'Orchard Linux' > "$g/strings/0x409/product" &&
+echo "ECID:$(cat /disk/ecid) $identity" > "$g/strings/0x409/serialnumber" &&
+echo 'USB network, serial and disk' > "$g/configs/c.1/strings/0x409/configuration" &&
+echo 500 > "$g/configs/c.1/MaxPower" &&
+mkdir "$g/functions/ncm.usb0" "$g/functions/acm.usb0" "$g/functions/ffs.disk" &&
+ln -s "$g/functions/ncm.usb0" "$g/configs/c.1/ncm.usb0" &&
+ln -s "$g/functions/acm.usb0" "$g/configs/c.1/acm.usb0" &&
+mount -t functionfs disk /dev/usb-ffs/disk || stop 'could not set up USB for the disk on the computer'
+# Its descriptors before the gadget binds. It never exits while the gadget is up.
+/disk/orchard-disk-usb > /dev/kmsg 2>&1 &
+n=0
+while [ ! -e /dev/usb-ffs/disk/ep2 ] && [ $n -lt 50 ]; do sleep 0.1; n=$((n + 1)); done
+[ -e /dev/usb-ffs/disk/ep2 ] || stop 'the disk program did not start'
+ln -s "$g/functions/ffs.disk" "$g/configs/c.1/ffs.disk"
+basename "$(ls -d /sys/class/udc/* | head -1)" > "$g/UDC"
+echo 'orchard initrd: waiting for the computer to serve the disk (orchard launch --disk)'
+n=0
+until grep -q '^/dev/' /run/orchard/disk 2>/dev/null; do
+    sleep 1
+    n=$((n + 1))
+    [ $((n % 30)) -ne 0 ] || echo "orchard initrd: still waiting for the disk ($n s)"
+done
+echo "orchard initrd: the disk is $(cat /run/orchard/disk)"

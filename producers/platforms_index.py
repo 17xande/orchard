@@ -66,9 +66,10 @@ INSTALL_TOOLS = ('orchard-write', 'orchard-install-usb', 'dropbear', 'resize2fs'
 OPTIONAL_INSTALL_TOOLS = ('orchard-disk-usb',)
 # The installer system's start script and DHCP setup, and the finishing program the USB
 # receiver runs inside the new root with the boot-entries script it calls, packed beside
-# the tools so an installer that only has the release can build the add-on.
+# the tools so an installer that only has the release can build the add-on; and the hook that
+# starts a system from a disk file on the computer (orchard launch --disk).
 INSTALL_FILES = ROOT / 'boot/initramfs/install'
-INSTALL_DATA = ('run', 'udhcpd.conf', 'install_device.py', 'boot-entries')
+INSTALL_DATA = ('run', 'udhcpd.conf', 'install_device.py', 'boot-entries', 'disk-root')
 INSTALL_SOURCES = {name: INSTALL_FILES / name for name in INSTALL_DATA}
 LOADERS = ('pongo.bin', 'm1n1.bin')
 REPOSITORY = 'OrchardLinux/orchard'

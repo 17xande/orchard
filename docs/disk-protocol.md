@@ -34,6 +34,14 @@ request to 512 KiB (`max_sectors_kb`), which bounds what waits in memory
 while the link is gone. It never exits while the gadget is up: a FunctionFS
 function whose ep0 closes unbinds the whole gadget.
 
+For a root on the disk (`launch --disk`) its `argv[0]` starts with `@`, so
+systemd doesn't kill it at shutdown, and `SIGUSR1` makes it let the disk go
+(`NBD_CMD_DISCONNECT`): the kernel's disconnect request reaches the
+computer, which then knows the system shut down rather than the cable
+dropping. A system installed into a disk file has a systemd shutdown hook
+(`/usr/lib/systemd/system-shutdown/orchard-disk`) that sends it once the
+root is read-only.
+
 ## Finding it
 
 | | |

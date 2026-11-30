@@ -3,7 +3,9 @@
 It turns the "Live" mode in
 [platforms-and-builds.md](platforms-and-builds.md#projects-producers-and-boot-planned)
 into steps. Status: part 2, serving the file over raw USB, is built and
-tested in a VM ([disk-protocol.md](disk-protocol.md)); the rest is a plan.
+tested in a VM ([disk-protocol.md](disk-protocol.md)); parts 1, 3 and 5
+(`install --disk`, reconnecting, `launch --disk`) are built and not yet run
+on a device; part 4's kernel change and the launcher window are open.
 
 ## What the user gets
 
@@ -64,22 +66,27 @@ file takes its place:
   name because the disk gets that device's firmware and device tree. Not in
   the cache: the cache may be cleared at any time, and this file holds the
   user's own data. `.img` because it is a plain whole-disk image.
-- The device's ECID is recorded inside the disk (on the boot partition),
-  not in the name: a readable name, and the exact device still known.
+- The device's ECID is recorded inside the disk (`orchard/disk.json` on the
+  boot partition, with the board and the distribution), not in the name: a
+  readable name, and the exact device still known.
 - A disk recorded for that device (and distribution) already exists:
   `install` asks whether to replace it or make a second one, which gets
   `-2` (then `-3` …) in its name: `omarchy-a-j71b-2.img`. Replacing erases
   what the user kept on it, so it says so and is never the default; without
   a terminal to ask, `--replace` or `--another` answers. A given `FILE`
   that exists is never overwritten without the same question.
-- The computer writes the layout and the root image into the file itself:
-  the same bytes it would stream, with no USB transfer. The file is sparse,
-  and the root partition is made large and grown into on first start.
-- The install system on the device then attaches the file over USB (part 2)
-  and runs the finish step on it as on its own storage: firmware, the
-  kernel package, the account, the boot entry.
-- The install ends as an install ends. Starting the system later, with or
-  without the device plugged in at that moment, is `launch` (part 5).
+- The computer makes the file with an empty GPT (32 GB, `ORCHARD_DISK_GB`;
+  sparse, so it takes only what is written) and serves it; the install
+  system attaches it over USB (part 2) and installs onto it exactly as onto
+  its own storage: the plan, the root image streamed and written, then the
+  finish step (firmware, the kernel package, the account, the boot entry).
+  The add-on's `install/disk` tells the install system to do so. Nothing of
+  the install is new; the root's bytes cross the cable twice (in, and out
+  to the file), which a later step can save by having the computer write
+  them into the file itself.
+- The install ends as an install ends, but the device then restarts into
+  iOS: the system is in the file. Starting it later, with or without the
+  device plugged in at that moment, is `launch` (part 5).
 
 ### 2. Serving the file over raw USB
 
@@ -103,9 +110,9 @@ uses.
   memory it can't get. No swap on the network disk.
 - It starts in stage 1 and keeps running after the switch to the real root,
   from RAM.
-- On the computer, the server keeps running when the terminal closes (a
-  launchd or systemd user job started by `launch`) and asks the device to
-  shut down cleanly before it stops.
+- On the computer, `launch --disk` serves in the foreground until the system
+  shuts down; a second Ctrl-C stops it like pulling the power. Later: a
+  launchd or systemd user job, so it outlives the terminal.
 
 ### 3. Reconnecting after the cable drops
 
@@ -167,11 +174,16 @@ Serial console and SSH over USB come up as on every boot.
 1. Done: `orchard-disk-usb` and the server in `crates/usb`, read-write,
    flush to fsync, with the reconnect of part 3 (requests owed are sent
    again). Checked against a real kernel in the VM; not yet over real USB.
-2. `install --disk [FILE]`: the install's target as a file, finished by the
-   install system over USB. VM first, then the J71b.
-3. Reconnect on real USB: the computer reopens the device when it comes back
-   (in `launch`). Tested by pulling the cable under load, then fsck.
-4. `launch --disk`, then the launcher window.
+2. Built: `install --disk [FILE]`, the install's target as a file, written
+   and finished by the install system over USB. Next: the J71b.
+3. Built: reconnect on real USB: `launch --disk` finds the device again by
+   its ECID (in its USB serial), at any port. Next: pulling the cable under
+   load on the J71b, then fsck.
+4. Built: `launch --disk` (stage 1's `disk/run` hook from install-tools'
+   `disk-root`; the disk program named `@…` so systemd leaves it running; a
+   shutdown hook that lets the disk go once the root is read-only, so the
+   computer ends cleanly; the computer kept from idle sleep while it
+   serves). Open: the launcher window, which needs its design first.
 5. Sleep: the dwc2 change in OrchardLinux/linux, then sleep and wake with
    the cable in and out.
 

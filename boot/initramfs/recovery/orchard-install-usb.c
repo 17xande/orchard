@@ -1010,6 +1010,24 @@ static int find_disk(char *message, size_t size)
 {
     if (cfg.disk[0])
         return 0;
+    /* An install into a disk file on the computer (the add-on's install/disk): orchard-disk-usb
+     * attaches it and writes its node to RUN/disk once the computer serves it. */
+    char marker[300];
+    join(marker, sizeof(marker), cfg.tools, "disk");
+    if (!access(marker, F_OK)) {
+        char record[300], node[256];
+        join(record, sizeof(record), cfg.run, "disk");
+        for (int tries = 0; tries < 1200; tries++) {
+            first_line(record, node, sizeof(node));
+            if (!strncmp(node, "/dev/", 5)) {
+                snprintf(cfg.disk, sizeof(cfg.disk), "%s", node);
+                return 0;
+            }
+            usleep(100000);
+        }
+        snprintf(message, size, "The disk file on the computer was not attached within 120 s");
+        return -1;
+    }
     for (int tries = 0; tries < 300; tries++) {
         DIR *d = opendir("/sys/class/block");
         struct dirent *e;

@@ -351,21 +351,33 @@ static struct nlattr *nl_find(struct nl *m, uint16_t type)
     return NULL;
 }
 
+/* The network block device's netlink family on a fresh socket in M, or -1. */
+static int nbd_family(struct nl *m)
+{
+    m->fd = socket(AF_NETLINK, SOCK_RAW | SOCK_CLOEXEC, NETLINK_GENERIC);
+    if (m->fd < 0)
+        return -1;
+    nl_start(m, GENL_ID_CTRL, CTRL_CMD_GETFAMILY, 1);
+    nl_attr(m, CTRL_ATTR_FAMILY_NAME, NBD_GENL_FAMILY_NAME, sizeof(NBD_GENL_FAMILY_NAME));
+    if (nl_talk(m))
+        return close(m->fd), -1;
+    struct nlattr *id = nl_find(m, CTRL_ATTR_FAMILY_ID);
+    if (!id)
+        return close(m->fd), errno = ENOENT, -1;
+    return *(uint16_t *)((char *)id + NLA_HDRLEN);
+}
+
+/* The attached disk's number (nbdN), for letting it go. */
+static int nbd_number = -1;
+
 /* Gives the kernel's network block device SOCKET as a disk of SIZE bytes; the node it became. */
 static int kernel_attach(int socket_fd, uint64_t size, char *node, size_t node_size)
 {
     struct nl m = {0};
-    m.fd = socket(AF_NETLINK, SOCK_RAW | SOCK_CLOEXEC, NETLINK_GENERIC);
-    if (m.fd < 0)
+    int found = nbd_family(&m);
+    if (found < 0)
         return -1;
-    nl_start(&m, GENL_ID_CTRL, CTRL_CMD_GETFAMILY, 1);
-    nl_attr(&m, CTRL_ATTR_FAMILY_NAME, NBD_GENL_FAMILY_NAME, sizeof(NBD_GENL_FAMILY_NAME));
-    if (nl_talk(&m))
-        return close(m.fd), -1;
-    struct nlattr *id = nl_find(&m, CTRL_ATTR_FAMILY_ID);
-    if (!id)
-        return close(m.fd), errno = ENOENT, -1;
-    uint16_t family = *(uint16_t *)((char *)id + NLA_HDRLEN);
+    uint16_t family = (uint16_t)found;
     nl_start(&m, family, NBD_CMD_CONNECT, NBD_GENL_VERSION);
     uint64_t block = BLOCK;
     /* Flush and FUA reach the computer's fsync; trim punches holes in the file. No timeout: a
@@ -387,6 +399,7 @@ static int kernel_attach(int socket_fd, uint64_t size, char *node, size_t node_s
     if (!index)
         return errno = EPROTO, -1;
     unsigned number = *(uint32_t *)((char *)index + NLA_HDRLEN);
+    nbd_number = (int)number;
     snprintf(node, node_size, "/dev/nbd%u", number);
     /* What one request may carry, and so what waits here per request while the link is gone:
      * 512 KiB keeps the whole queue to tens of MiB. */
@@ -398,6 +411,44 @@ static int kernel_attach(int socket_fd, uint64_t size, char *node, size_t node_s
     if (sys >= 0)
         close(sys);
     return 0;
+}
+
+/* Lets the disk go (NBD_CMD_DISCONNECT): the kernel sends its disconnect request, which reaches
+ * the computer, and the computer stops serving. For a clean shutdown, once the root is read-only. */
+static int kernel_detach(void)
+{
+    if (nbd_number < 0)
+        return errno = ENODEV, -1;
+    struct nl m = {0};
+    int family = nbd_family(&m);
+    if (family < 0)
+        return -1;
+    uint32_t index = (uint32_t)nbd_number;
+    nl_start(&m, (uint16_t)family, NBD_CMD_DISCONNECT, NBD_GENL_VERSION);
+    nl_attr(&m, NBD_ATTR_INDEX, &index, sizeof(index));
+    int failed = nl_talk(&m);
+    close(m.fd);
+    return failed ? -1 : 0;
+}
+
+/* SIGUSR1 asks for the disk to be let go: orchard's shutdown hook sends it once the root is
+ * read-only. Every other thread blocks the signal, so it arrives here. */
+static void *detach_thread(void *unused)
+{
+    (void)unused;
+    sigset_t set;
+    sigemptyset(&set);
+    sigaddset(&set, SIGUSR1);
+    for (;;) {
+        int signal_number;
+        if (sigwait(&set, &signal_number))
+            continue;
+        if (kernel_detach())
+            say("letting the disk go: %s", strerror(errno));
+        else
+            say("letting the disk go");
+    }
+    return NULL;
 }
 #endif
 
@@ -745,6 +796,18 @@ int main(int argc, char **argv)
     /* The disk may be the system's root: this program must never wait on it to page itself in or
      * on the kernel freeing memory for it. */
     if (!cfg.test || cfg.kernel) {
+        /* Its argv[0] starting with '@' keeps systemd from killing it at shutdown, as the root's
+         * storage daemon; it stays until the device powers off. */
+        if (argv[0][0] && argv[0][0] != '@')
+            argv[0][0] = '@';
+        sigset_t set;
+        sigemptyset(&set);
+        sigaddset(&set, SIGUSR1);
+        pthread_sigmask(SIG_BLOCK, &set, NULL);
+        pthread_t detacher;
+        if (pthread_create(&detacher, NULL, detach_thread, NULL))
+            die("thread");
+        pthread_detach(detacher);
         if (mlockall(MCL_CURRENT | MCL_FUTURE))
             say("mlockall: %s", strerror(errno));
         if (prctl(PR_SET_IO_FLUSHER, 1, 0, 0, 0))
