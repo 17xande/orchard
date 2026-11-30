@@ -11,6 +11,12 @@ is missing or empty.
 
 ## Unreleased
 
+### Devices
+
+- iPhone 7 and 7 Plus: the GPU starts. Orchard now takes the T8010 GPU
+  firmware from iPadOS 17.7.11, the build the GPU driver is written for;
+  the phones' own iOS 15.8.8 firmware crashed at start.
+
 ## [0.3.17] - 2026-12-01
 
 ### Devices
