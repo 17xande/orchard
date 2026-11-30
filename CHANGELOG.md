@@ -11,6 +11,13 @@ is missing or empty.
 
 ## [0.3.16] - 2026-11-30
 
+### Boot
+
+- m1n1 takes the A12's code on the A12X/A12Z (2018 and 2020 iPad Pros) where
+  Apple's device tree shows the same hardware (storage, kernel handoff, CPU
+  start addresses), instead of refusing. Untested: no boot path into these
+  iPads exists yet.
+
 ### Install
 
 - A system whose release names a ready file (Omarchy A: its PIN screen is
