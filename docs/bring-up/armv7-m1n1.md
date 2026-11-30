@@ -13,7 +13,7 @@ the Cascadia loader too, and that route stays the comparison.
 
 ## How it starts
 
-orchard2's `ibss` route (OrchardLinux/tools, `docs/run.md`): from a boot ROM
+orchard's `ibss` route (OrchardLinux/tools, `docs/run.md`): from a boot ROM
 that checkm8 from a Raspberry Pi Pico entered, or from kDFU, the host starts
 Apple's patched iBSS and sends the patched iBEC, which waits in recovery
 mode. The host sends Apple's `DeviceTree` and runs `devicetree`, sends m1n1
@@ -53,7 +53,7 @@ tree and a stand-in for iBoot that loads the Mach-O and passes boot arguments:
 - a payload boot into a stand-in zImage that printed the registers Linux
   would get, with the filled tree dumped and read back.
 
-On the host: the boot-entry tests with an LwVM disk; that the IMG3 orchard2
+On the host: the boot-entry tests with an LwVM disk; that the IMG3 orchard
 sends is byte for byte the one the earlier Python producer made; that the
 P105's patched iBSS and iBEC are byte for byte Project Cascadia's. The 64-bit
 build from the same source boots a J71b.
@@ -63,15 +63,15 @@ map loading inside m1n1, timing, A5X and A6 boards.
 
 ## First device session (P105)
 
-The tablet in DFU mode from the Pico (`orchard2 devices` shows it as
+The tablet in DFU mode from the Pico (`orchard devices` shows it as
 `pwned checkm8`), or in kDFU. In this order, each step only if the one
 before worked:
 
-1. `orchard2 run --bare`: m1n1 alone. Text on the screen and on serial shows
+1. `orchard run --bare`: m1n1 alone. Text on the screen and on serial shows
    the entry, the boot arguments and that iBoot leaves the display on.
-2. USB: `orchard2 devices` lists the tablet in m1n1 mode, so the proxy
+2. USB: `orchard devices` lists the tablet in m1n1 mode, so the proxy
    answers.
-3. `orchard2 run` in a payload project: Linux reaches the USB serial login
+3. `orchard run` in a payload project: Linux reaches the USB serial login
    and SSH. Shows the hand-off, the filled tree and that iBEC takes the
    payload behind m1n1.
 4. Storage from the proxy: `main_storage_init`, time to load the maps, then
@@ -79,7 +79,7 @@ before worked:
 5. A boot entry from flash (needs a boot partition, which no installer makes
    yet).
 
-If a step fails, `orchard2 run --autogo` boots the same project through
+If a step fails, `orchard run --autogo` boots the same project through
 Cascadia's loader. Both routes start the same patched iBSS and iBEC in the
 same way, so where `--autogo` boots and step 1 does not, the fault is in
 m1n1 or its hand-off, and where neither does, it is before them.
