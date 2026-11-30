@@ -618,9 +618,10 @@ jobs:
           gh release create "$TAG" assets/* --verify-tag --latest --title "$TAG" --notes-file notes.md
           echo "published=true" >> "$GITHUB_OUTPUT"
           echo "Published $TAG" >> "$GITHUB_STEP_SUMMARY"
-      # Omarchy A's nightly then runs on this release at once; Omarchy A's own
-      # releases take orchard's latest release. Dispatching another repository's
-      # workflow needs a token with Actions write on OrchardLinux/omarchy-a.
+      # Omarchy A then releases main on this orchard as its next patch release,
+      # when its latest release was built on an older orchard (its ci/release).
+      # Dispatching another repository's workflow needs a token with Actions
+      # write on OrchardLinux/omarchy-a.
       - name: Build Omarchy A on this release
         if: steps.publish.outputs.published == 'true'
         env:
@@ -630,7 +631,7 @@ jobs:
             echo "::warning::Secret OMARCHY_A_DISPATCH_TOKEN is not set: Omarchy A was not started on $TAG"
             exit 0
           fi
-          gh workflow run build.yml -R OrchardLinux/omarchy-a --ref main -f hardware_tag="$TAG" -f nightly=true
+          gh workflow run build.yml -R OrchardLinux/omarchy-a --ref main -f orchard_release="$TAG"
   nightly:
     # Every nightly is its own immutable pre-release, nightly-YYYYMMDD-<commit>;
     # the release `nightly` only points at the newest (latest.json), and nightlies
