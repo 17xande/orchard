@@ -148,12 +148,15 @@ class GadgetIdentity(unittest.TestCase):
     def test_installed_and_ram_gadgets_use_the_same_stable_serial_before_binding(self):
         (self.tree / 'serial-number').write_bytes(b'HardwareSerialA\0')
         expected = self.serial().stdout.strip()
-        for relative in ('boot/initramfs/root/init', 'boot/session/usb-session'):
-            with self.subTest(path=relative):
+        for relative, rescue in (('boot/initramfs/root/init', False), ('boot/initramfs/root/init', True),
+                                 ('boot/session/usb-session', False)):
+            with self.subTest(path=relative, rescue=rescue):
                 source = (ROOT / relative).read_text()
                 if relative.endswith('/init'):
                     start = source.index('usb_gadget() {')
-                    source = source[start:source.index('\nusb_gadget ||', start)] + '\nusb_gadget'
+                    source = source[start:source.index('\n}', start) + 2] + '\nusb_gadget'
+                    if rescue:
+                        source = source.replace('orchard-system', 'orchard-rescue-fixture') + ' rescue'
                 else:
                     source = source[source.index('name=$(cat'):source.index('\nifconfig ')]
                 for directory in ('sys/kernel/config/usb_gadget', 'sys/class/udc/usbdev',
@@ -170,11 +173,15 @@ class GadgetIdentity(unittest.TestCase):
                 subprocess.run(['sh', '-ec', 'mount() { :; };\n' + source], check=True, capture_output=True,
                                env={**os.environ, 'ORCHARD_DEVICE_TREE': str(self.tree)})
                 name = 'orchard-system' if relative.endswith('/init') else 'ram-test'
+                if rescue:
+                    name = 'orchard-rescue-fixture'
                 gadget = self.root / 'sys/kernel/config/usb_gadget' / name
                 self.assertEqual((gadget / 'strings/0x409/serialnumber').read_text().strip(), expected)
                 self.assertEqual((gadget / 'UDC').read_text().strip(), 'usbdev')
-                for function in ('ncm.usb0', 'acm.usb0'):
-                    self.assertTrue((gadget / 'configs/c.1' / function).is_symlink())
+                self.assertTrue((gadget / 'configs/c.1/acm.usb0').is_symlink())
+                self.assertEqual((gadget / 'configs/c.1/ncm.usb0').is_symlink(), not rescue)
+                if rescue:
+                    self.assertEqual((gadget / 'idProduct').read_text().strip(), '0x4144')
 
 
 if __name__ == '__main__':
@@ -185,7 +192,7 @@ class MacCurrentIdentity(unittest.TestCase):
 
     def test_the_installed_gadget_asks_for_the_mac_current_identity(self):
         init = (ROOT / 'boot/initramfs/root/init').read_text()
-        gadget = init[init.index('usb_gadget() {'):init.index('\nusb_gadget ||')]
+        start = init.index('usb_gadget() {')
+        gadget = init[start:init.index('\n}', start)]
         self.assertIn('echo 0x1014 > "$g/idProduct"', gadget)
         self.assertIn('echo 0xef > "$g/bDeviceClass"', gadget)
-

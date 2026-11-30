@@ -32,6 +32,12 @@ serial. No descriptor changes per boot, so macOS can retain accessory approval.
 Trees without a serial number warn and retain the legacy `BOOT:` identity to
 keep rescue USB available; those still need approval each boot.
 
+The installed initrd's [scattered LwVM root rescue](boot-contract.md#booting-an-existing-scattered-linux-partition)
+uses `0x05ac:0x4144` and the same stable `BOARD:<profile> ID:<hash>` serial
+(or the same `BOOT:` fallback). Hosts may list it as a RAM payload because
+it shares the RAM product ID. It offers only an ACM console, without USB
+networking or the RAM session's SSH bootstrap.
+
 For RAM sessions, ACM returns `/proc/sys/kernel/random/boot_id` and the SSH
 host public key together on every connection. The host validates the boot ID
 and pins that boot's key. Installed systems use their persistent SSH keys and

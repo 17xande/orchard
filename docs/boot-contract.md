@@ -105,6 +105,14 @@ modules only. It loads them, waits up to 30 s for the partition that
 given) and starts its `/sbin/init` (or `init=`). If any step fails, it says
 which one and opens a shell on the console.
 
+`orchard.overlay=tmpfs` makes the initrd mount the root filesystem read-only
+and start the system on an OverlayFS mount backed by tmpfs (limited to 40%
+of RAM). All changes to that overlay disappear at reboot. The lower
+filesystem must be mountable read-only, and the installed system must not
+try to fsck or remount it through an `/` entry in `/etc/fstab`. The overlay
+requires kernel tmpfs and OverlayFS support. Without the option the initrd
+mounts the filesystem directly as usual.
+
 ## Partitions (GPT)
 
 | Partition | Type GUID | Filesystem | Count |
@@ -129,6 +137,33 @@ root's own `/boot`, in the layout below, for a later boot partition or loader to
 take over. Meanwhile the host keeps the Cascadia bundle that starts the
 installed system (its tree's `bootargs` carry `root=PARTUUID=`), which has to be
 placed where iOS's boot chain finds it.
+
+### Booting an existing scattered Linux partition
+
+The kernel's LwVM reader only registers contiguous partitions. To boot a
+scattered Linux partition, generate the entry's options on the host from a
+current 4096-byte LwVM header (primary or copy) and the partition's GUID:
+
+```sh
+bin/orchard python -m orchard.lwvm_root lwvm-header.bin LINUX-PARTUUID
+```
+
+The options include `root=PARTUUID=…`, `orchard.root=dm`,
+`orchard.overlay=tmpfs`, and a quoted `dm-mod.create=` with a read-only
+linear map. The backing disk defaults to `/dev/applesftl0`; pass `--disk` if
+the kernel exposes it under another name. Use the emitted line as the root
+options for the entry or pass it as `bootargs` to Cascadia assembly, keeping
+the literal double quotes around the map. Include any board-specific
+console arguments as usual. The complete armv7 command line must fit in
+1023 bytes; maps that would exceed that limit by themselves are rejected.
+
+The kernel must have `CONFIG_BLK_DEV_DM=y`, `CONFIG_DM_INIT=y` and the
+backing disk available at device-mapper initialization. The shared initrd
+waits for the read-only mapper device whose UUID matches the root PARTUUID,
+then uses the tmpfs overlay described above. Recompute the options and
+regenerate the payload whenever the LwVM map changes. This path boots an
+already prepared filesystem. The automatic installer does not generate
+these options or populate scattered partitions.
 
 ## Entries
 
