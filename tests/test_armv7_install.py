@@ -55,7 +55,7 @@ class RootLookup(unittest.TestCase):
 
 class Finish(unittest.TestCase):
     """Inside the new root without a boot partition: the entry stays in the root's /boot."""
-    def run_finish(self, kernel, boot):
+    def run_finish(self, kernel, boot, **extra):
         work = tempfile.TemporaryDirectory()
         self.addCleanup(work.cleanup)
         root = Path(work.name) / 'root'
@@ -71,7 +71,8 @@ class Finish(unittest.TestCase):
         plan = {'layer': {'path': str(layer), 'bytes': 0, 'sha256': '', 'expanded_bytes': 0}, 'firmware': None,
                 'account': None, 'boot': boot,
                 'root': {'partuuid': LINUX_ID, 'fs_uuid': '5f0c2a1e-0000-4000-8000-000000000001'},
-                'entry': {'id': 'omarchy', 'title': 'Omarchy', 'options': 'rootwait', 'devicetree': 's5l8942x-p105.dtb'}}
+                'entry': {'id': 'omarchy', 'title': 'Omarchy', 'options': 'rootwait', 'devicetree': 's5l8942x-p105.dtb'},
+                **extra}
         with mock.patch.object(D, 'install_kernel', return_value={'files': 0}), mock.patch.object(D, 'emit'):
             D.finish(plan, root, {SYSTEM_ID}, None)
         return root
@@ -93,6 +94,14 @@ class Finish(unittest.TestCase):
         self.assertIn('architecture aa64\n', (root / 'boot/loader/entries/omarchy-33333333-6.12.conf').read_text())
         # The system just installed starts next.
         self.assertEqual((root / 'boot/loader/loader.conf').read_text(), 'default omarchy-33333333-*\n')
+
+        self.assertFalse((root / 'boot/orchard/disk.json').exists(), 'only a disk file says whose it is')
+
+    def test_a_disk_file_says_which_device_and_system_it_was_made_for(self):
+        import json
+        record = {'ecid': '11223344556677', 'board': 'j71b', 'distribution': 'Omarchy A'}
+        root = self.run_finish(b'KERNEL', {'partuuid': '44444444-0000-4000-8000-000000000001'}, disk_file=record)
+        self.assertEqual(json.loads((root / 'boot/orchard/disk.json').read_text()), record)
 
 
 if __name__ == '__main__':

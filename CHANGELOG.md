@@ -9,6 +9,15 @@ releasing, rename that section to the version (`## [0.3.0] - YYYY-MM-DD`). The
 release workflow uses that section as the GitHub release notes and fails if it
 is missing or empty.
 
+## [Unreleased]
+
+### Install
+
+- The install system can install into a disk file on the computer
+  (`orchard install --disk`): it attaches the file over the USB cable as its
+  disk, installs onto it as onto its own storage, records the device on the
+  file's boot partition, and restarts the device into iOS.
+
 ## [0.3.14] - 2026-11-30
 
 ### Install

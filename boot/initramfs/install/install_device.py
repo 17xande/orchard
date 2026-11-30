@@ -862,6 +862,10 @@ def finish(plan, target, present, secrets):
     emit('step', step='boot-entry', state='done', entry=name)
     # The system just installed is what starts next, as on a PC after installing an OS.
     emit('step', step='boot-default', state='done', default=set_default(target, boot_mount))
+    record = plan.get('disk_file')
+    if record:
+        # A disk file on the computer (install --disk) says which device and system it was made for.
+        write_text(boot_mount / 'orchard/disk.json', json.dumps(record, sort_keys=True) + '\n')
 
 
 def install(plan, stream):
