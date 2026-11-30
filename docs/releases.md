@@ -9,7 +9,12 @@ component bundles, the loaders `m1n1.bin` and `pongo.bin`, source archives,
 `SHA256SUMS` and the attestation bundle. They publish no program: the `orchard`
 command is OrchardLinux/tools' and builds from these recipes and data.
 
-Publish deliberately: a tag creates a **draft** release; `publish.yml` checks
-the checksums and the build attestation before publishing the exact assets.
-Qualify installation and cold-restart launch on supported hardware before
-announcing a release.
+A version releases itself: a pull request sets `pyproject.toml`'s version and
+renames CHANGELOG.md's `## Unreleased` to `## [X.Y.Z] - date` (it can be the
+change itself). When it is merged, the build of `main` sees that `vX.Y.Z` has
+no tag, builds every component, tags the commit and publishes the release as
+the latest, with that CHANGELOG section as its notes, then starts Omarchy A's
+build on it. Nobody tags or publishes by hand; a hand-pushed `v*` tag still
+releases the same way. Details, timing and the token it needs:
+[GitHub builds](ci.md#release-behavior). `publish.yml` still publishes an
+older draft after checking its checksums and attestation.
