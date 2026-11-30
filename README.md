@@ -15,16 +15,15 @@ and installs it from them. Distributions such as
 ## Start
 
 ```sh
+curl -fsSL https://raw.githubusercontent.com/OrchardLinux/tools/main/install.sh | sh
 git clone https://github.com/OrchardLinux/orchard && cd orchard
-./setup
 orchard run examples/minimal-boot
 ```
 
-`./setup` installs the `orchard` command (one program, from
-[OrchardLinux/tools](https://github.com/OrchardLinux/tools)) and shows what
-this computer has and lacks for building and booting (Podman, git, Python,
-USB access on Linux); `orchard setup NAME` gets one of them, and `orchard
-doctor` shows the list again. Put the device in DFU mode before `orchard
+The first line installs the `orchard` command (one program, from
+[OrchardLinux/tools](https://github.com/OrchardLinux/tools)). `orchard doctor`
+shows what this computer has and lacks for building and booting (Podman, git,
+Python, USB access on Linux); `orchard setup NAME` gets one of them. Put the device in DFU mode before `orchard
 run`: it builds what is missing for the attached board, then boots it. The
 first build compiles Linux, which takes a while; later ones reuse it.
 
