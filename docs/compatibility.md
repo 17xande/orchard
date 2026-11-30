@@ -96,7 +96,7 @@ Which A9 do I have? iOS doesn't show it. In DFU mode, `orchard install` names th
 | A10X | T8011 | `0x8011` | hurricane | 16384 | apple-16k | iBSS | – | 4 | 4 | 4 |
 | A11 | T8015 | `0x8015` | monsoon | 16384 | apple-16k | iBSS | – | 6 | 6 | 6 |
 | A12 | T8020 | `0x8020` | vortex | 16384 | apple-16k | iBSS | – | 10 | 10 | 10 |
-| A12X | T8027 | `0x8027` | vortex | 16384 | – | – | – | 12 | 0 | 0 |
+| A12X | T8027 | `0x8027` | vortex | 16384 | – | iBSS | – | 12 | 0 | 0 |
 | A13 | T8030 | `0x8030` | lightning | 16384 | – | – | – | 6 | 0 | 0 |
 
 ## Boards
