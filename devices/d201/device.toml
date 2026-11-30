@@ -1,5 +1,5 @@
 # iPhone 8 (GSM) (D201): identity from public sources
-# (tools/catalog/generate). In its platform's kernel, no bring-up yet; see docs/device-bring-up.md.
+# (tools/catalog/generate). Orchard builds for it; what works: docs/devices/d201.md.
 schema = 1
 kind = "hardware.device"
 

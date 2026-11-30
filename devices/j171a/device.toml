@@ -1,5 +1,5 @@
 # iPad 8 (Wi-Fi) (J171A): identity from public sources
-# (tools/catalog/generate). No Orchard bring-up yet; see docs/device-bring-up.md.
+# (tools/catalog/generate). Orchard builds for it; what works: docs/devices/j171a.md.
 schema = 1
 kind = "hardware.device"
 

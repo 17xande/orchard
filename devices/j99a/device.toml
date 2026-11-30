@@ -1,5 +1,5 @@
 # iPad Pro 12.9-inch (Cellular) (J99A): identity from public sources
-# (tools/catalog/generate). In its platform's kernel, no bring-up yet; see docs/device-bring-up.md.
+# (tools/catalog/generate). Orchard builds for it; what works: docs/devices/j99a.md.
 schema = 1
 kind = "hardware.device"
 
