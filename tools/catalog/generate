@@ -5,7 +5,7 @@
   tools/catalog/generate check --linux TREE    report where the catalog and public sources differ
   tools/catalog/generate kernel --kernel PLATFORM=DIR ...
                                                record which drivers each board's device tree binds
-  tools/catalog/generate matrix [--check]      write docs/compatibility.md from the catalog
+  tools/catalog/generate matrix [--check]      write docs/compatibility.md and README.md's platform line
   tools/catalog/generate screens               write every board's screen.json from Apple's data (macOS, Xcode)
   tools/catalog/generate publish --output DIR  write the archive and pointer CLIs download
 
@@ -609,12 +609,38 @@ def _chip_order(chip):
     return int(number[1]), number[2], chip['cpid']
 
 
+def chip_range():
+    """(lowest, highest) chip Orchard covers: every chip in chips/, by marketing name."""
+    ordered = sorted(chips().values(), key=_chip_order)
+    return ordered[0]['name'], ordered[-1]['name']
+
+
+README = ROOT / 'README.md'
+PLATFORM_START, PLATFORM_END = '<!-- platform:start -->', '<!-- platform:end -->'
+
+
+def platform_block():
+    """The README's line on the platform, between its platform markers."""
+    lowest, highest = chip_range()
+    return (f'{PLATFORM_START}\nLinux and the full Omarchy A desktop for the whole Apple A-series '
+            f'platform: iPads and iPhones from {lowest} to {highest}.\n{PLATFORM_END}')
+
+
+def with_platform(readme):
+    before, rest = readme.split(PLATFORM_START, 1)
+    return before + platform_block() + rest.split(PLATFORM_END, 1)[1]
+
+
 def matrix(verify):
     text = render()
+    readme = README.read_text()
+    wanted = with_platform(readme)
     if verify:
         current = MATRIX.read_text() if MATRIX.is_file() else ''
-        return [] if current == text else [f'{MATRIX.name} is stale: run tools/catalog/generate matrix']
+        stale = [name for name, now, then in ((MATRIX.name, current, text), (README.name, readme, wanted)) if now != then]
+        return [f'{name} is stale: run tools/catalog/generate matrix' for name in stale]
     MATRIX.write_text(text)
+    README.write_text(wanted)
     return []
 
 
