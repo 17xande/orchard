@@ -55,6 +55,19 @@ STORAGE_FENCE = Path('/usr/libexec/orchard/storage-fence')
 STORAGE_READY = Path('/run/orchard/storage-ready')
 STORAGE_FAILED = Path('/run/orchard/storage-failed')
 
+ANNOUNCE_READY = r'''#!/bin/sh
+# orchard: the system just installed is ready on its first start. Say so on the USB serial console,
+# where the installer listens, for a minute; then never again.
+rm -f /var/lib/orchard/announce-ready
+id=$(cat /proc/sys/kernel/random/boot_id)
+n=0
+while [ $n -lt 12 ]; do
+    timeout 2 sh -c 'printf "ORCHARD READY %s\r\n" "$1" > /dev/ttyGS0' sh "$id" 2>/dev/null
+    sleep 5
+    n=$((n + 1))
+done
+'''
+
 DISK_SHUTDOWN = r'''#!/bin/sh
 # orchard: this root is a disk file on the computer (orchard launch --disk). systemd runs this
 # after the root is read-only; the disk program then lets the disk go, and the computer stops
@@ -823,6 +836,34 @@ def set_timezone(root, zone):
     return zone
 
 
+def announce_ready(target, ready):
+    """The first start says on its USB serial console when it is ready (its release's READY file,
+    such as the desktop's PIN screen), so the installer can show it: a systemd path unit that
+    fires once, then removes its own trigger."""
+    if not re.fullmatch(r'/run/[A-Za-z0-9][A-Za-z0-9._/-]{0,127}', ready) or '..' in ready:
+        raise InstallError('plan', 'The ready file must be a plain path below /run')
+    if not (target / 'usr/lib/systemd/systemd').exists():
+        return
+    units = target / 'etc/systemd/system'
+    write_text(units / 'orchard-ready.path',
+               '[Unit]\nDescription=Tell the installer the system is ready (first start)\n'
+               'ConditionPathExists=/var/lib/orchard/announce-ready\n\n'
+               f'[Path]\nPathExists={ready}\n\n[Install]\nWantedBy=paths.target\n')
+    write_text(units / 'orchard-ready.service',
+               '[Unit]\nDescription=Tell the installer the system is ready (first start)\n'
+               'ConditionPathExists=/var/lib/orchard/announce-ready\n\n'
+               '[Service]\nType=oneshot\nExecStart=/usr/libexec/orchard/announce-ready\n')
+    script = target / 'usr/libexec/orchard/announce-ready'
+    write_text(script, ANNOUNCE_READY)
+    script.chmod(0o755)
+    wants = units / 'paths.target.wants'
+    wants.mkdir(parents=True, exist_ok=True)
+    link = wants / 'orchard-ready.path'
+    if not link.is_symlink():
+        link.symlink_to('/etc/systemd/system/orchard-ready.path')
+    write_text(target / 'var/lib/orchard/announce-ready', '')
+
+
 def finish(plan, target, present, secrets):
     """Everything after the root's files: firmware, account, the kernel (package or layer), boot entries.
 
@@ -873,6 +914,9 @@ def finish(plan, target, present, secrets):
     emit('step', step='boot-entry', state='done', entry=name)
     # The system just installed is what starts next, as on a PC after installing an OS.
     emit('step', step='boot-default', state='done', default=set_default(target, boot_mount))
+    ready = plan.get('ready')
+    if ready and not plan.get('disk_file'):
+        announce_ready(target, ready)
     record = plan.get('disk_file')
     if record:
         # A disk file on the computer (install --disk) says which device and system it was made for.

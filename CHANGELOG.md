@@ -9,6 +9,14 @@ releasing, rename that section to the version (`## [0.3.0] - YYYY-MM-DD`). The
 release workflow uses that section as the GitHub release notes and fails if it
 is missing or empty.
 
+## Unreleased
+
+### Install
+
+- A system whose release names a ready file (Omarchy A: its PIN screen is
+  on) says so on its USB serial console on its first start, so the
+  installer can show "is ready" instead of "is starting".
+
 ## [0.3.15] - 2026-11-30
 
 ### Devices
