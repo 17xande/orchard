@@ -279,6 +279,7 @@
     ],
     "j71": [
       "accelerometer",
+      "audio_input",
       "audio_output",
       "backlight",
       "battery",
@@ -357,6 +358,7 @@
     ],
     "j72": [
       "accelerometer",
+      "audio_input",
       "audio_output",
       "backlight",
       "battery",
@@ -435,6 +437,7 @@
     ],
     "j73": [
       "accelerometer",
+      "audio_input",
       "audio_output",
       "backlight",
       "battery",
