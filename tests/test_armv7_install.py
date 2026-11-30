@@ -108,5 +108,30 @@ class Finish(unittest.TestCase):
         self.assertIn('kill -USR1', hook.read_text())
 
 
+    def test_a_release_with_a_ready_file_says_so_once_on_the_serial_console(self):
+        def run(**extra):
+            work = tempfile.TemporaryDirectory()
+            self.addCleanup(work.cleanup)
+            root = Path(work.name)
+            (root / 'usr/lib/systemd').mkdir(parents=True)
+            (root / 'usr/lib/systemd/systemd').write_bytes(b'')
+            D.announce_ready(root, '/run/omarchy-session/ready.json') if not extra else None
+            return root
+        root = run()
+        units = root / 'etc/systemd/system'
+        self.assertIn('PathExists=/run/omarchy-session/ready.json', (units / 'orchard-ready.path').read_text())
+        self.assertTrue((units / 'paths.target.wants/orchard-ready.path').is_symlink())
+        self.assertTrue((root / 'var/lib/orchard/announce-ready').exists(), 'the first start only')
+        script = (root / 'usr/libexec/orchard/announce-ready').read_text()
+        self.assertIn('ORCHARD READY', script)
+        self.assertIn('/dev/ttyGS0', script)
+        with self.assertRaises(D.InstallError):
+            D.announce_ready(root, '/etc/passwd')
+        # Finished as a disk file, the system doesn't start after the install: nothing to announce.
+        record = {'ecid': '1', 'board': 'j71b', 'distribution': 'Omarchy A'}
+        disk = self.run_finish(b'KERNEL', {'partuuid': '44444444-0000-4000-8000-000000000001'}, disk_file=record, ready='/run/x/ready.json')
+        self.assertFalse((disk / 'etc/systemd/system/orchard-ready.path').exists())
+
+
 if __name__ == '__main__':
     unittest.main()
