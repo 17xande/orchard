@@ -1,12 +1,16 @@
-# Capturing the P105 flash erase footprint
+# Capturing P105 flash
 
 A P105 device build stages the optional `p105_capture.ko` module in
 `lib/modules/<release>/extra/`. It has no device alias and must be loaded
 explicitly on a running matching kernel. It reads through the bound H2FMI
-driver on the measured 64 GB P105. The module accepts the physical bus, CAU
-and block as read-only parameters at load. It samples that block index
-across all 16 lanes and the adjacent blocks on the selected lane, in both
-normal and SLC views. Each open of `/dev/p105-capture` starts a new scan.
+provider on the 16 GB and 64 GB P105 packages and rejects other geometries.
+Each open of `/dev/p105-capture` starts a new scan.
+
+## 64 GB erase-footprint capture
+
+The module accepts the physical bus, CAU and block as read-only parameters
+at load. It samples that block index across all 16 lanes and the adjacent
+blocks on the selected lane, in both normal and SLC views.
 
 Use the PR's `p105-read-only-measurement` artifact as the kernel directory for
 the current [hardware-check RAM project](../../examples/hardware-check/).
@@ -63,6 +67,51 @@ python3 tools/p105/compare_erase.py before.json after.json
 The capture calls the provider's page reader and leaves SFTL ownership in
 place. A scan spans many transactions. Other activity may change the medium
 or its read counters during the scan.
+
+## 16 GB VFL capture
+
+Use the matching 16 GB-capable kernel and `p105_capture.ko` in an SSH-enabled
+RAM session. Repeat the kernel identity and storage checks above against
+that build. From the Orchard checkout, set `TRIAL` to a new private host
+directory and run:
+
+```sh
+umask 077
+mkdir "$TRIAL" || exit 1
+bin/orchard exec -- timeout -k 5 30 modprobe p105_capture vfl=1 || exit 1
+bin/orchard exec -- timeout -k 5 600 cat /dev/p105-capture > "$TRIAL/vfl.ppns.partial"
+capture_rc=$?
+bin/orchard exec -- timeout -k 5 15 modprobe -r p105_capture || exit 1
+test "$capture_rc" -eq 0 || exit 1
+python3 tools/p105/verify_vfl.py "$TRIAL/vfl.ppns.partial" > "$TRIAL/vfl-status.json.partial" &&
+    mv "$TRIAL/vfl.ppns.partial" "$TRIAL/vfl.ppns" &&
+    mv "$TRIAL/vfl-status.json.partial" "$TRIAL/vfl-status.json" &&
+    (cd "$TRIAL" && sha256sum vfl.ppns > vfl.ppns.sha256)
+```
+
+`vfl=1` takes no coordinates. It reads 128 SLC pages on each of the four
+lanes in block 1062, then the same in block 1063 (1,024 records total).
+Within each block, lane order is `cau * 2 + bus`, and page order is ascending.
+The verifier checks every coordinate, record length, and erased payload,
+then writes per-block, per-lane status counts.
+
+The 16 GB stream uses PPNS v2: the same 16-byte header as v1, with page
+bits 0–7, block bits 8–18, CAU bits 19–22, and SLC selector bit 23. A
+successful data phase (`40`, `42`, or `49`, hex) carries 16,448 interleaved
+page and OOB bytes. A retired row (`45`) or SLC no-data response (`61`)
+carries a zero-length payload. Other read errors terminate the stream.
+Expect 16,859,136 bytes if every row has data, minus 16,448 bytes for each
+header-only record.
+
+The `bus=`, `cau=`, `block=` mode also works on 16 GB (2 buses, 2 CAUs
+per bus, 1,064 blocks, 256 normal and 128 SLC pages per block). It captures
+the requested block across all lanes, then its available neighboring blocks
+on the selected lane. The 64 GB erase comparator accepts only PPNS v1.
+
+VFL capture provides raw pages and read statuses, including both bootstrap
+blocks. Decoded context records, block-role counts, and summary/footer sizes
+come from the SFTL diagnostic kernel. `p105_map_audit` uses the 64 GB
+snapshot and allocation layout.
 
 ## Read live counters in iOS
 
