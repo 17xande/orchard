@@ -75,7 +75,11 @@ touch_id = "missing"
 # 2026-12-01: 9 of 13 boots refused); a fix is pending. storage_read stays
 # "working" on the 64 GB evidence.
 storage_read = "working"
-storage_write = "working"
+# Qualified on the 64 GB model only (the SFTL writer above). The 16 GB package
+# (4 dies x 1064 blocks) mounts read-only: its layout is not modelled for
+# writing, as the kernel says at boot ("read-only"). Seen on a 16 GB iPad mini 1,
+# 2026-11-30. "untested" is for the 16 GB model; see README.md.
+storage_write = "untested"
 # 2026-11-30, 16 GB P105: joined a WPA2 network, DHCP and NTP worked, the saved
 # profile reconnected on a later boot. An intermittent HSIC re-enumeration race
 # can leave wlan0 missing after boot until the EHCI controller is rebound. The

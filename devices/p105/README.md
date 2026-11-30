@@ -35,6 +35,25 @@ unit's syscfg `MtCl`, captured from its jailbroken iOS and supplied through
 The Wi-Fi firmware carries a placeholder address; the platform layer gives
 each iPad its own at boot ([Wi-Fi address](../../docs/bring-up/p105-firmware.md#wi-fi-address)).
 
+## Storage by model
+
+The iPad mini 1 came with 16, 32 and 64 GB of flash, and Orchard's flash driver
+treats them differently:
+
+| Model | Reads | Writes |
+|---|---|---|
+| 64 GB | working | working (SFTL, with reclamation) |
+| 16 GB | working (the merged reader refuses it on many boots after iOS writes; fix pending, see Open work) | **no**: the driver reports `read-only` at boot |
+| 32 GB | not seen | not seen |
+
+`storage_write` in `device.toml` is `untested` for that reason: it was only ever
+qualified on the 64 GB model. A 16 GB iPad mini 1 boots Linux from RAM and ran
+Omarchy A from its flash on 2026-11-30 (see
+[the 16 GB bring-up](../../docs/bring-up/p105-16gb.md)), but cannot install
+until the 16 GB package's SFTL layout has a writer. The install flow also still
+lacks the iOS resize step and a boot partition (see Open work), so no iPad
+mini 1 installs end to end yet.
+
 ## ARMv7 boot cleanup
 
 For [issue #79](https://github.com/OrchardLinux/orchard/issues/79), the
