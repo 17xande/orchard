@@ -17,8 +17,6 @@ methods = ["jailbreak-kdfu", "recovery-autogo"]
 entries = ["pico-checkm8", "kdfu"]
 # Python's CLI consumes an owner-private boot manifest. orchard starts the board by its ibss boot
 # route (routes.toml) with the public firmware keys in boot.json.
-# For a pre-existing root on read-only scattered LwVM flash, the shared initrd
-# uses the device-mapper and tmpfs overlay options in docs/boot-contract.md.
 
 [kernel]
 platform = "apple-armv7"  # kernel/series/apple-armv7, kernel/configs/apple-armv7

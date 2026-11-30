@@ -107,9 +107,11 @@ which one and opens a shell on the console.
 
 `orchard.overlay=tmpfs` makes the initrd mount the root filesystem read-only
 and start the system on an OverlayFS mount backed by tmpfs (limited to 40%
-of RAM). All changes to that overlay disappear at reboot. The lower
-filesystem must be mountable read-only, and the installed system must not
-try to fsck or remount it through an `/` entry in `/etc/fstab`. The overlay
+of RAM). All changes to that overlay disappear at reboot. Cleanly unmount the
+lower filesystem before boot: journal replay cannot write to a read-only
+backing device, and skipping replay could expose an inconsistent filesystem.
+The installed system must not try to fsck or remount the lower filesystem
+through an `/` entry in `/etc/fstab`. The overlay
 requires kernel tmpfs and OverlayFS support. Without the option the initrd
 mounts the filesystem directly as usual.
 
@@ -148,22 +150,36 @@ current 4096-byte LwVM header (primary or copy) and the partition's GUID:
 bin/orchard python -m orchard.lwvm_root lwvm-header.bin LINUX-PARTUUID
 ```
 
-The options include `root=PARTUUID=…`, `orchard.root=dm`,
-`orchard.overlay=tmpfs`, and a quoted `dm-mod.create=` with a read-only
-linear map. The backing disk defaults to `/dev/applesftl0`; pass `--disk` if
+The generator also accepts a disk image or block device, in which case it
+reads the primary header and checks the recorded medium size against its
+backing size. The options include `root=PARTUUID=…`, `orchard.root=dm`,
+`orchard.overlay=tmpfs`, `orchard.lwvm_crc=` (the four stored CRC bytes as
+lowercase hex), and a quoted `dm-mod.create=` with a read-only linear map.
+The backing disk defaults to `/dev/applesftl0`; pass `--disk` if
 the kernel exposes it under another name. Use the emitted line as the root
 options for the entry or pass it as `bootargs` to Cascadia assembly, keeping
 the literal double quotes around the map. Include any board-specific
 console arguments as usual. The complete armv7 command line must fit in
 1023 bytes; maps that would exceed that limit by themselves are rejected.
 
-The kernel must have `CONFIG_BLK_DEV_DM=y`, `CONFIG_DM_INIT=y` and the
-backing disk available at device-mapper initialization. The shared initrd
-waits for the read-only mapper device whose UUID matches the root PARTUUID,
-then uses the tmpfs overlay described above. Recompute the options and
-regenerate the payload whenever the LwVM map changes. This path boots an
-already prepared filesystem. The automatic installer does not generate
-these options or populate scattered partitions.
+This path requires an armv7 kernel with `CONFIG_MD=y`, `CONFIG_BLK_DEV_DM=y`
+and `CONFIG_DM_INIT=y` built in; the armv7 kernel configuration
+(`kernel/configs/apple-armv7/config`) enables all three. The backing disk
+must be available at device-mapper initialization.
+
+The shared initrd waits up to 30 s for the read-only mapper device whose
+UUID matches the root PARTUUID. Before mounting, it verifies the LwVM
+header checksum and medium size against the mapping's backing disk and
+compares the checksum with `orchard.lwvm_crc=`. It uses the backup at the
+end of the first chunk only if the primary is unreadable or invalid. If the
+mapper device never appears, the header cannot be read, or the checksum
+differs, the initrd stops and offers a serial-only USB (ACM) rescue shell
+in addition to the local console when the USB controller is available.
+
+Recompute the options and regenerate the payload whenever the LwVM map
+changes. This path boots an already prepared filesystem. The shared initrd's
+device-mapper path has not yet booted on a device; one RAM boot is pending. The automatic
+installer does not generate these options or populate scattered partitions.
 
 ## Entries
 
