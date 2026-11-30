@@ -1,5 +1,5 @@
 # What these recipes say about themselves to the tool that builds from them
-# (orchard2: tools/crates/build). It is updated apart from the recipes, so
+# (orchard: tools/crates/build). It is updated apart from the recipes, so
 # what a cache key is made from is stated here, not compiled into it: a tool
 # that finds more here than it knows refuses to build.
 
