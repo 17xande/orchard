@@ -10,10 +10,13 @@ which reads and writes GPT partition tables.
 ## Run it
 
 ```sh
-cd examples/hardware-check
-orchard run                              # builds what is missing, then boots
+orchard run hardware-check               # builds what is missing, then boots
 orchard shell                            # or: screen /dev/cu.usbmodem* 115200
 ```
+
+`orchard run hardware-check` needs no checkout: it builds the newest nightly's
+copy of this example. In a checkout, `orchard run ./hardware-check` (or
+`orchard run` in this directory) builds yours.
 
 At the shell, run `hardware-check`. It takes about three minutes and checks:
 

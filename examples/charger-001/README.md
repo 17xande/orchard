@@ -11,9 +11,12 @@ rootfs/
 ```
 
 ```sh
-cd examples/charger-001
-orchard run
+orchard run charger-001
 ```
+
+That needs no checkout: it builds the newest nightly's copy of this example.
+In a checkout, `orchard run ./charger-001` (or `orchard run` in this
+directory) builds yours.
 
 The CLI packages `init` and `rootfs/` directly; there are no Python build/run
 wrappers. Host prerequisites and serial access are in [minimal-boot](../minimal-boot/).
