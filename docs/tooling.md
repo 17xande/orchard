@@ -58,7 +58,7 @@ it builds from:
 
 | File | Committed | Contains |
 |---|---|---|
-| `orchard.toml` beside a payload's `init` or at a distribution's root | yes | the project: `name`, and `[payload]` (`transport`, `modules`, `firmware`) or `[release]` (`build`, `selects-platform`); commented, since the examples teach the system |
+| `orchard.toml` beside a payload's `init` or at a distribution's root | yes | the project: `name`, and `[payload]` (`transport`, `modules`, `firmware`, `tools`) or `[release]` (`build`, `selects-platform`); commented, since the examples teach the system |
 | `orchard.local.toml` | never | this checkout's build arguments: `platform`, `device = "BOARD"`, `kernel-tree` |
 
 No repository and no per-person setting names a board: many contributors work on several. A payload serves every board of one platform (`out/PLATFORM/`); `orchard run` takes the platform from the attached board, builds what is missing and adds that board's firmware as its own layer from the private cache; `orchard build` takes it from `--platform`, `--device`, `orchard.local.toml` or the attached board (listing USB devices only). A distribution release serves every board: one root image, and per platform a recovery and orchard's platform layer (kernel, DTBs, modules; see [boot contract](boot-contract.md#kernel-dtbs-and-modules)). Which boards are supported, and how well, is only orchard's device data (`status`, `caveats`), which the installer shows.

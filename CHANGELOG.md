@@ -11,8 +11,13 @@ is missing or empty.
 
 ## Unreleased
 
+## [0.3.20] - 2026-12-02
+
 ### Devices
 
+- iPad 8: the touchscreen. Orchard installs its touch firmware from
+  iPadOS 17.7, and the kernel drives its touch controller with the unit's
+  own calibration. Not tried on an iPad 8 yet.
 - iPad 8, iPad mini 5 and iPad Air 3: Orchard can start them; they were
   marked as not starting. They get screen brightness and the volume-down
   key, the iPad 8 also Wi-Fi, Bluetooth and the motion sensors. None of
