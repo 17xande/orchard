@@ -66,6 +66,12 @@
       "device": "/usr/sbin/BlueTool",
       "sha256": "78115abe9705d30596768231d2f1587bf68670f6a7a2d1db7d88620aa54cca8d"
     },
+    "maggie.im4p": {
+      "ipsw": {
+        "zip": "Firmware/Maggie/AppleMaggieFirmwareImage.im4p"
+      },
+      "sha256": "c0c3532d1596ce9707171866714e85e6a575af3a3275d2620e41e83536eb9d71"
+    },
     "aop.im4p": {
       "ipsw": {
         "zip": "Firmware/AOP/aopfw-t8010aop.im4p"
@@ -201,6 +207,16 @@
         {
           "step": "vxd-firmware-from-kernelcache@1",
           "input": "kernelcache"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/maggie-t8010.bin",
+      "sha256": "fcb2a098aff4095513201df37aefc7c61cc8dadfa63432de640ba23199a759f4",
+      "steps": [
+        {
+          "step": "im4p-payload@1",
+          "input": "maggie.im4p"
         }
       ]
     },
