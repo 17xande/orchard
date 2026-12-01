@@ -56,6 +56,14 @@ right order, with the right inputs, cache and checks.
 - If `orchard build` can't do what you need, fix or extend the tool or its
   producers in a pull request. Don't work around it.
 
+## Tests
+
+Run the tests with `PYTHONPATH=$PWD/src python3 -m unittest discover -s tests`
+(Python 3.11 or newer with `jsonschema`; on the Mac
+`/opt/glustore/bin/python3.14`), or `bin/orchard python -m unittest discover -s tests`,
+which brings its own environment. The suite is green on main: a failing test
+is yours to fix. Don't compare against main.
+
 ## Which orchard runs
 
 - `orchard` on PATH is the Rust command line from OrchardLinux/tools. Alone
