@@ -276,6 +276,11 @@ separately from the CLI's own code, so a data change needs no CLI update:
 
 - Every change on main publishes `catalog-v1/catalog.json` and the archive it names
   (`.github/workflows/catalog.yml`), after the data tests pass.
+- Every orchard release `vX.Y.Z` also carries `catalog.json` and its archive, built
+  from the release's commit. The released catalog is what orchardlinux.org shows
+  (`releases/latest/download/catalog.json`); `catalog-v1` is main's, for the CLI and
+  developers. A run of the Catalog workflow with `release` set attaches one to a
+  release made before releases carried it.
 - The `orchard` command checks for a newer
   catalog at most once an hour and keeps it in `catalog/` in the Orchard cache. Without
   network it uses the cached one. It bundles no device data and pins none.

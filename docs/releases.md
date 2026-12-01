@@ -6,7 +6,10 @@ release.
 
 This repository's releases (a `v*` tag, see [GitHub builds](ci.md)) publish the
 component bundles, the loaders `m1n1.bin` and `pongo.bin`, source archives,
-`SHA256SUMS` and the attestation bundle. They publish no program: the `orchard`
+`SHA256SUMS`, the attestation bundle and the device catalog as of that release
+(`catalog.json` and the `catalog-<hash>.tar.gz` it names, the same format as
+`catalog-v1`). The website shows the latest release's catalog; `catalog-v1` is
+main's, read by the `orchard` command ([Device catalog](platforms-and-builds.md#device-catalog)). They publish no program: the `orchard`
 command is OrchardLinux/tools' and builds from these recipes and data.
 
 A version releases itself: a pull request sets `pyproject.toml`'s version and
