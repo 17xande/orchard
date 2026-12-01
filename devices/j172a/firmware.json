@@ -63,6 +63,12 @@
         "zip": "Firmware/AOP/aopfw-ipad11baop.RELEASE.im4p"
       },
       "sha256": "62247dbd39187a817dbaf7c89806b76c213feb684e68441424a04e6c26b20a6f"
+    },
+    "J172a_Multitouch.im4p": {
+      "ipsw": {
+        "zip": "Firmware/J172a_Multitouch.im4p"
+      },
+      "sha256": "51a9775d9435ca0e72ee6b829bf90768b87b5671bb5c9c1f94e06528732af3d7"
     }
   },
   "outputs": [
@@ -156,6 +162,23 @@
         {
           "step": "im4p-payload@1",
           "input": "aop.im4p"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/dfrmtfw-j17xa-k1f19-9.bin",
+      "sha256": "4eae18a5d388754955541a243d999ef3c07058f7cfad2b80aef840d282c0f4ce",
+      "steps": [
+        {
+          "step": "im4p-payload@1",
+          "input": "J172a_Multitouch.im4p"
+        },
+        {
+          "step": "z2fw-from-mtfw@2",
+          "profile": "K1F19,9",
+          "otp_preflight": true,
+          "hbpp_version": 260,
+          "blob_size": 1008
         }
       ]
     }

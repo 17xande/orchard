@@ -22,7 +22,7 @@ platform = "apple-16k"
 dtb = "t8020-j172a" # arch/arm64/boot/dts/apple/<dtb>.dtb
 
 [firmware]
-recipe = "firmware.json" # iPadOS 17.7: Wi-Fi, Bluetooth, AOP, PMP (iPadOS 18's system image is encrypted)
+recipe = "firmware.json" # iPadOS 17.7: Wi-Fi, Bluetooth, touch, AOP, PMP (iPadOS 18's system image is encrypted)
 
 [support]
 status = "supported"
@@ -35,7 +35,7 @@ display = "untested" # Boot loader's framebuffer, shared A12 file
 screen_off = "untested" # omarchy-powerd darkens the PMIC backlight
 backlight = "untested" # PMIC D2652 level at 0x1e00, capped where iOS stops (shared A12 iPad file)
 gpu_desktop = "missing"
-touch = "missing"
+touch = "untested" # apple_z2 on SPI3 (K1F19,9), firmware from iPadOS 17.7, calibrations from the ADT
 buttons = "untested" # power and volume-up through the SMC, volume-down on AP GPIO 137
 accelerometer = "untested" # on the AOP; mount matrix not measured yet
 gyroscope = "untested" # on the AOP; mount matrix not measured yet
