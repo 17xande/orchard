@@ -22,7 +22,7 @@ platform = "apple-16k"
 dtb = "s8003-n69" # arch/arm64/boot/dts/apple/<dtb>.dtb
 
 [firmware]
-recipe = "firmware.json" # Pins this board's public IPSW; makes the touchscreen, VXD, AOP and SmartIO firmware, and the GPU firmware from the iPad 5's iPadOS 16.7.10.
+recipe = "firmware.json" # Pins this board's public IPSW; makes the touchscreen, VXD, AOP, SmartIO, Wi-Fi and Bluetooth firmware, and the GPU firmware from the iPad 5's iPadOS 16.7.10.
 
 [support]
 status = "supported"
@@ -45,9 +45,9 @@ light_sensor = "untested"
 touch_id = "missing"
 storage_read = "working" # NVMe 32 GB, 1 GiB read in 2 s, every namespace and partition read-only, no faults or timeouts (hardware-check, RAM boot 2026-11-30)
 storage_write = "untested"
-wifi = "missing" # Different chip from the 6s and 6s Plus: a BCM4345 ("hans" module) on PCIe port 1 (ADT pci-bridge1 wlan-pcie,bcm4345); not described, and its firmware is not in the recipe
-bluetooth_input = "missing" # The BCM4345 module's Bluetooth on UART1 (power on D2255 GPIO 8 as on the 6s); not described, and its Patchram is not in the recipe
-bluetooth_audio = "missing" # Same as Bluetooth input
+wifi = "untested" # BCM43452 ("hans" module, 14e4:47ab) on PCIe port 1 in shared s800x-se.dtsi and firmware.json; verified on Samsung n69u, untested on TSMC n69
+bluetooth_input = "untested" # BCM43452 Bluetooth on UART1 in shared s800x-se.dtsi and BlueTool HCDs in firmware.json; hci0 verified on Samsung n69u, untested on TSMC n69
+bluetooth_audio = "untested" # Same as Bluetooth input
 cellular = "missing"
 battery = "working" # bq27540 over HDQ through the SN2400: capacity, voltage, current, temperature, 10 readings without errors (hardware-check, RAM boot 2026-11-30)
 charging = "working" # SN2400 charger: charging at about 220 mA on the Mac's 500 mA USB grant (hardware-check, RAM boot 2026-11-30)
