@@ -68,6 +68,13 @@
         "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4357__s-B1/apolloe.txcb"
       },
       "sha256": "8b59270d46c9c3ebd3d70075b0a1fab6f61fef1cc66921e634800e9fc0ce99ab"
+    },
+    "D20.mtprops": {
+      "ipsw": {
+        "rootfs": "usr/share/firmware/multitouch/D20.mtprops"
+      },
+      "device": "/usr/share/firmware/multitouch/D20.mtprops",
+      "sha256": "ad88cf9396f9849485c63276280294d82ffbbb791cf960a384c1605b7f670a0b"
     }
   },
   "outputs": [
@@ -158,6 +165,18 @@
         {
           "step": "copy@1",
           "input": "apolloe.txcb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/dfrmtfw-d20-c1f5d-3.bin",
+      "sha256": "c6f3b449124d98dc2ac0f1a3550ac1a048c7e86407131b6246745a282d30eea1",
+      "steps": [
+        {
+          "step": "z2fw-from-mtprops@2",
+          "input": "D20.mtprops",
+          "profile": "C1F5D,3",
+          "packet": "Z2"
         }
       ]
     }
