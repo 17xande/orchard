@@ -11,6 +11,16 @@ is missing or empty.
 
 ## Unreleased
 
+## [0.3.18] - 2026-12-01
+
+### Devices
+
+- iPhone 8 and iPhone 8 Plus GSM: the touchscreen works. Orchard installs
+  each phone's touch firmware from its own restore image, and the kernel
+  drives the iPhone 8's touch controller. Confirmed on an iPhone 8 (GSM);
+  the iPhone 8 (Global) and the iPhone 8 Plus (GSM), which has the same
+  touch hardware as the 8 Plus (Global), should work.
+
 ## [0.3.17] - 2026-12-01
 
 ### Devices
