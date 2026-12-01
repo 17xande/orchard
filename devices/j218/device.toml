@@ -14,8 +14,6 @@ chip = 0x8020
 board = 0x1e
 
 [boot]
-# The iBSS patcher finds its places in the iPhones' iOS 18.7.10 iBSS, not yet in this
-# iPadOS 18.6.2 one (checked offline with `orchard fw build`), so this board does not start yet.
 methods = ["custom-dfu-recovery"]
 entries = ["usbliter8"]
 
@@ -34,11 +32,11 @@ status = "supported"
 # device tree, as it does on the iPhone XR.
 [features]
 display = "untested" # Boot loader's framebuffer, shared A12 file
-screen_off = "missing"
-backlight = "missing"
+screen_off = "untested" # omarchy-powerd darkens the PMIC backlight
+backlight = "untested" # PMIC D2652 level at 0x1e00, capped where iOS stops (shared A12 iPad file)
 gpu_desktop = "missing"
 touch = "missing"
-buttons = "untested" # macsmc-input, shared A12 file
+buttons = "untested" # power and volume-up through the SMC, volume-down on AP GPIO 137
 accelerometer = "missing"
 gyroscope = "missing"
 light_sensor = "missing"
