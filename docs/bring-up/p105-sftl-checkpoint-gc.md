@@ -174,6 +174,8 @@ status and all data/OOB bytes. Stream the output to the host. For an
 interior block the stream covers 3,456 pages across both views, all 16
 lanes at that block index and the adjacent blocks on the selected lane.
 No erase is available through this interface.
+On the 16 GB profile, use the [VFL capture procedure](../../tools/p105/README.md#16-gb-vfl-capture)
+with `vfl=1` to read both VFL banks in SLC view.
 
 Keep the raw captures private. With two captures around one independently
 recorded operation, run `python3 tools/p105/compare_erase.py before.json after.json`
