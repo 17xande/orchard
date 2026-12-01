@@ -11,6 +11,8 @@ is missing or empty.
 
 ## Unreleased
 
+## [0.3.19] - 2026-12-01
+
 ### Devices
 
 - iPhone 7 and 7 Plus: the GPU starts. Orchard now takes the T8010 GPU
