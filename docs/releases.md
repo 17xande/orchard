@@ -16,12 +16,12 @@ A version releases itself: a pull request sets `pyproject.toml`'s version and
 renames CHANGELOG.md's `## Unreleased` to `## [X.Y.Z] - date` (it can be the
 change itself). When it is merged, the build of `main` sees that `vX.Y.Z` has
 no tag, builds every component, tags the commit and publishes the release as
-the latest, with that CHANGELOG section as its notes. Then it hands the
-release on: an orchard release starts Omarchy A's build, which releases Omarchy
-A on it, and moves the kernel packages of the package repository to it, which
-installed tablets take with their next update. (An Omarchy A release moves the
-`omarchy-a` package the same way, and a tools release stamps the installer.)
-Nobody tags, publishes or moves a package by hand; a hand-pushed `v*` tag still
-releases the same way. Details, timing and the token it needs (`ORCHARD_DISPATCH_TOKEN`):
+the latest, with that CHANGELOG section as its notes. It starts no
+distribution: a distribution release is always manual, because an orchard
+release may need changes in a distribution first. After an orchard release the
+maintainers check each distribution on it and release it by hand. The package
+repository's scheduled run moves its kernel packages to the release, which
+installed tablets take with their next update. A hand-pushed `v*` tag still
+releases the same way. Details and timing:
 [GitHub builds](ci.md#release-behavior). `publish.yml` still publishes an
 older draft after checking its checksums and attestation.
