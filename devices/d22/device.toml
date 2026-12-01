@@ -21,7 +21,7 @@ platform = "apple-16k"
 dtb = "t8015-d22" # arch/arm64/boot/dts/apple/<dtb>.dtb
 
 [firmware]
-recipe = "firmware.json" # Pins this board's public IPSW; converts nothing until bring-up needs it.
+recipe = "firmware.json" # Public recipe, not firmware bytes: Wi-Fi, touch and the PMP firmware (AppleT8015PMPFirmware in the kernelcache).
 
 [support]
 status = "supported"
