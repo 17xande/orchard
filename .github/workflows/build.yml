@@ -530,7 +530,10 @@ jobs:
           # with the same state uses these instead of building them.
           python ci/keys.py --output out/publication/component-keys.json apple-16k apple-4k apple-armv7
           git archive --format=tar.gz -o out/publication/orchard-source.tar.gz HEAD
-          (cd out/publication && sha256sum ./*.tar.gz ./*.bin ./*.macho ./component-keys.json ./platforms.toml ./platforms-armv7.toml > SHA256SUMS)
+          # The device catalog as of this commit (catalog.json and the archive it names,
+          # as catalog-v1 carries main's): a release's is what orchardlinux.org shows.
+          python tools/catalog/generate publish --output out/publication --commit "$GITHUB_SHA"
+          (cd out/publication && sha256sum ./*.tar.gz ./*.bin ./*.macho ./component-keys.json ./platforms.toml ./platforms-armv7.toml ./catalog.json > SHA256SUMS)
       - name: Attest public build
         if: toJSON(github.event.repository.private) == 'false'
         id: attest
