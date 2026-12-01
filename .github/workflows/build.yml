@@ -554,7 +554,8 @@ jobs:
     # tag, or a push to main whose version has no tag yet, which tags its own
     # commit. Only after every job before it succeeded: a failed, cancelled or
     # skipped one fails the release, and nothing partial is published. Then
-    # Omarchy A builds on it (its build.yml, hardware_tag).
+    # Omarchy A builds on it (its build.yml, hardware_tag) and the package
+    # repository moves the kernel packages to it.
     if: always() && needs.changed.outputs.release != ''
     needs: [changed, test, native-smoke, kernel, tools, pongo, assets]
     runs-on: ubuntu-24.04
@@ -618,20 +619,39 @@ jobs:
           gh release create "$TAG" assets/* --verify-tag --latest --title "$TAG" --notes-file notes.md
           echo "published=true" >> "$GITHUB_OUTPUT"
           echo "Published $TAG" >> "$GITHUB_STEP_SUMMARY"
+      # After publishing, so neither can hold back or undo the release: a
+      # missing secret or a failed start only warns. One organisation secret,
+      # ORCHARD_DISPATCH_TOKEN, starts every cross-repository build (Actions
+      # and Contents read and write on OrchardLinux/omarchy-a and
+      # OrchardLinux/packages; docs/ci.md, "Release behavior").
+      #
       # Omarchy A then releases main on this orchard as its next patch release,
       # when its latest release was built on an older orchard (its ci/release).
-      # Dispatching another repository's workflow needs a token with Actions
-      # write on OrchardLinux/omarchy-a.
       - name: Build Omarchy A on this release
         if: steps.publish.outputs.published == 'true'
         env:
-          GH_TOKEN: ${{ secrets.OMARCHY_A_DISPATCH_TOKEN }}
+          GH_TOKEN: ${{ secrets.ORCHARD_DISPATCH_TOKEN }}
         run: |
           if [[ -z "$GH_TOKEN" ]]; then
-            echo "::warning::Secret OMARCHY_A_DISPATCH_TOKEN is not set: Omarchy A was not started on $TAG"
+            echo "::warning::Secret ORCHARD_DISPATCH_TOKEN is not set: Omarchy A was not started on $TAG"
             exit 0
           fi
-          gh workflow run build.yml -R OrchardLinux/omarchy-a --ref main -f orchard_release="$TAG"
+          gh workflow run build.yml -R OrchardLinux/omarchy-a --ref main -f orchard_release="$TAG" ||
+            echo "::warning::Omarchy A was not started on $TAG"
+      # The package repository moves the kernel packages to this release at
+      # once (its Follow sources); without this, its next scheduled run does.
+      - name: Move the kernel packages to this release
+        if: steps.publish.outputs.published == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.ORCHARD_DISPATCH_TOKEN }}
+        run: |
+          if [[ -z "$GH_TOKEN" ]]; then
+            echo "::warning::Secret ORCHARD_DISPATCH_TOKEN is not set: the kernel packages move to $TAG on Follow sources' next scheduled run"
+            exit 0
+          fi
+          gh api repos/OrchardLinux/packages/dispatches -f event_type=source-updated \
+            -f "client_payload[repo]=$GH_REPO" -f "client_payload[tag]=$TAG" ||
+            echo "::warning::source-updated was not sent: the kernel packages move to $TAG on Follow sources' next scheduled run"
   nightly:
     # Every nightly is its own immutable pre-release, nightly-YYYYMMDD-<commit>;
     # the release `nightly` only points at the newest (latest.json), and nightlies

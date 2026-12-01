@@ -30,7 +30,15 @@ Record measured job/step durations from the run API, including cache hits, rathe
 
 Manual dispatch uploads two-day workflow artifacts only. **A version releases itself:** when a push to `main` carries a `pyproject.toml` version that has no `v<version>` tag yet (`changed` checks it), that run builds every component as a tag build does, and the `release` job tags the commit and publishes `v<version>` as the latest release, with CHANGELOG.md's `## [<version>]` section as its notes and the files `assets` built and attested: no second build, no draft, no manual step. A pull request that sets a new version fails without that CHANGELOG section. The release needs every job of the run to succeed; a failed, cancelled or skipped one fails it and publishes nothing, and the next push to `main` (or a rerun) tries again. Pushes to `main` never cancel each other, so a newer one cannot cut a release off. A `v*` tag pushed by hand still works: it must match `pyproject.toml`, and its build publishes the same way (replacing a draft from an earlier build; a release already published is left alone).
 
-After publishing, the `release` job starts Omarchy A's build (`build.yml` on `main`, `orchard_release=v<version>`): when Omarchy A's latest release was built on an older orchard, its `main` goes out as its next patch release on the new orchard (OrchardLinux/omarchy-a, `docs/releasing.md`). Starting another repository's workflow needs the secret `OMARCHY_A_DISPATCH_TOKEN`: a fine-grained token (or GitHub App token) with *Actions: read and write* on OrchardLinux/omarchy-a. Without it the release is published and the job warns that Omarchy A was not started.
+After publishing, the `release` job hands the release on; nobody has to move anything by hand:
+
+- **orchard release → Omarchy A.** It starts Omarchy A's build (`build.yml` on `main`, `orchard_release=v<version>`): when Omarchy A's latest release was built on an older orchard, its `main` goes out as its next patch release on the new orchard (OrchardLinux/omarchy-a, `docs/releasing.md`).
+- **orchard release → kernel packages.** It sends `source-updated` with `{"repo": "OrchardLinux/orchard", "tag": "v<version>"}` to OrchardLinux/packages, whose *Follow sources* moves the `linux-orchard-*` packages to the release and publishes them; installed tablets get the new kernel with their next update (packages README, "How packages follow").
+- In the same way an **Omarchy A release** moves the `omarchy-a` package, and a **tools release** stamps the installer with that release.
+
+Both starts need the organisation secret `ORCHARD_DISPATCH_TOKEN`, the one token for every cross-repository start: a fine-grained token (or GitHub App token) with *Actions: read and write* and *Contents: read and write* on OrchardLinux/omarchy-a and OrchardLinux/packages. They run after publishing, so they can never hold back or undo the release: without the secret, or if a start fails, the job only warns. The package repository's scheduled run then still moves the kernel packages within about 20 minutes.
+
+To check after a release: the `release` job's last two steps show no warning; OrchardLinux/packages has a *Follow sources* run started by `repository_dispatch` that committed "linux-orchard-…: the source's new release", followed by a green *Build and publish*; and Omarchy A's *Build* has a run with `orchard_release` set.
 
 From the merge to a published release takes about 7 minutes when the kernels and Pongo are the newest nightly's (the tools job, about 4.5 minutes, is the longest); a changed kernel compiles from its compiler cache first, and a changed Pongo recipe needs a `macos-15-intel` runner. Builds do not access devices or qualify storage/boot behavior.
 
@@ -47,10 +55,9 @@ distributions). Each step waits until the one before is published:
    CHANGELOG.md's Unreleased section to `## [X.Y.Z] - date` (it can be the
    change itself). Merging it releases `vX.Y.Z` (above) and starts Omarchy A's
    build on it.
-3. **orchard's kernels as packages.** In OrchardLinux/packages,
-   `tools/pkgrepo orchard-release vX.Y.Z` moves the `linux-orchard-*` recipes to
-   that release; merge and let it publish. Installed systems take the new
-   kernel with their next update.
+3. **orchard's kernels as packages.** Nothing to do: the release moves the
+   `linux-orchard-*` packages in OrchardLinux/packages to itself (above), and
+   installed systems take the new kernel with their next update.
 4. **Distributions.** First land, in the package repository, any change the
    distribution's recipe needs for this release (for Omarchy A a new upstream
    Omarchy pin: its package step refuses a recipe that pins another upstream
@@ -61,8 +68,8 @@ distributions). Each step waits until the one before is published:
    draft (the orchard release it links, the package versions its root
    installed) and publish it.
 5. **The distribution's own package.** Omarchy A's recipe follows its
-   releases: *Follow sources* moves it to the new tag (run it with
-   `package=omarchy-a` to skip the wait), and installed tablets update to it.
+   releases: its release job announces the tag and *Follow sources* moves the
+   package to it, and installed tablets update to it.
 6. Qualify a fresh install and a cold restart on hardware before announcing.
 
 Cross-repository inputs must be published public releases, not drafts. The default repository token cannot read another repository's drafts. No broad personal access token is required for public dependencies.
