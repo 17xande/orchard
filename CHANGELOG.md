@@ -11,6 +11,18 @@ is missing or empty.
 
 ## Unreleased
 
+## [0.3.18] - 2026-12-01
+
+### Devices
+
+- iPhone 8 and iPhone 8 Plus GSM: the touchscreen works. Orchard installs
+  each phone's touch firmware from its own restore image, and the kernel
+  drives the iPhone 8's touch controller. Confirmed on an iPhone 8 (GSM);
+  the iPhone 8 (Global) and the iPhone 8 Plus (GSM), which has the same
+  touch hardware as the 8 Plus (Global), should work.
+
+## [0.3.17] - 2026-12-01
+
 ### Devices
 
 - iPhone XR: the accelerometer and gyroscope work, so the screen can
@@ -22,6 +34,16 @@ is missing or empty.
   compatibility table and device data no longer call any board
   "experimental", features nobody has tried yet read "should work", and
   old bring-up records point to the current state.
+
+### Documentation
+
+- Every supported device has its own page (`docs/devices/BOARD.md`),
+  linked from the compatibility table: each feature with its state and
+  notes, its drivers, how it boots and who tested it.
+- The device bring-up guide describes today's way: the orchard tool, the
+  orchard and linux sources, a coding agent doing the legwork, and a RAM
+  boot of your kernel tree. `./setup` is gone; install the tool with its
+  install script.
 
 ## [0.3.16] - 2026-11-30
 
