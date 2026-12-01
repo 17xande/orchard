@@ -36,7 +36,7 @@ Every device Orchard installs on. ✅ works · ❌ doesn't work yet · – no su
 | [iPad Air 2 (Wi-Fi)](devices/j81.md) | A8X | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | [ricktav](https://github.com/ricktav), [mattonik](https://github.com/mattonik) |
 | [iPad 5 (Cellular)](devices/j72s.md) | A9, Samsung | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | – |
 | [iPad 5 (Cellular)](devices/j72t.md) | A9, TSMC | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | – |
-| [iPad 5 (Wi-Fi)](devices/j71s.md) | A9, Samsung | ✅ | 🤔 | ✅ | ✅ | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | [abc2cb](https://github.com/abc2cb) |
+| [iPad 5 (Wi-Fi)](devices/j71s.md) | A9, Samsung | ✅ | ✅ | ✅ | ✅ | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | [abc2cb](https://github.com/abc2cb) |
 | [iPad 5 (Wi-Fi)](devices/j71t.md) | A9, TSMC | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [brkosebay](https://github.com/brkosebay) |
 | [iPhone 6s](devices/n71.md) | A9, Samsung | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | – |
 | [iPhone 6s](devices/n71m.md) | A9, TSMC | ✅ | ✅ | ✅ | ✅ | 🤔 | ✅ | ✅ | ✅ | ✅ | [jeroentrappers](https://github.com/jeroentrappers), [roycef](https://github.com/roycef) |
