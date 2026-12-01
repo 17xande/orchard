@@ -95,8 +95,10 @@ is yours to fix. Don't compare against main.
   (global git config), sign off with `git commit -s`. Work based on someone
   else's code (a contributor's port, a fork such as Project Cascadia): they
   are the git author, as linux#6 did, with an `[Orchard: from …]` note on
-  what changed; a mention in the message is not enough. Never add a
-  sign-off for anyone but the commit's author.
+  what changed; a mention in the message is not enough. Such a commit
+  carries the author's sign-off only if their original work has one or
+  they gave it explicitly. Never add a sign-off for someone else without
+  their approval, and never sign off someone else's work as your own.
 - A missing author sign-off never blocks a merge: merge, then ask the
   author for it and keep nudging until it is there.
 - Never rewrite `main` or `armv7` of OrchardLinux/linux, or `main` of

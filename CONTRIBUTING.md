@@ -78,9 +78,12 @@ name and email. By signing off you certify the
 [Developer Certificate of Origin](https://developercertificate.org/) for your
 own work.
 
-- Sign off only what you wrote. If a commit derives from someone else's work
-  (another fork, another contributor's port), that person stays its author and
-  their own sign-off belongs on it; never add one for someone else.
+- Sign off only what you wrote. Nobody claims someone else's work with their
+  own sign-off.
+- A commit that derives from someone else's work (another fork, another
+  contributor's port) keeps that person as its author. It carries their
+  sign-off only if their original work has one, or if they give it
+  explicitly. Nobody adds a sign-off for someone else without their approval.
 - A missing sign-off doesn't hold up a merge. We merge, then ask the author for
   it until it is there: push the signed-off commit to your branch, or post the
   exact `Signed-off-by:` line as a comment on the pull request.
