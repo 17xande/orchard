@@ -75,6 +75,11 @@
       },
       "device": "/usr/share/firmware/multitouch/D20.mtprops",
       "sha256": "ad88cf9396f9849485c63276280294d82ffbbb791cf960a384c1605b7f670a0b"
+    },
+    "kernelcache": {
+      "ipsw": {
+        "kernelcache": true
+      }
     }
   },
   "outputs": [
@@ -177,6 +182,19 @@
           "input": "D20.mtprops",
           "profile": "C1F5D,3",
           "packet": "Z2"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/pmp-t8015.bin",
+      "sha256": "fbff010e664eed66e728f30c305011231ffebe4ddb38809712e820fef563569a",
+      "steps": [
+        {
+          "step": "section-from-kernelcache@1",
+          "input": "kernelcache",
+          "bundle": "com.apple.driver.AppleT8015PMPFirmware",
+          "segment": "__DATA",
+          "section": "fwFirmwareImage"
         }
       ]
     }
