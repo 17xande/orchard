@@ -11,6 +11,8 @@ is missing or empty.
 
 ## Unreleased
 
+## [0.3.20] - 2026-12-02
+
 ### Devices
 
 - iPad 8: the touchscreen. Orchard installs its touch firmware from
