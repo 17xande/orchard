@@ -4,6 +4,10 @@ The first board of the apple-armv7 platform (Apple A5, Project Cascadia's
 port on Linux 6.12). Device data from Shayne Legault's P105 bring-up
 (OrchardLinux/orchard#10, shaynelegault/hardware 407c910).
 
+See the [generated support page](../../docs/devices/p105.md) for the catalog
+status and the [16 GB flash bring-up](../../docs/bring-up/p105-16gb.md) for
+the test setup and device results.
+
 ## Firmware
 
 `firmware.json` pins the iOS 8.4.1 (12H321) IPSW and makes four outputs.
