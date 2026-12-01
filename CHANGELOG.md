@@ -11,6 +11,16 @@ is missing or empty.
 
 ## Unreleased
 
+### Devices
+
+- iPad 8, iPad mini 5 and iPad Air 3: Orchard can start them; they were
+  marked as not starting. They get screen brightness and the volume-down
+  key, the iPad 8 also Wi-Fi, Bluetooth and the motion sensors. None of
+  this has run on these iPads yet. Every A12 iPad and the iPhone XS Max
+  read the clock and the boot state from the right place for their power
+  chip, and every A12 board hands SmartIO's firmware to the boot loader,
+  as the iPhone XR does.
+
 ## [0.3.19] - 2026-12-01
 
 ### Devices
