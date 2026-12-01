@@ -25,6 +25,11 @@ is missing or empty.
   read the clock and the boot state from the right place for their power
   chip, and every A12 board hands SmartIO's firmware to the boot loader,
   as the iPhone XR does.
+- iPhone 6 Plus: the touchscreen works. Orchard installs the phone's own
+  touch firmware from its restore image and the kernel drives its
+  generation-1 touch controller, as the iPhone 6's. Confirmed on hardware;
+  it needs the kernel change in OrchardLinux/linux that adds the N56's
+  touchscreen device tree and driver match data.
 
 ## [0.3.19] - 2026-12-01
 

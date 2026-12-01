@@ -30,7 +30,7 @@ Every device Orchard installs on. ✅ works · ❌ doesn't work yet · – no su
 | [iPad mini 4 (Cellular)](devices/j97.md) | A8 | ✅ | 🤔 | ✅ | ✅ | ❌ | ❌ | ✅ | 🤔 | ❌ | [kiteeiichi074](https://github.com/kiteeiichi074) |
 | [iPad mini 4 (Wi-Fi)](devices/j96.md) | A8 | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ✅ | ✅ | ❌ | [tcballard](https://github.com/tcballard) |
 | [iPhone 6](devices/n61.md) | A8 | 🤔 | 🤔 | ✅ | ✅ | 🤔 | ❌ | ✅ | 🤔 | ❌ | [amethyst-oak](https://github.com/amethyst-oak), [jeroentrappers](https://github.com/jeroentrappers), [tcballard](https://github.com/tcballard) |
-| [iPhone 6+](devices/n56.md) | A8 | 🤔 | 🤔 | ❌ | 🤔 | 🤔 | ❌ | ❌ | 🤔 | ❌ | – |
+| [iPhone 6 Plus](devices/n56.md) | A8 | ✅ | 🤔 | ✅ | ✅ | 🤔 | ❌ | ❌ | 🤔 | ❌ | [treynaer](https://github.com/treynaer) |
 | [iPod touch 6](devices/n102.md) | A8 | ✅ | ✅ | ✅ | ✅ | 🤔 | ❌ | ✅ | ✅ | ❌ | [brkosebay](https://github.com/brkosebay) |
 | [iPad Air 2 (Cellular)](devices/j82.md) | A8X | 🤔 | ❌ | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | ❌ | – |
 | [iPad Air 2 (Wi-Fi)](devices/j81.md) | A8X | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | [ricktav](https://github.com/ricktav), [mattonik](https://github.com/mattonik) |
@@ -137,7 +137,7 @@ Which A9 do I have? iOS doesn't show it. In DFU mode, `orchard install` names th
 | A8 | iPad mini 4 (Wi-Fi) | `j96` | iPad5,1 | supported | yes | checkm8-pongo | yes | yes | 19H422 |
 | A8 | iPad mini 4 (Cellular) | `j97` | iPad5,2 | supported | yes | checkm8-pongo | yes | yes | 19H422 |
 | A8 | iPod touch 6 | `n102` | iPod7,1 | supported | yes | checkm8-pongo | yes | yes | 16H88 |
-| A8 | iPhone 6+ | `n56` | iPhone7,1 | supported | yes | checkm8-pongo | yes | yes | 16H88 |
+| A8 | iPhone 6 Plus | `n56` | iPhone7,1 | supported | yes | checkm8-pongo | yes | yes | 16H88 |
 | A8 | iPhone 6 | `n61` | iPhone7,2 | supported | yes | checkm8-pongo | yes | yes | 16H22 |
 | A8X | iPad Air 2 (Wi-Fi) | `j81` | iPad5,3 | supported | yes | checkm8-pongo | yes | yes | 19H422 |
 | A8X | iPad Air 2 (Cellular) | `j82` | iPad5,4 | supported | yes | checkm8-pongo | yes | yes | 19H422 |
