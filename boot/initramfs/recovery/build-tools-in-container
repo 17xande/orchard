@@ -88,6 +88,8 @@ $CC $CFLAGS -static -Wall -Wextra -pthread -I"$build/zstd-1.5.7/lib" -o "$build/
   "$recipe/orchard-write.c" "$build/zstd-1.5.7/lib/libzstd.a"
 $CC $CFLAGS -static -Wall -Wextra -pthread -o "$build/bin/orchard-install-usb" "$recipe/orchard-install-usb.c"
 $CC $CFLAGS -static -Wall -Wextra -pthread -o "$build/bin/orchard-disk-usb" "$recipe/orchard-disk-usb.c"
+# A RAM session's warm restart into another kernel (kexec_file_load; BusyBox has no kexec).
+$CC $CFLAGS -static -Wall -Wextra -o "$build/bin/orchard-warm-restart" "$recipe/orchard-warm-restart.c"
 tar -xzf "$work/e2fsprogs.tar.gz" -C "$build"
 (
   cd "$build/e2fsprogs-1.47.4"

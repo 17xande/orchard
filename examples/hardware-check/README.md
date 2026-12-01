@@ -5,7 +5,9 @@ send back. It works on every Orchard device: each check looks at what is
 present first, and what the device doesn't have is reported as SKIP, not FAIL.
 The RAM session keeps internal volumes unmounted and sets NVMe and P105 SFTL
 block devices read-only as they appear. Besides BusyBox it carries `sfdisk`,
-which reads and writes GPT partition tables.
+which reads and writes GPT partition tables, and `orchard-warm-restart`, which
+restarts the session into another kernel without DFU
+([fast restart](../../docs/bring-up/fast-restart.md#ram-sessions-spin-table-parking-and-orchard-warm-restart)).
 
 ## Run it
 
