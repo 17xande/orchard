@@ -9,6 +9,7 @@ Public recovery includes all modules, indexes, device scripts, a Python runtime 
 - `orchard-write.c`, `orchard-install-usb.c`: the installer's static image writer and its raw-USB receiver ([install protocol](../../../docs/install-protocol.md)); `build-tools` builds them with the other static tools, and they ship in `install-tools.tar.gz`, not in recovery images.
 - `orchard-disk-usb.c`: a disk file on the computer as a block device here, over raw USB ([disk protocol](../../../docs/disk-protocol.md)), for the live root and `install --disk`; built and shipped the same way.
 - `orchard-warm-restart.c`: a RAM session's warm restart into another kernel: refuses NVMe (no handover), unloads the GPU, video decoder and AOP modules, then `kexec_file_load` and the jump ([fast restart](../../../docs/bring-up/fast-restart.md#ram-sessions-spin-table-parking-and-orchard-warm-restart)).
+- `ram-tools.toml`: which static tools a RAM payload carries, where in its root and with which mode. `build-tools` checks it names only tools it built and publishes it beside them; orchard's command line stages exactly what it names, so a new RAM tool is a line here.
 - `init`: early pseudo-filesystems, USB key provisioning, and the switch to the installed system after `orchard-device start`.
 - Device operations (`bootstrap`, `status`) and the storage fence: hardware `runtime/recovery/`; shared payload generation: `orchard.image.runtime`.
 - Distro assembly is owned by its consumer, not this package; see [BUILD.md](../../../../BUILD.md).

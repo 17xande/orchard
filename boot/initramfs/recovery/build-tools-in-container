@@ -119,6 +119,9 @@ tar -xJf "$work/util-linux.tar.xz" -C "$build"
 dpkg-deb -x "$work/busybox.deb" "$build/package"
 cp "$build/package/bin/busybox" "$build/bin/busybox"
 chmod 755 "$build/bin/"*
-python3 "$recipe/check-tools.py" --arch "$arch" "$build/bin/"*
+# Every tool the RAM tools list names is built; the list goes out with the tools.
+python3 "$recipe/check-tools.py" --arch "$arch" --ram-tools "$recipe/ram-tools.toml" "$build/bin/"*
+cp "$recipe/ram-tools.toml" "$build/bin/ram-tools.toml"
+chmod 644 "$build/bin/ram-tools.toml"
 mv "$build/bin" "$work/bin"
 echo "Static recovery tools copied to $work/bin"
