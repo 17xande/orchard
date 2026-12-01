@@ -17,6 +17,8 @@ board-modules = "kernel/modules"
 
 # The files and directories that decide each component, in the order they are
 # hashed.
+m1n1-boards = ["n42"] # additional board-specific Mach-O files in the release
+
 [inputs]
 # orchard's m1n1, the quiet one every device boots.
 m1n1 = ["boot/m1n1", "producers/buildenv.py"]

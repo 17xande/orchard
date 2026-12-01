@@ -29,7 +29,7 @@ SUMS = 'SHA256SUMS'
 TAG = 'nightly'
 RELEASES = 'https://github.com/OrchardLinux/orchard/releases/download'
 # m1n1's published files, all from its one build.
-M1N1_FILES = ['m1n1.bin', 'm1n1-idevice.macho', 'monitor-stub.macho', 'm1n1-armv7.macho', 'm1n1-armv7-n42.macho']
+M1N1_FILES = ['m1n1.bin', 'm1n1-idevice.macho', 'monitor-stub.macho', 'm1n1-armv7.macho']
 
 
 def contract(root):
@@ -95,10 +95,11 @@ def shared_keys(root):
 
 def keys(root, platforms):
     shared = shared_keys(root)
+    files = M1N1_FILES + [f'm1n1-armv7-{board}.macho' for board in contract(root).get('m1n1-boards', [])]
     return {'schema': 1,
             'platforms': {platform: {'key': source_key(root, platform),
                                      'asset': f'{platform}-components.tar.gz'} for platform in platforms},
-            'shared': {'m1n1': {'key': shared['m1n1'], 'asset': 'm1n1.bin', 'files': M1N1_FILES},
+            'shared': {'m1n1': {'key': shared['m1n1'], 'asset': 'm1n1.bin', 'files': files},
                        'tools': {'key': shared['tools'], 'asset': 'tool-components.tar.gz'}}}
 
 
