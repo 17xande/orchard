@@ -511,7 +511,7 @@ jobs:
           # orchard launch starts any device with only Pongo and the storage-capable
           # m1n1; they are release assets of their own.
           cp out/components/quiet/m1n1.bin out/components/quiet/m1n1-idevice.macho \
-            out/components/quiet/monitor-stub.macho out/components/quiet/m1n1-armv7.macho \
+            out/components/quiet/monitor-stub.macho out/components/quiet/m1n1-armv7.macho out/components/quiet/m1n1-armv7-n42.macho \
             out/components/quiet/pongo.bin out/publication/
           # Each platform's finished kernel, the installer's tools, and the index a
           # distribution builds its release from, so it stops copying any of them.
