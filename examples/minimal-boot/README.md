@@ -44,6 +44,8 @@ runtime is only offline-tested so far.
 
 This example's [`orchard.toml`](orchard.toml) sets `transport = false`: serial only,
 no USB network or SSH (`orchard shell`). `orchard push/pull --serial` still work.
+It also sets `tools = []`: none of the static tools (Dropbear, Wi-Fi, `sfdisk`,
+`orchard-warm-restart`) that a payload otherwise carries.
 
 After `Boot this device? [Y/n]`, connect to the actual new USB serial port:
 
