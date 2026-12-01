@@ -70,6 +70,21 @@ through the merge, and code that isn't in the tree yet is tagged
 bring-up doc in `docs/bring-up/`) lists that code under "Unmerged code" and
 the follow-ups under "Open work", so you can pick them up from there.
 
+## Sign-off
+
+Every commit, in every Orchard repository, carries its author's sign-off:
+`Signed-off-by: Your Name <you@example.org>` (`git commit -s`), with your real
+name and email. By signing off you certify the
+[Developer Certificate of Origin](https://developercertificate.org/) for your
+own work.
+
+- Sign off only what you wrote. If a commit derives from someone else's work
+  (another fork, another contributor's port), that person stays its author and
+  their own sign-off belongs on it; never add one for someone else.
+- A missing sign-off doesn't hold up a merge. We merge, then ask the author for
+  it until it is there: push the signed-off commit to your branch, or post the
+  exact `Signed-off-by:` line as a comment on the pull request.
+
 ## Where kernel changes go
 
 The kernel's source is [OrchardLinux/linux](https://github.com/OrchardLinux/linux):
@@ -106,6 +121,7 @@ Write commits as you would for upstream Linux:
 - The author is whoever wrote the code. If a patch derives from someone else's
   work, they stay the author, and an `[Orchard: from <repo> <commit>; …]` note
   above the sign-offs says where it comes from and what changed.
+  Each author's own `Signed-off-by` follows ([Sign-off](#sign-off)).
 
 ## Kernel configuration
 
