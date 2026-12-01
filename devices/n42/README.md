@@ -46,6 +46,15 @@ A6's GPU kext is another build than the A5's (class `SGXDriver543RC2`,
 and the kernel driver its own offsets into it. It needs a tools release
 whose step takes that class.
 
+For Mesa on kernel UAPI 3 the same peripheral recipe takes 168 bytes of the
+GL event program from the 12H321 system volume. The installer writes the
+verified program and its two-line manifest to `/usr/local/lib/sgx2d`.
+Set `ORCHARD_FIRMWARE_ROOT` to the root of a locally readable copy of the
+8.4.1 system volume and `ORCHARD_FIRMWARE_KERNELCACHE` to its decoded
+kernelcache before running `orchard fw build n42 --type peripheral --out ./firmware` or
+`orchard install`. Each local input must match the recipe hash. The restore
+version used for the bootloader is independent of the peripheral firmware.
+
 The touchscreen takes one complete HBPP DATA packet from the `C1F57,1`
 profile in N42.mtprops. The recipe checks the output hash and installs the
 64,340-byte packet as `apple/z2-n42.bin`. The kernel receives touch and
