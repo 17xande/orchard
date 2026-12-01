@@ -33,7 +33,7 @@ except ImportError:
 sha = platform.sha
 
 # What a release ships for installers that read only the release (board-data.tar.gz).
-BOARD_DATA = ('devices', 'chips', 'platforms', 'features.toml', 'routes.toml')
+BOARD_DATA = ('devices', 'chips', 'platforms', 'features.toml', 'routes.toml', 'methods.toml')
 
 
 def board_data_files(root=None):
@@ -140,7 +140,7 @@ def build(directory, *, kernels, tools, commit, loaders=None):
     return document
 
 
-def build_armv7(directory, *, kernels, tools, commit, loaders):
+def build_armv7(directory, *, kernels, tools, commit, loaders, m1n1_boards=None):
     """Write the ARMv7 layers of KERNELS ({platform: bundle}), their install tools and platforms-armv7.toml.
 
     TOOLS is the directory of ARMv7 static tools; LOADERS ({board: loader.bin}) the boards'
@@ -162,6 +162,14 @@ def build_armv7(directory, *, kernels, tools, commit, loaders):
                 'install_tools': receipt(directory / 'install-tools-armv7.tar.gz'),
                 'board_data': receipt(board_data),
                 'platforms': layers}
+    covered = {board for layer in layers.values() for board in layer['boards']}
+    for board, source in sorted((m1n1_boards or {}).items()):
+        if board not in covered:
+            raise ValueError(f'No platform layer for m1n1 board {board}')
+        target = directory / f'm1n1-armv7-{board}.macho'
+        if Path(source).resolve() != target.resolve():
+            shutil.copyfile(source, target)
+        document['loaders'].setdefault('m1n1_armv7', {})[board] = receipt(target)
     (directory / INDEX['arm']).write_text(toml(document))
     return document
 
@@ -175,6 +183,7 @@ def from_inputs(directory, inputs):
         if inputs.get('architecture') == 'arm':
             return build_armv7(directory, kernels={name: Path(row['kernel']) for name, row in inputs['platforms'].items()},
                                tools=tools, commit=(inputs.get('orchard') or {}).get('commit') or 'unknown',
+                               m1n1_boards=inputs['shared'].get('m1n1_armv7_boards'),
                                loaders={board: Path(path) for row in inputs['platforms'].values()
                                         for board, path in row['loaders'].items()})
         return build(directory, kernels={name: Path(row['kernel']) for name, row in inputs['platforms'].items()},
@@ -243,6 +252,8 @@ def main():
                         help='with --release or --kernels: the root architecture whose index to write (default arm64)')
     parser.add_argument('--loader', action='append', default=[], metavar='BOARD=FILE',
                         help="with --kernels --architecture arm: a board's Cascadia loader; repeat")
+    parser.add_argument('--m1n1-board', type=lambda value: value.split('=', 1), action='append', default=[],
+                        metavar='BOARD=FILE', help='ARMv7 m1n1 Mach-O for this board')
     args = parser.parse_args()
     args.directory.mkdir(parents=True, exist_ok=True)
     if args.release:
@@ -255,15 +266,20 @@ def main():
         kernels = {name: args.kernels / name / 'components/kernel'
                    for name in platform.platforms(architecture=args.architecture)}
         if args.architecture == 'arm64':
-            if args.loader:
+            if args.loader or args.m1n1_board:
                 parser.error('--loader is for --architecture arm')
             build(args.directory, kernels=kernels, tools=args.tools, commit=args.commit)
         else:
             loaders = dict(value.split('=', 1) for value in args.loader if '=' in value)
-            if len(loaders) != len(args.loader) or not loaders:
+            if any(len(pair) != 2 or not all(pair) for pair in args.m1n1_board):
+                parser.error('--m1n1-board needs BOARD=FILE')
+            m1n1_boards = dict(args.m1n1_board)
+            if len(m1n1_boards) != len(args.m1n1_board):
+                parser.error('duplicate m1n1 board')
+            if len(loaders) != len(args.loader) or not (loaders or m1n1_boards):
                 parser.error('--architecture arm needs --loader BOARD=FILE for each board with a Cascadia loader')
             build_armv7(args.directory, kernels=kernels, tools=args.tools, commit=args.commit,
-                        loaders={board: Path(path) for board, path in loaders.items()})
+                        loaders={board: Path(path) for board, path in loaders.items()}, m1n1_boards=m1n1_boards)
 
 
 if __name__ == '__main__':

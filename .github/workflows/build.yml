@@ -523,7 +523,8 @@ jobs:
             loaders+=(--loader "$(basename "$(dirname "$loader")")=$loader")
           done
           python producers/platforms_index.py out/publication --architecture arm --kernels out/platforms \
-            --tools out/components/boot-arm --commit "$GITHUB_SHA" "${loaders[@]}"
+            --tools out/components/boot-arm --commit "$GITHUB_SHA" "${loaders[@]}" \
+            --m1n1-board n42=out/components/quiet/m1n1-armv7-n42.macho
           # tool-components.tar.gz stays: a distribution build takes its tools from it.
           rm out/publication/kernel-components-*.tar.gz out/publication/quiet-pongo.tar.gz
           # Source keys of each platform's kernel, m1n1 and the tools: a distribution build

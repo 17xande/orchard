@@ -26,8 +26,8 @@ dtb = "s5l8950x-n42"      # arch/arm/boot/dts/apple/<dtb>.dtb
 [firmware]
 recipe = "firmware.json"
 
-# The NAND driver and SFTL are read-only on the S5L8950X: no program or erase
-# path, and the boot chain lives on the same NAND.
+# iOS prepares the LwVM split separately. The install kernel restricts writes
+# to Linux partitions in the released space.
 [storage]
 reclaims = false
 
@@ -50,7 +50,7 @@ gyroscope = "missing"
 light_sensor = "missing"
 touch_id = "none"
 storage_read = "working" # SFTL loads read-only; the System partition's HFS+ mounts read-only.
-storage_write = "missing"
+storage_write = "untested" # Fenced installer writes; this PR kernel still needs a device flight.
 wifi = "working" # BCM4334 on HSIC: WPA2 on 5 GHz, DHCP, DNS and HTTP.
 bluetooth_input = "untested" # BCM4334 patchram loads; not brought up or scanned yet.
 bluetooth_audio = "missing"

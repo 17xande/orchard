@@ -3,7 +3,7 @@
 The first A6 (S5L8950X, two Apple Swift ARMv7s cores, 1 GiB) board of the
 apple-armv7 platform. The kernel side is the S5L8950X series for
 OrchardLinux/linux `armv7`: SoC core, PMGR gates and USB PHY, the iPhone 5
-peripherals, and read-only NAND. The device tree is `s5l8950x-n42.dts`, which
+peripherals and NAND. The device tree is `s5l8950x-n42.dts`, which
 includes `s5l8950x-5.dtsi` (what the N41 and N42 share) and `s5l8950x.dtsi`.
 
 ## Boot method
@@ -25,7 +25,7 @@ image.
 | USB serial and network | `ttyGS0` shell, CDC networking | No `clk_ignore_unused`: the PHY holds its PMGR gates. |
 | Display | simplefb and fbcon on iBoot's 640x1136 scanout | |
 | Backlight | LM3534 on, brightness 300 written and read back | |
-| NAND | SFTL loads read-only; the System partition's HFS+ mounts read-only | SanDisk PPN, 2 buses x 2 CAUs x 1056 blocks. The Data partition is read but encrypted. |
+| NAND | The iOS System partition mounts read-only; the installer kernel permits writes inside the Linux partition fence | SanDisk PPN, 2 buses x 2 CAUs x 1056 blocks. The Data partition is read but encrypted. |
 | Wi-Fi | WPA2 on 5 GHz, DHCP, DNS and HTTP | BCM4334 on HSIC port 4. |
 | Bluetooth | the patchram loads, `hci0` answers | Not brought up or scanned yet. |
 | Battery | percentage, voltage, current, temperature, capacity and cycles | bq27540 over HDQ on UART5. |
