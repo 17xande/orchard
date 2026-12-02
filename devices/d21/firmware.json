@@ -85,6 +85,18 @@
   },
   "outputs": [
     {
+      "destination": "lib/firmware/apple/dfrmtfw-d21-c1f5e-3.bin",
+      "sha256": "d5b49baa593a31cb2a64a0dccf27264aa3f015ba98a8430094a0877c6c8ee307",
+      "steps": [
+        {
+          "step": "z2fw-from-mtprops@2",
+          "input": "D21.mtprops",
+          "profile": "C1F5E,3",
+          "packet": "Z2"
+        }
+      ]
+    },
+    {
       "destination": "lib/firmware/apple/dfrmtfw-d21-c1f5e-4.bin",
       "sha256": "89d0874ef67842b34f0716f1f38bf4fb9822d6b0d50cf7cee8ac916d0e5ac917",
       "steps": [
