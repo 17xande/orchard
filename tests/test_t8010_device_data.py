@@ -84,6 +84,7 @@ class T8010DeviceData(unittest.TestCase):
                 for name in names:
                     self.assertTrue(name.startswith(('brcmfmac4355', 'BCM.apple,', 't8010-smartio.bin',
                                                      'vxd-deva.bin', 'gfx-t8010.bin', 'aop-ipad7', 'aop-t8010',
+                                                     'maggie-t8010.bin',
                                                      profile + '-fwstart')) or name == TOUCH.get(profile), name)
 
     def test_touch_is_claimed_exactly_where_firmware_is_built(self):
