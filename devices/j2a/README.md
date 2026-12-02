@@ -4,9 +4,14 @@ iPad3,3, A5X (S5L8945X), board 0x04. It is the GSM sibling of the [J1](../j1/REA
 same peripherals, plus a baseband that Linux leaves unclaimed. The 32 GB unit used here has a different NAND from
 both J1 kits and the P105: four Hynix PPN 1.6 packages, CE0 and CE1 on both buses, and **8 KiB pages**.
 
-The full write-up is [docs/bring-up/j2a.md](../../docs/bring-up/j2a.md). The kernel side (device trees, read-only
-NAND driver, SFTL on 8 KiB pages) is the `j2a-bringup` branch of [Developerr86/linux](https://github.com/Developerr86/linux/commits/j2a-bringup); the boot scripts, host
-tools and the dated lab notes are in [`bringup/`](bringup/README.md).
+Brought up by [@Developerr86](https://github.com/Developerr86) (Ashish Tembhekar). His full write-up
+(`docs/bring-up/j2a.md`), the boot scripts, host tools and dated lab notes (`devices/j2a/bringup/`) are in
+[his fork](https://github.com/Developerr86/orchard/tree/j2a-bringup). The kernel side (device trees, read-only NAND driver, SFTL on 8 KiB pages) is the `j2a-bringup`
+branch of [Developerr86/linux](https://github.com/Developerr86/linux/commits/j2a-bringup), imported as
+[OrchardLinux/linux#103](https://github.com/OrchardLinux/linux/pull/103).
+
+On 2026-12-03 he booted Omarchy A from this iPad's own flash to a usable touch desktop: the root written from iOS
+into LwVM partition 3, read through the read-only NAND driver and the SFTL.
 
 ## What ran (2026-12-02, one unit, from RAM)
 
@@ -32,7 +37,7 @@ As on J1 (jailbreak + kDFU), from iOS 9.3.6 13G37:
 3. Send the J2A iBEC (verify_shsh, raw-go at 0x119e, teardown NOPs at 0x1d8b0).
 4. `setenv loadaddr 0x80000000`, send the J1 kit's loader with the zImage (GCC 11.4) and the J2A DTB appended, then `go`.
 
-`bringup/kit/scripts/boot-j2a.sh` does all of it from macOS. The jailbreak is semi-tethered, so returning to iOS
+`devices/j2a/bringup/kit/scripts/boot-j2a.sh` in [his fork](https://github.com/Developerr86/orchard/tree/j2a-bringup) does all of it from macOS. The jailbreak is semi-tethered, so returning to iOS
 (power + home) means re-jailbreaking.
 
 ## NAND facts (measured)
