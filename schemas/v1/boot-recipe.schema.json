@@ -80,7 +80,22 @@
       "properties": {
         "ipsw": {
           "type": "object",
-          "properties": { "zip": { "type": "string", "minLength": 1 } },
+          "properties": {
+            "zip": { "type": "string", "minLength": 1 },
+            "restore": {
+              "description": "Another restore image to take the member from, pinned like the firmware's own: a component iBoot loads whose driver fits another build (the A12's GPU firmware from 17.1.1).",
+              "type": "object",
+              "properties": {
+                "version": { "type": "string", "minLength": 1 },
+                "build": { "type": "string", "minLength": 1 },
+                "url": { "type": "string", "pattern": "^https://(updates\\.cdn-apple\\.com|secure-appldnld\\.apple\\.com)/" },
+                "bytes": { "type": "integer", "minimum": 1 },
+                "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+              },
+              "required": ["version", "build", "url", "bytes", "sha256"],
+              "additionalProperties": false
+            }
+          },
           "required": ["zip"],
           "additionalProperties": false
         },
