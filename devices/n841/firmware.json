@@ -63,6 +63,12 @@
       },
       "sha256": "131d5e586060a755b104aed6330da430937a892720279678d86ba9956fe74f67"
     },
+    "N841_CallanFirmware.im4p": {
+      "ipsw": {
+        "zip": "Firmware/N841_CallanFirmware.im4p"
+      },
+      "sha256": "cc68116b7535a062708c27cde0dfe9a69ac6c051081f1343df39e7c1cbc52056"
+    },
     "kernelcache": {
       "ipsw": {
         "kernelcache": true
@@ -179,6 +185,19 @@
           "profile": "C1FC2,1",
           "hbpp_version": 259,
           "blob_size": 1008
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/cs42l75-clp.bin",
+      "sha256": "82f084374f16e00a0737b8c40e4c273ba7ab93896e810ad4cc65e5a1419125ef",
+      "steps": [
+        {
+          "step": "im4p-payload@1",
+          "input": "N841_CallanFirmware.im4p"
+        },
+        {
+          "step": "cs42l75-clp@1"
         }
       ]
     },
