@@ -84,6 +84,19 @@
   },
   "outputs": [
     {
+      "destination": "lib/firmware/apple/dfrmtfw-d20-c1f5d-4.bin",
+      "sha256": "eaefa63f740b305789f7319710b8d4113880dc0e07c464d0897a3072416357a0",
+      "steps": [
+        {
+          "step": "z2fw-from-mtprops@4",
+          "input": "D20.mtprops",
+          "profile": "C1F5D,4",
+          "packet": "Z2",
+          "hbpp_version": 259
+        }
+      ]
+    },
+    {
       "destination": "lib/firmware/brcm/brcmfmac4357-pcie.apple,apolloe-GINS-m-4.3.txt",
       "sha256": "2bc139ea68208acebe2440c9aced65e69a2ec8cc0b0a4933659dbcb83f68782d",
       "steps": [
