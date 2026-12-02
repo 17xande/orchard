@@ -35,7 +35,8 @@ is missing or empty.
 - iPhone 5: the kernel Orchard builds runs both CPU cores, USB serial and
   network, and restart.
 - iPad mini 1 (16 GB): Linux no longer refuses the flash after iOS has
-  written to it (6 of 6 cold boots read it).
+  written to it (6 of 6 cold boots read it). Its images carry the raw flash
+  capture module (`p105_capture`) again, now built from the kernel.
 
 ## [0.3.20] - 2026-12-02
 

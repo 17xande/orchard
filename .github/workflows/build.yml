@@ -268,12 +268,8 @@ jobs:
           PY
           release=$(cat "$stage/kernel.release")
           test -s "$stage/lib/modules/$release/modules.dep"
-          # p105_capture comes from the kernel tree once the armv7 lock names a
-          # commit that has it; the config copy then builds it as a module.
-          if grep -qx 'CONFIG_MTD_APPLE_H2FMI_P105_CAPTURE=m' kernel/configs/apple-armv7/config; then
-            test -s "$stage/lib/modules/$release/kernel/drivers/mtd/devices/p105_capture.ko"
-            modprobe -d "$stage" -S "$release" --show-depends p105_capture
-          fi
+          test -s "$stage/lib/modules/$release/kernel/drivers/mtd/devices/p105_capture.ko"
+          modprobe -d "$stage" -S "$release" --show-depends p105_capture
           test -s "$stage/lib/modules/$release/extra/p105_map_audit.ko"
       - uses: actions/upload-artifact@v4
         if: steps.p105_capture.outcome == 'success'
