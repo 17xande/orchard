@@ -2,19 +2,414 @@
   "schema": 2,
   "device": "iPhone11,4",
   "ipsw": {
-    "version": "18.7.10",
-    "build": "22H374",
-    "url": "https://updates.cdn-apple.com/2026WinterFCS/fullrestores/140-97977/CB8B320D-008B-4FC2-8256-56A1DB86C586/iPhone11,2,iPhone11,4,iPhone11,6_18.7.10_22H374_Restore.ipsw",
-    "bytes": 8848412771,
-    "sha256": "32d658948766d1de8f24e0cd63bf4fc2c1246d3b99d819db5d200b7f38eae7df"
+    "version": "17.7",
+    "build": "21H16",
+    "url": "https://updates.cdn-apple.com/2024FallFCS/fullrestores/062-79002/2CDE0E28-284D-4554-A20B-DAFB4703AF3F/iPhone11,2,iPhone11,4,iPhone11,6_17.7_21H16_Restore.ipsw",
+    "bytes": 7805610705,
+    "sha256": "6fd757bed0d54ea97c60df7492024a778db28077ccab40b59861343c1b2cb722"
   },
   "inputs": {
-    "DeviceTree.im4p": {
+    "P-geniek-JP_M-DTCK_V-m__m-5.3.txt": {
       "ipsw": {
-        "zip": "Firmware/all_flash/DeviceTree.d331ap.im4p"
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4377__s-B2/P-geniek-JP_M-DTCK_V-m__m-5.3.txt"
       },
-      "sha256": "3351aa7271f2200598d781b1dbd31fbaf96cf89565c52862961bc94f1a7d9cca"
+      "sha256": "53c63e9cc0d113e9e0c1f2ff54dbc2eb128249c612fa5eb2e48569c40a90fb68"
+    },
+    "P-geniek-JP_M-DTCK_V-u__m-5.3.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4377__s-B2/P-geniek-JP_M-DTCK_V-u__m-5.3.txt"
+      },
+      "sha256": "1d1f22ef9202e31403c1dbce6e905324235c1ae92ff5b3c24a5ee14d93243424"
+    },
+    "P-geniek-NA_M-DTCK_V-m__m-5.3.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4377__s-B2/P-geniek-NA_M-DTCK_V-m__m-5.3.txt"
+      },
+      "sha256": "53c63e9cc0d113e9e0c1f2ff54dbc2eb128249c612fa5eb2e48569c40a90fb68"
+    },
+    "P-geniek-NA_M-DTCK_V-u__m-5.3.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4377__s-B2/P-geniek-NA_M-DTCK_V-u__m-5.3.txt"
+      },
+      "sha256": "1d1f22ef9202e31403c1dbce6e905324235c1ae92ff5b3c24a5ee14d93243424"
+    },
+    "P-geniek-R_M-DTCK_V-m__m-5.3.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4377__s-B2/P-geniek-R_M-DTCK_V-m__m-5.3.txt"
+      },
+      "sha256": "53c63e9cc0d113e9e0c1f2ff54dbc2eb128249c612fa5eb2e48569c40a90fb68"
+    },
+    "P-geniek-R_M-DTCK_V-u__m-5.3.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4377__s-B2/P-geniek-R_M-DTCK_V-u__m-5.3.txt"
+      },
+      "sha256": "1d1f22ef9202e31403c1dbce6e905324235c1ae92ff5b3c24a5ee14d93243424"
+    },
+    "P-geniek-US_M-DTCK_V-m__m-5.3.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4377__s-B2/P-geniek-US_M-DTCK_V-m__m-5.3.txt"
+      },
+      "sha256": "53c63e9cc0d113e9e0c1f2ff54dbc2eb128249c612fa5eb2e48569c40a90fb68"
+    },
+    "P-geniek-US_M-DTCK_V-u__m-5.3.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4377__s-B2/P-geniek-US_M-DTCK_V-u__m-5.3.txt"
+      },
+      "sha256": "1d1f22ef9202e31403c1dbce6e905324235c1ae92ff5b3c24a5ee14d93243424"
+    },
+    "P-geniek_M-DTCK_V-m__m-5.3.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4377__s-B2/P-geniek_M-DTCK_V-m__m-5.3.txt"
+      },
+      "sha256": "53c63e9cc0d113e9e0c1f2ff54dbc2eb128249c612fa5eb2e48569c40a90fb68"
+    },
+    "P-geniek_M-DTCK_V-u__m-5.3.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4377__s-B2/P-geniek_M-DTCK_V-u__m-5.3.txt"
+      },
+      "sha256": "1d1f22ef9202e31403c1dbce6e905324235c1ae92ff5b3c24a5ee14d93243424"
+    },
+    "geniek-JP.clmb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4377__s-B2/geniek-JP.clmb"
+      },
+      "sha256": "c0f30892f9c712a320d8051c22317f76841e0d370984a9b2f8c79d2e12a80454"
+    },
+    "geniek-JP.txcb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4377__s-B2/geniek-JP.txcb"
+      },
+      "sha256": "ef44c83c46fdafb890cf604b6b67e7ac219735f72b2ee66263b94170fef5a115"
+    },
+    "geniek-NA.clmb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4377__s-B2/geniek-NA.clmb"
+      },
+      "sha256": "d15c8321fb22d3d33a602162b6d73183f46d73a2a44dde4d892856e6ec51bae1"
+    },
+    "geniek-NA.txcb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4377__s-B2/geniek-NA.txcb"
+      },
+      "sha256": "99732a41ccf5f430d5ed80ad5fcb33d8a7a054d0e92c67158153f3b0fa52645f"
+    },
+    "geniek-R.clmb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4377__s-B2/geniek-R.clmb"
+      },
+      "sha256": "6e5772e2975cfca3568fcd24799ab70e5d715e32668a9c030b376fd9954cd982"
+    },
+    "geniek-R.txcb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4377__s-B2/geniek-R.txcb"
+      },
+      "sha256": "c69fef871da941a9c537ca25962ac8a117f775d7ba409673d92c080a84401771"
+    },
+    "geniek-US.clmb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4377__s-B2/geniek-US.clmb"
+      },
+      "sha256": "a778ca1634e2b309cdc55c8e2ae76cff33f208b70171f82cc210a6b7cdc491d2"
+    },
+    "geniek-US.txcb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4377__s-B2/geniek-US.txcb"
+      },
+      "sha256": "a3f9a9589abc2777ed6f39824ab9f454992b29bce66938a83f9b704c1c94edf4"
+    },
+    "geniek.clmb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4377__s-B2/geniek.clmb"
+      },
+      "sha256": "a92fcf752073f6a86eed09593718cba850d0494003ae992008a60dd36b784323"
+    },
+    "geniek.trx": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4377__s-B2/geniek.trx"
+      },
+      "sha256": "98f750bf74b45e660688d133e38b76e3f9be513f4a0c5e032f2d3274cf12834f"
+    },
+    "geniek.txcb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4377__s-B2/geniek.txcb"
+      },
+      "sha256": "1c8ed4fc9a9ceb236507b5b26263727babf8c092879ff9060d681c77479a4728"
+    },
+    "BCM4377B2_21.1.238.6949_PCIE_Genie_OS_MUR_20221212.bin": {
+      "ipsw": {
+        "rootfs": "usr/share/firmware/bluetooth/BCM4377B2_21.1.238.6949_PCIE_Genie_OS_MUR_20221212.bin"
+      },
+      "sha256": "65ede5e78cb6d090596b8d521e59b3ea60fc87d8c96e96b45909e2bd77618440"
+    },
+    "BCM4377B2_21.1.238.6950_PCIE_Genie_OS_USI_20221212.bin": {
+      "ipsw": {
+        "rootfs": "usr/share/firmware/bluetooth/BCM4377B2_21.1.238.6950_PCIE_Genie_OS_USI_20221212.bin"
+      },
+      "sha256": "52d9ed0ef51368235ced2eb5ba2bad17f381b70f2fee8dba7a5a23a9b4b65d0b"
+    },
+    "BCM4377B2_CRBv1_Genie_OS_MUR_K_NA_20180716.ptb": {
+      "ipsw": {
+        "rootfs": "usr/share/firmware/bluetooth/BCM4377B2_CRBv1_Genie_OS_MUR_K_NA_20180716.ptb"
+      },
+      "sha256": "a11b855ac726e073e24de04d8b1cbd967934ec8ec5766c344101d53fd3c12cd9"
+    },
+    "BCM4377B2_CRBv1_Genie_OS_USI_K_NA_20180716.ptb": {
+      "ipsw": {
+        "rootfs": "usr/share/firmware/bluetooth/BCM4377B2_CRBv1_Genie_OS_USI_K_NA_20180716.ptb"
+      },
+      "sha256": "a11b855ac726e073e24de04d8b1cbd967934ec8ec5766c344101d53fd3c12cd9"
     }
   },
-  "outputs": []
+  "outputs": [
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4377b3-pcie.apple,geniek-DTCK-m-5.3-JP.txt",
+      "sha256": "53c63e9cc0d113e9e0c1f2ff54dbc2eb128249c612fa5eb2e48569c40a90fb68",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-geniek-JP_M-DTCK_V-m__m-5.3.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4377b3-pcie.apple,geniek-DTCK-u-5.3-JP.txt",
+      "sha256": "1d1f22ef9202e31403c1dbce6e905324235c1ae92ff5b3c24a5ee14d93243424",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-geniek-JP_M-DTCK_V-u__m-5.3.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4377b3-pcie.apple,geniek-DTCK-m-5.3-NA.txt",
+      "sha256": "53c63e9cc0d113e9e0c1f2ff54dbc2eb128249c612fa5eb2e48569c40a90fb68",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-geniek-NA_M-DTCK_V-m__m-5.3.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4377b3-pcie.apple,geniek-DTCK-u-5.3-NA.txt",
+      "sha256": "1d1f22ef9202e31403c1dbce6e905324235c1ae92ff5b3c24a5ee14d93243424",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-geniek-NA_M-DTCK_V-u__m-5.3.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4377b3-pcie.apple,geniek-DTCK-m-5.3-R.txt",
+      "sha256": "53c63e9cc0d113e9e0c1f2ff54dbc2eb128249c612fa5eb2e48569c40a90fb68",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-geniek-R_M-DTCK_V-m__m-5.3.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4377b3-pcie.apple,geniek-DTCK-u-5.3-R.txt",
+      "sha256": "1d1f22ef9202e31403c1dbce6e905324235c1ae92ff5b3c24a5ee14d93243424",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-geniek-R_M-DTCK_V-u__m-5.3.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4377b3-pcie.apple,geniek-DTCK-m-5.3-US.txt",
+      "sha256": "53c63e9cc0d113e9e0c1f2ff54dbc2eb128249c612fa5eb2e48569c40a90fb68",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-geniek-US_M-DTCK_V-m__m-5.3.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4377b3-pcie.apple,geniek-DTCK-u-5.3-US.txt",
+      "sha256": "1d1f22ef9202e31403c1dbce6e905324235c1ae92ff5b3c24a5ee14d93243424",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-geniek-US_M-DTCK_V-u__m-5.3.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4377b3-pcie.apple,geniek-DTCK-m-5.3.txt",
+      "sha256": "53c63e9cc0d113e9e0c1f2ff54dbc2eb128249c612fa5eb2e48569c40a90fb68",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-geniek_M-DTCK_V-m__m-5.3.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4377b3-pcie.apple,geniek-DTCK-u-5.3.txt",
+      "sha256": "1d1f22ef9202e31403c1dbce6e905324235c1ae92ff5b3c24a5ee14d93243424",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-geniek_M-DTCK_V-u__m-5.3.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4377b3-pcie.apple,geniek-JP.clm_blob",
+      "sha256": "c0f30892f9c712a320d8051c22317f76841e0d370984a9b2f8c79d2e12a80454",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "geniek-JP.clmb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4377b3-pcie.apple,geniek-JP.txcap_blob",
+      "sha256": "ef44c83c46fdafb890cf604b6b67e7ac219735f72b2ee66263b94170fef5a115",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "geniek-JP.txcb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4377b3-pcie.apple,geniek-NA.clm_blob",
+      "sha256": "d15c8321fb22d3d33a602162b6d73183f46d73a2a44dde4d892856e6ec51bae1",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "geniek-NA.clmb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4377b3-pcie.apple,geniek-NA.txcap_blob",
+      "sha256": "99732a41ccf5f430d5ed80ad5fcb33d8a7a054d0e92c67158153f3b0fa52645f",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "geniek-NA.txcb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4377b3-pcie.apple,geniek-R.clm_blob",
+      "sha256": "6e5772e2975cfca3568fcd24799ab70e5d715e32668a9c030b376fd9954cd982",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "geniek-R.clmb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4377b3-pcie.apple,geniek-R.txcap_blob",
+      "sha256": "c69fef871da941a9c537ca25962ac8a117f775d7ba409673d92c080a84401771",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "geniek-R.txcb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4377b3-pcie.apple,geniek-US.clm_blob",
+      "sha256": "a778ca1634e2b309cdc55c8e2ae76cff33f208b70171f82cc210a6b7cdc491d2",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "geniek-US.clmb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4377b3-pcie.apple,geniek-US.txcap_blob",
+      "sha256": "a3f9a9589abc2777ed6f39824ab9f454992b29bce66938a83f9b704c1c94edf4",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "geniek-US.txcb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4377b3-pcie.apple,geniek.clm_blob",
+      "sha256": "a92fcf752073f6a86eed09593718cba850d0494003ae992008a60dd36b784323",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "geniek.clmb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4377b3-pcie.apple,geniek.bin",
+      "sha256": "98f750bf74b45e660688d133e38b76e3f9be513f4a0c5e032f2d3274cf12834f",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "geniek.trx"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4377b3-pcie.apple,geniek.txcap_blob",
+      "sha256": "1c8ed4fc9a9ceb236507b5b26263727babf8c092879ff9060d681c77479a4728",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "geniek.txcb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmbt4377b2-apple,geniek-m.bin",
+      "sha256": "65ede5e78cb6d090596b8d521e59b3ea60fc87d8c96e96b45909e2bd77618440",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "BCM4377B2_21.1.238.6949_PCIE_Genie_OS_MUR_20221212.bin"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmbt4377b2-apple,geniek-u.bin",
+      "sha256": "52d9ed0ef51368235ced2eb5ba2bad17f381b70f2fee8dba7a5a23a9b4b65d0b",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "BCM4377B2_21.1.238.6950_PCIE_Genie_OS_USI_20221212.bin"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmbt4377b2-apple,geniek-m.ptb",
+      "sha256": "a11b855ac726e073e24de04d8b1cbd967934ec8ec5766c344101d53fd3c12cd9",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "BCM4377B2_CRBv1_Genie_OS_MUR_K_NA_20180716.ptb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmbt4377b2-apple,geniek-u.ptb",
+      "sha256": "a11b855ac726e073e24de04d8b1cbd967934ec8ec5766c344101d53fd3c12cd9",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "BCM4377B2_CRBv1_Genie_OS_USI_K_NA_20180716.ptb"
+        }
+      ]
+    }
+  ]
 }
