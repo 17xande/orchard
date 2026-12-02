@@ -29,23 +29,24 @@ recipe = "firmware.json" # Relative to this device.toml; public recipe, not firm
 
 [support]
 status = "supported"
+tested_by = ["tisDDM"] # #462 (2026-12-02)
 
 # States: working, untested, missing, none (features.toml).
 [features]
-display = "untested"
+display = "working" # Boots to the desktop (tisDDM, #462, 2026-12-02)
 screen_off = "untested"
 backlight = "untested"
 gpu_desktop = "untested"
-touch = "untested"
-buttons = "untested"
-accelerometer = "untested" # AOP with aopfw-t8010aop; mount-matrix not measured
+touch = "working" # Works (tisDDM, #462, 2026-12-02)
+buttons = "untested" # The Home button doesn't work: it is the solid-state Touch ID sensor (tisDDM, #462, 2026-12-02)
+accelerometer = "working" # The screen rotates (tisDDM, #462, 2026-12-02); AOP with aopfw-t8010aop; mount-matrix not measured
 gyroscope = "untested" # Same AOP firmware as the accelerometer
 light_sensor = "untested"
 touch_id = "missing"
 storage_read = "untested"
 storage_write = "untested"
-wifi = "untested"
-bluetooth_input = "untested" # Patchram follows the Wi-Fi module vendor (MUR/USI)
+wifi = "working" # Works (tisDDM, #462, 2026-12-02)
+bluetooth_input = "untested" # Reported working, without detail on input devices (#462, 2026-12-02); Patchram follows the Wi-Fi module vendor (MUR/USI)
 bluetooth_audio = "untested"
 cellular = "missing"
 battery = "untested"

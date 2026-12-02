@@ -32,32 +32,33 @@ recipe = "firmware.json" # Relative to this device.toml; public recipe, not firm
 
 [support]
 status = "supported"
+tested_by = ["n0rpan", "damianopals22-maker", "Quibus7", "Hamburger19"] # installed Omarchy A (#471, #472, #434, #444, 2026-12-02)
 
 # States: working, untested, missing, none (features.toml).
 [features]
 display = "working" # Installed Omarchy A's lock screen (reported on X by @el_polaco1977, 2026-12-02)
-screen_off = "untested"
-backlight = "untested"
-gpu_desktop = "untested"
-touch = "working" # Shared iPhone 7 touchscreen node; D10.mtprops profile C1F5D,2. PIN typed on the installed Omarchy A's lock screen after `sudo modprobe apple_z2` (reported on X by @el_polaco1977, 2026-12-02); needs that manual modprobe until orchard takes the kernel with OrchardLinux/linux#43, which fixes the autoload
-buttons = "untested"
+screen_off = "working" # Screen off and wake (Quibus7, #434, 2026-12-02)
+backlight = "working" # Backlight at 2047 on the labwc desktop (n0rpan, #471); also #434 and #472 (2026-12-02)
+gpu_desktop = "working" # The desktop renders through Mesa/powervr, simpledrm for output (n0rpan, #471 and #454, 2026-12-02); the GPU firmware is powered up again about every 4 s at idle, and the desktop stutters (#454, #483)
+touch = "working" # Shared iPhone 7 touchscreen node; D10.mtprops profile C1F5D,2. Works after `sudo modprobe apple_z2` (reported on X by @el_polaco1977; n0rpan #471, damianopals22-maker #472, Quibus7 #434, 2026-12-02; no touch without it, #444). The kernel orchard took in #464 loads the driver by itself (OrchardLinux/linux#92)
+buttons = "working" # Power, volume up/down and the mute switch through gpio-keys (#471, #472, #434, 2026-12-02); the solid-state Home button needs Touch ID/Taptic, not ported
 accelerometer = "untested" # AOP with aopfw-t8010aop; mount-matrix not measured
 gyroscope = "untested" # Same AOP firmware as the accelerometer
 light_sensor = "untested"
 touch_id = "missing"
 storage_read = "working" # The installed Omarchy A booted from internal storage to its lock screen (reported on X by @el_polaco1977, 2026-12-02)
 storage_write = "working" # Omarchy A installed to completion, lock screen shown (reported on X by @el_polaco1977, 2026-12-02)
-wifi = "untested"
-bluetooth_input = "untested" # Patchram follows the Wi-Fi module vendor (MUR/USI)
+wifi = "working" # brcmfmac associates, DHCP and DNS (n0rpan, #471); also #472, #434, #444 (2026-12-02)
+bluetooth_input = "untested" # hci0 up and scanning (#471, #434); pairing failed with every device Quibus7 tried (#434, #484, 2026-12-02); Patchram follows the Wi-Fi module vendor (MUR/USI)
 bluetooth_audio = "untested"
 cellular = "missing"
-battery = "untested"
-charging = "untested" # SN2400 charger: follows the USB host's grant and the battery temperature, as measured on the iPhone 6s Plus (N66)
+battery = "working" # Capacity, current, status and temperature read (n0rpan, #471); also #434 (2026-12-02). The percentage drops in large steps (#472, #482)
+charging = "working" # Charges on installed Omarchy A (#472, #434, #444, 2026-12-02); SN2400 charger follows the USB host's grant and the battery temperature
 charging_control = "missing" # The SN2400 driver has no writable limit yet
-suspend = "untested"
-resume = "untested"
+suspend = "working" # Sleeps when the screen goes off (Hamburger19, #444; n0rpan, #471, 2026-12-02)
+resume = "working" # Power wakes it (n0rpan, #471, 2026-12-02)
 usb_serial = "untested"
-usb_network = "untested"
+usb_network = "working" # SSH to 172.16.42.1 and orchard exec over USB (n0rpan, #471, 2026-12-02)
 usb_host = "missing" # Needs the Tristar (cbtl1610) VBUS path on the D2333 PMU; only the iPad's D2365 one exists
 audio_output = "missing" # No Linux driver for the CS42L71 codec or the CS35L26 amplifier
 audio_input = "missing" # No Linux driver for the CS42L71 codec
