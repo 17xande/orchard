@@ -1,5 +1,8 @@
 # m1n1 on the 32-bit boards
 
+How the 32-bit platform works as a whole, boot chain to install, is in
+[The 32-bit platform](../platforms/apple-armv7.md); this page is m1n1's part.
+
 m1n1 has a 32-bit build for Apple's ARMv7 chips (A5, A5X, A6, A6X), from the
 same source as the 64-bit one ([OrchardLinux/m1n1](https://github.com/OrchardLinux/m1n1)).
 `boot/m1n1/build` makes it as `m1n1-armv7.macho` and the nightly publishes it.
