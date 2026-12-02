@@ -161,9 +161,9 @@ builds and can hang the VM. Treat space as scarce and time as scarce too:
 - A release is one pull request that sets `pyproject.toml`'s version and
   renames CHANGELOG.md's `## Unreleased` to `## [X.Y.Z] - date`; it can be
   the change itself. Merged and green, the build of `main` tags it, publishes
-  `vX.Y.Z` and starts Omarchy A's build, which releases Omarchy A on it;
-  orchard's part takes about 7 minutes. Don't tag
-  or publish by hand (`docs/ci.md`, Release behavior).
+  `vX.Y.Z` in about 7 minutes. Don't tag or publish by hand. It starts no
+  distribution: after an orchard release, check each distribution on it and
+  release it by hand (`docs/ci.md`, Release behavior).
 
 ## Device specs and capabilities
 

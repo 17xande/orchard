@@ -11,8 +11,19 @@ is missing or empty.
 
 ## Unreleased
 
+### Install & launch
+
+- [Removing iOS](docs/remove-ios.md): on a device too small to keep iOS next
+  to Linux, delete iOS's partitions from a RAM session and install Linux on
+  the whole disk. The hardware-check RAM system carries `sfdisk` again for it.
+
+## [0.3.20] - 2026-12-02
+
 ### Devices
 
+- iPad 8: the touchscreen. Orchard installs its touch firmware from
+  iPadOS 17.7, and the kernel drives its touch controller with the unit's
+  own calibration. Not tried on an iPad 8 yet.
 - iPad 8, iPad mini 5 and iPad Air 3: Orchard can start them; they were
   marked as not starting. They get screen brightness and the volume-down
   key, the iPad 8 also Wi-Fi, Bluetooth and the motion sensors. None of
@@ -20,6 +31,11 @@ is missing or empty.
   read the clock and the boot state from the right place for their power
   chip, and every A12 board hands SmartIO's firmware to the boot loader,
   as the iPhone XR does.
+- iPhone 6 Plus: the touchscreen works. Orchard installs the phone's own
+  touch firmware from its restore image and the kernel drives its
+  generation-1 touch controller, as the iPhone 6's. Confirmed on hardware;
+  it needs the kernel change in OrchardLinux/linux that adds the N56's
+  touchscreen device tree and driver match data.
 
 ## [0.3.19] - 2026-12-01
 

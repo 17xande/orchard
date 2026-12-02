@@ -77,5 +77,27 @@ class RamTools(unittest.TestCase):
             self.assertEqual(exited.exception.code, 1)
 
 
+class ExampleTools(unittest.TestCase):
+    """Every RAM example names the static tools it carries, from the RAM tools list."""
+
+    def test_every_example_names_tools_the_list_has(self):
+        import tomllib
+        catalog = set(tomllib.loads((RECIPE / 'ram-tools.toml').read_text())['tools'])
+        examples = sorted(path.parent for path in (ROOT / 'examples').glob('*/init'))
+        self.assertTrue(examples)
+        for example in examples:
+            with self.subTest(example=example.name):
+                project = example / 'orchard.toml'
+                self.assertTrue(project.is_file(), f'{example.name} has no orchard.toml')
+                payload = tomllib.loads(project.read_text()).get('payload', {})
+                tools = payload.get('tools')
+                self.assertIsInstance(tools, list, f'{example.name}: [payload] tools = [...] names its tools')
+                self.assertEqual(len(tools), len(set(tools)), tools)
+                self.assertFalse(set(tools) - catalog, f'not in ram-tools.toml: {set(tools) - catalog}')
+                # The USB session helper (on by default) starts Dropbear.
+                if payload.get('transport', True):
+                    self.assertTrue({'dropbear', 'dropbearkey'} <= set(tools), tools)
+
+
 if __name__ == '__main__':
     unittest.main()
