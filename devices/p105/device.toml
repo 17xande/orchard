@@ -71,10 +71,11 @@ touch_id = "missing"
 # A 64 MiB file written through SFTL survived fresh Linux recovery and two
 # iOS boots with an unchanged SHA-256. The 16 GB P105 reads its disk
 # (applesftl0, read-only: no writer is modelled) and ran Omarchy A from it
-# through dm-linear on 2026-11-30 (linux#33). The merged 16 GB reader refuses the
-# disk (-EBADMSG, -74) on many boots after iOS has written to it (the loop of
-# 2026-12-01: 9 of 13 boots refused); a fix is pending. storage_read stays
-# "working" on the 64 GB evidence.
+# through dm-linear on 2026-11-30 (linux#33). The 16 GB reader refused the
+# disk (-EBADMSG, -74) on many boots after iOS had written to it (the loop of
+# 2026-12-01: 9 of 13 boots refused); with linux#87 it accepts iOS 9's flag-1
+# records, and 6 of 6 cold boots read the flash. storage_read stays "working"
+# on the 64 GB evidence.
 storage_read = "working"
 # Qualified on the 64 GB model only (the SFTL writer above). The 16 GB package
 # (4 dies x 1064 blocks) mounts read-only: its layout is not modelled for
