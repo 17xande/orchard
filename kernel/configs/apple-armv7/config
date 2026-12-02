@@ -1703,6 +1703,7 @@ CONFIG_EEPROM_93CX6=y
 # CONFIG_PVPANIC is not set
 # CONFIG_GP_PCI1XXXX is not set
 # CONFIG_KEBA_CP500 is not set
+CONFIG_APPLE_H2FMI_RO=y
 # end of Misc devices
 
 #
