@@ -60,8 +60,10 @@ disabled. See [the alignment check](../../docs/bring-up/p105-alignment.md).
 
 - Storage: the NAND driver (OrchardLinux/orchard#86, #87), the iOS disk
   translation layer and its append writes (#89, #91) are in
-  OrchardLinux/linux `armv7` (`drivers/mtd`); the disk is `applesftlN`, on the 64 GB model
-  only. Reclamation (#93) is unfinished: until it lands, writes stop once
+  OrchardLinux/linux `armv7` (`drivers/mtd`); the disk is `applesftlN`: read and write on
+  the 64 GB model, read-only on the 16 GB model. The merged 16 GB reader
+  refuses the disk (-EBADMSG, -74) on many boots after iOS has written to it
+  (the loop of 2026-12-01: 9 of 13 boots refused); the fix is pending. Reclamation (#93) is unfinished: until it lands, writes stop once
   the blank flash blocks are used up.
 - Installing: `orchard install` writes a root into an existing Linux LwVM
   partition (the shared initrd finds it by its LwVM GUID); creating that
