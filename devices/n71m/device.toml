@@ -26,31 +26,31 @@ recipe = "firmware.json" # Pins this board's public IPSW; makes the touchscreen,
 
 [support]
 status = "supported"
-tested_by = ["jeroentrappers", "roycef"] # RAM hardware-check on an iPhone 6s (TSMC) 2026-11-29; installed Omarchy A 0.4.1 (#361)
+tested_by = ["jeroentrappers", "roycef", "RemoPro", "li0nic"] # RAM hardware-check on an iPhone 6s (TSMC) 2026-11-29; installed Omarchy A 0.4.1 (#361); installed Omarchy A (#439, 2026-12-02)
 
 # States: working, untested, missing, none (features.toml).
 [features]
 display = "working" # Boot console visible on the LCD; card1-eDP-1 + fb0 (RAM hardware-check 2026-11-29)
-screen_off = "untested" # Display pipe on for every A9 board; the DSI link stays powered
+screen_off = "working" # Power turns the screen off (RemoPro, #439, 2026-12-02); display pipe on for every A9 board
 backlight = "working" # 20e200080.backlight set to 511/2047 and restored (RAM hardware-check 2026-11-29)
 gpu_desktop = "working" # powervr DRM, labwc through Zink on the PowerVR Vulkan driver (#361)
 touch = "working" # apple-z2 on spi2 ("iPhone8,1 Touchscreen"): taps at the 4 corners and centre, a corner-to-corner drag (14,32)->(724,1325) and two fingers tracked at once, in 750x1334 coordinates (RAM hardware-check 2026-11-29)
-buttons = "working" # Volume, Power, and Home opens the launcher (#361)
+buttons = "working" # Volume, Power, and Home opens the launcher (#361); all but the mute switch confirmed by RemoPro (#439, 2026-12-02)
 accelerometer = "working" # apple-aop-accel 0.01 -0.07 -9.74 m/s^2 at rest, about 1 g; the N66 mount matrix fits (RAM hardware-check 2026-11-29)
 gyroscope = "working" # apple-aop-gyro 0.00 -0.01 -0.01 rad/s at rest (RAM hardware-check 2026-11-29)
-light_sensor = "untested"
+light_sensor = "working" # Auto-brightness raises the screen under a flashlight (RemoPro, #439, 2026-12-02)
 touch_id = "missing"
 storage_read = "working" # nvme0n1 (64 GB) over apple-h9p port 0, 1 GiB read in 2 s, all namespaces read-only, no faults (RAM hardware-check 2026-11-29)
 storage_write = "working" # Installed root on nvme0n1p3 (#361)
 wifi = "working" # BCM4350/8 (albarossa, firmware 7.64.133.15): scan finds 24-31 networks, WPA2 on 2.4 GHz associates in 6 s, DHCP, gateway and internet ping 0% loss (RAM hardware-check 2026-11-29)
-bluetooth_input = "untested" # BCM4350C5 hci0 binds on UART1 and loads BCM.apple,n71m-MUR.hcd (build 0824), no HCI errors; pairing untested (RAM hardware-check 2026-11-29); on the installed system hci_bcm found no patch file (#361, #406)
+bluetooth_input = "working" # Pairing a keyboard works on installed Omarchy A (RemoPro, #439, 2026-12-02); BCM4350C5 hci0 binds on UART1 and loads BCM.apple,n71m-MUR.hcd (build 0824), no HCI errors (RAM hardware-check 2026-11-29); on the installed system of #361 hci_bcm found no patch file (#406)
 bluetooth_audio = "untested"
 cellular = "missing"
 battery = "working" # bq27540 over HDQ behind the SN2400 mux: capacity, voltage, current and temperature, 10 readings without errors (RAM hardware-check 2026-11-29)
 charging = "working" # SN2400 follows the USB 2.0 grant: 500 mA in, battery +280 mA on a port that holds VBUS; on a host port whose VBUS sagged the foldback stopped at 270 mA (break-even) (RAM hardware-check 2026-11-29)
 charging_control = "missing" # The SN2400 driver has no writable limit yet
-suspend = "working" # s2idle (#361)
-resume = "working" # Touch works after waking (#361)
+suspend = "working" # s2idle (#361); 20 sleeps without a failure, the longest 8.7 h, on Omarchy A 0.4.5 (li0nic, #439, 2026-12-02); drains about 10 %/h asleep (#463)
+resume = "working" # Touch works after waking (#361); Power or Home lights the screen in 200-500 ms (li0nic, #439, 2026-12-02)
 usb_serial = "working" # The payload's CDC ACM console (ttyACM0 on the host) (RAM hardware-check 2026-11-29)
 usb_network = "working" # 172.16.42.1, orchard exec over SSH (RAM hardware-check 2026-11-29)
 usb_host = "missing" # Needs the Tristar VBUS path on the iPhone's Antigua PMU; only the iPad 5's D2365 one exists
