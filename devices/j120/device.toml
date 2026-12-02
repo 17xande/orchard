@@ -26,7 +26,7 @@ recipe = "firmware.json" # Touch, BCM4355 C0 Wi-Fi and Bluetooth, AOP, SmartIO, 
 
 [support]
 status = "supported"
-tested_by = ["tompta1", "jagtesh"]
+tested_by = ["tompta1"]
 
 # States: working, untested, missing, none (features.toml). "working" was seen on
 # tompta1's J120 with his build (#205, November 2026); README lists what the
