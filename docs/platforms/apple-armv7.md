@@ -75,7 +75,7 @@ board on them lists first. OrchardLinux/tools runs it (`orchard run`,
   not available on these boards yet.
 
 **Works today:** on 2026-12-02 an iPhone 5 (`n42`) booted Linux by this
-chain from kDFU (OrchardLinux/m1n1#17, still open). The A5, A5X and A6X
+chain from kDFU (OrchardLinux/m1n1#17, in the m1n1 orchard builds). The A5, A5X and A6X
 boards have not run it yet. The Pico entry has not run with m1n1 yet.
 
 ## Storage and install
