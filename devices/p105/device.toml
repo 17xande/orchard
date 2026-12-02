@@ -13,10 +13,11 @@ chip = 0x8942
 board = 0x0a
 
 [boot]
-methods = ["jailbreak-kdfu", "recovery-autogo"]
+methods = ["ibss-m1n1", "jailbreak-kdfu", "recovery-autogo"]
 entries = ["pico-checkm8", "kdfu"]
-# Python's CLI consumes an owner-private boot manifest. orchard starts the board by its ibss boot
-# route (routes.toml) with the public firmware keys in boot.json.
+# orchard starts the board by its ibss boot route (routes.toml) into the 32-bit m1n1, with
+# the public firmware keys in boot.json; Cascadia's autogo route (--boot autogo) stays as
+# the fallback.
 
 [kernel]
 platform = "apple-armv7"  # kernel/series/apple-armv7, kernel/configs/apple-armv7

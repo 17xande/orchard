@@ -8,9 +8,11 @@ includes `s5l8950x-5.dtsi` (what the N41 and N42 share) and `s5l8950x.dtsi`.
 
 ## Boot method
 
-The board uses the 32-bit m1n1 loader. The tested starting point was an
-iPhone5,2 already jailbroken on iOS 8.4.1 (12H321). The board descriptor
-records this as a manual boot method. m1n1 supplies the RAM layout, scanout,
+The board boots like every 32-bit board: the `ibss` route and its
+`ibss-m1n1` method (`docs/platforms-and-builds.md`, "32-bit boot"), a
+patched iBSS and iBEC, Apple's DeviceTree, then the 32-bit m1n1 with `bootx`.
+The tested starting point was an iPhone5,2 already jailbroken on iOS 8.4.1
+(12H321), entering kDFU with kloader (OrchardLinux/m1n1#17). m1n1 supplies the RAM layout, scanout,
 initrd, and per-device wireless addresses and touch calibration to Linux.
 
 ## What ran

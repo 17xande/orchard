@@ -13,11 +13,11 @@ chip = 0x8950
 board = 0x02
 
 [boot]
-methods = ["jailbreak-kdfu-m1n1"]
-entries = ["kdfu"]
-# Booted from a jailbroken iOS 8.4.1 (12H321): kloader enters kDFU, a patched
-# iBSS and iBEC follow, and iBEC starts the 32-bit m1n1 with bootx (README.md).
-# orchard's launcher does not run this chain yet.
+methods = ["ibss-m1n1"]
+entries = ["pico-checkm8", "kdfu"]
+# The 32-bit boards' ibss route (routes.toml): booted from a jailbroken iOS 8.4.1
+# (12H321), where kloader enters kDFU; a patched iBSS and iBEC follow, and iBEC
+# starts the 32-bit m1n1 with bootx (README.md, OrchardLinux/m1n1#17).
 
 [kernel]
 platform = "apple-armv7"  # kernel/series/apple-armv7, kernel/configs/apple-armv7
