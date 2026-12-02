@@ -9,6 +9,8 @@ Field reports include the iPad mini 2 [Wi-Fi (J85)](bring-up/j85.md) and
 the first A12 board. They record those boards' first boots; all three now
 install and run the full Omarchy A desktop
 ([compatibility](compatibility.md#does-my-device-work)).
+The [iPad 8 (J171a, J172a)](bring-up/j171a.md) page lists what is ready for
+its first boot.
 
 ## 1. Get the tool
 

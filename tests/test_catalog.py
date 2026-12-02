@@ -91,6 +91,34 @@ class Catalog(unittest.TestCase):
                         self.assertIn(len(bytes.fromhex(key['key'])), (16, 24, 32))
                         self.assertTrue(key['source'].strip())
 
+    def test_what_iboot_loads_names_inputs_that_are_not_boot_images(self):
+        for path in sorted(ROOT.glob('devices/*/boot.json')):
+            for firmware in json.loads(path.read_text())['firmware']:
+                loaded = firmware.get('loaded_by_iboot', [])
+                with self.subTest(board=path.parent.name, build=firmware['ipsw']['build']):
+                    self.assertEqual(len(loaded), len(set(loaded)))
+                    for name in loaded:
+                        self.assertIn(name, firmware['inputs'])
+                        self.assertNotIn(name, ('BuildManifest.plist', 'iBSS', 'iBEC', 'DeviceTree'))
+                        self.assertRegex(name, r'^[A-Za-z0-9_-]+$')
+
+    def test_generation_keeps_what_iboot_loads(self):
+        generate = tool()
+        existing = {'firmware': [{'ipsw': {'build': 'A'}, 'loaded_by_iboot': ['SIO']},
+                                 {'ipsw': {'build': 'B'}}]}
+        self.assertEqual(generate.loaded_by_iboot(existing, 'A'), ['SIO'])
+        self.assertEqual(generate.loaded_by_iboot(existing, 'B'), [])
+        # A new default build keeps what people listed for the old one.
+        self.assertEqual(generate.loaded_by_iboot(existing, 'C'), ['SIO'])
+        self.assertEqual(generate.loaded_by_iboot({}, 'A'), [])
+        identity = {'Manifest': {'SIO': {'Info': {'Path': 'Firmware/sio.im4p', 'IsLoadedByiBoot': True}},
+                                 'iBSS': {'Info': {'Path': 'Firmware/ibss.im4p'}}}}
+        generate.check_loaded_by_iboot(identity, ['SIO'], {'SIO': {}})
+        with self.assertRaisesRegex(ValueError, 'does not have iBoot load iBSS'):
+            generate.check_loaded_by_iboot(identity, ['iBSS'], {'iBSS': {}})
+        with self.assertRaisesRegex(ValueError, 'SIO is not in the archive'):
+            generate.check_loaded_by_iboot(identity, ['SIO'], {})
+
     def test_generation_keeps_public_keys_only_for_the_same_firmware(self):
         generate = tool()
         keys = {'Firmware/ibss': {'kind': 'im4p', 'iv': '00' * 16, 'key': '01' * 32, 'source': 'a test'}}

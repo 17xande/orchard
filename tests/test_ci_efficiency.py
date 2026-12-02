@@ -119,8 +119,11 @@ class CIEfficiency(unittest.TestCase):
         self.assertIn('--verify-tag --latest', release)
         self.assertNotIn('--draft', release)
         self.assertIn('ci/release-notes "$TAG"', release)
-        # Omarchy A releases itself on a new orchard (its ci/release), not only its nightly.
-        self.assertIn('gh workflow run build.yml -R OrchardLinux/omarchy-a --ref main -f orchard_release="$TAG"\n', release)
+        # A distribution release is always manual: the release starts no other
+        # repository's build and needs no cross-repository token.
+        self.assertNotIn('gh workflow run', release)
+        self.assertNotIn('/dispatches', release)
+        self.assertNotIn('DISPATCH_TOKEN', workflow)
         self.assertNotIn('nightly=true', release)
         # A push to main is never cancelled by the next one: it may be releasing.
         self.assertIn("cancel-in-progress: ${{ github.event_name == 'pull_request' }}", workflow)

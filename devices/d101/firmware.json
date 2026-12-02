@@ -66,6 +66,12 @@
       "device": "/usr/sbin/BlueTool",
       "sha256": "78115abe9705d30596768231d2f1587bf68670f6a7a2d1db7d88620aa54cca8d"
     },
+    "maggie.im4p": {
+      "ipsw": {
+        "zip": "Firmware/Maggie/AppleMaggieFirmwareImage.im4p"
+      },
+      "sha256": "c0c3532d1596ce9707171866714e85e6a575af3a3275d2620e41e83536eb9d71"
+    },
     "aop.im4p": {
       "ipsw": {
         "zip": "Firmware/AOP/aopfw-t8010aop.im4p"
@@ -78,6 +84,19 @@
       },
       "device": "/usr/share/firmware/multitouch/D10.mtprops",
       "sha256": "830e2404693ac52bd9b96fa34b2deb5b4626e4b5f2fde1e74b9ad43d44bed1ad"
+    },
+    "kernelcache-j71bap-21H461": {
+      "ipsw": {
+        "kernelcache": "j71bap",
+        "restore": {
+          "version": "17.7.11",
+          "build": "21H461",
+          "url": "https://updates.cdn-apple.com/2025SpringFCS/fullrestores/122-77020/D8DBC7A6-00AE-468D-8580-7FE5656EAE45/iPad_64bit_TouchID_ASTC_17.7.11_21H461_Restore.ipsw",
+          "bytes": 6849577393,
+          "sha256": "ef62bc3b566ea10c7cdf10d3de42e3532dca74ed5aef0f15ca62872df8bfc88a"
+        }
+      },
+      "sha256": "5c0822a78a10191b56edd468f100b331b0e86bcafa3fdcc5d974dadc427dbec9"
     }
   },
   "outputs": [
@@ -173,11 +192,11 @@
     },
     {
       "destination": "lib/firmware/apple/gfx-t8010.bin",
-      "sha256": "03b8c05b6dbd4cd6fac437273a466a180b60c4103e4a505bcc272c19ed086371",
+      "sha256": "104479454ada7f040e3c503d7ccc64a20ea46a60f2bbf906d3d5a3c6f6523c59",
       "steps": [
         {
           "step": "agx-g9p-firmware-from-kernelcache@1",
-          "input": "kernelcache"
+          "input": "kernelcache-j71bap-21H461"
         }
       ]
     },
@@ -188,6 +207,16 @@
         {
           "step": "vxd-firmware-from-kernelcache@1",
           "input": "kernelcache"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/maggie-t8010.bin",
+      "sha256": "fcb2a098aff4095513201df37aefc7c61cc8dadfa63432de640ba23199a759f4",
+      "steps": [
+        {
+          "step": "im4p-payload@1",
+          "input": "maggie.im4p"
         }
       ]
     },
