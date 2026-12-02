@@ -11,7 +11,7 @@ device).
   (S5L8955X), described in `chips/`.
 - **Boards:** 18 boards in `devices/` run on these chips. The ones with
   bring-up work are the iPad mini 1 (`p105`), iPad 3 (`j1`), iPad 2 (`k93`),
-  iPhone 5 (`n42`) and iPad 4 (`p103`).
+  iPhone 5 (`n42`) and iPad 4 (`p101`, `p102`, `p103`).
 - **One kernel** for all of them: the `armv7` branch of
   [OrchardLinux/linux](https://github.com/OrchardLinux/linux), built as a
   `zImage` with one device tree (DTB) per board
@@ -146,7 +146,7 @@ Only what the data and the linked PRs record:
 | iPad 3 (`j1`) | A5X | kDFU (kloader from iOS 9.3.5), then Cascadia's staging loader | – | Linux from RAM with Cascadia's kit (`devices/j1/README.md`). No flash access. The m1n1 route has not run. |
 | iPad 2 (`k93`) | A5 | – | – | Boot data only (`boot.json`, autogo addresses). |
 | iPhone 5 (`n42`) | A6 | kDFU, then patched iBSS and iBEC into m1n1 | brkosebay | Linux from RAM through m1n1, and the watchdog handed over (OrchardLinux/m1n1#17). Board data is in orchard#395. |
-| iPad 4 (`p103`) | A6X | – | – | Identity and boot data. The kernel has the A6X's core (second-core timer, watchdog; OrchardLinux/linux#88); its device trees are in OrchardLinux/linux#80. Not run yet. |
+| iPad 4 (`p101`, `p102`, `p103`) | A6X | – | – | Identity, boot data and kernel: the kernel Orchard builds has the A6X's cores, watchdog and USB gadget (OrchardLinux/linux#88) and the three iPad 4 device trees (OrchardLinux/linux#80). Not run yet. |
 
 Supported status and every feature of each board are in its
 `devices/<board>/device.toml` and in the [compatibility
