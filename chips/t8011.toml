@@ -15,3 +15,4 @@ stages = ["iBSS"]
 page_size = "xnu-6153.141.1 osfmk/arm/proc_reg.h"
 platform = "J208 RAM sessions (contrib/vividmuse-j208)"
 stages = "iBSS and iBEC same size in the IPSW; not run"
+gpu_firmware = "G9G RTBuddy image extracted and hash-verified from the 21H461 kernelcache shared by J120/J121/J207/J208."

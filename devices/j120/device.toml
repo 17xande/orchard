@@ -22,11 +22,11 @@ platform = "apple-16k"
 dtb = "t8011-j120" # arch/arm64/boot/dts/apple/<dtb>.dtb
 
 [firmware]
-recipe = "firmware.json" # Touch, BCM4355 C0 Wi-Fi and Bluetooth, AOP, SmartIO and VXD firmware.
+recipe = "firmware.json" # Touch, BCM4355 C0 Wi-Fi and Bluetooth, AOP, SmartIO, VXD and G9G GPU firmware.
 
 [support]
 status = "supported"
-tested_by = ["tompta1"]
+tested_by = ["tompta1", "jagtesh"]
 
 # States: working, untested, missing, none (features.toml). "working" was seen on
 # tompta1's J120 with his build (#205, November 2026); README lists what the

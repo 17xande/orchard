@@ -21,7 +21,7 @@ platform = "apple-16k"
 dtb = "t8011-j121" # arch/arm64/boot/dts/apple/<dtb>.dtb
 
 [firmware]
-recipe = "firmware.json" # Touch, BCM4355 C0 Wi-Fi, AOP, SmartIO and VXD firmware, as on the J120.
+recipe = "firmware.json" # Touch, BCM4355 C0 Wi-Fi, AOP, SmartIO, VXD and G9G GPU firmware, as on the J120.
 
 [support]
 status = "supported"
