@@ -24,7 +24,7 @@ BOARDS = {
 STEPS = {'copy@1', 'bluetool-hcd@1', 'smartio-from-kernelcache@1', 'im4p-payload@1', 'z2fw-from-mtprops@1',
          'ave2-firmware-from-kernelcache@1',
          'z2fw-from-mtprops@2', 'z2fw-from-mtfw@1', 'vxd-firmware-from-kernelcache@1',
-         'agx-g9p-firmware-from-kernelcache@1', 'aop-image@1'}
+         'agx-g9p-firmware-from-kernelcache@1', 'aop-image@1', 'gunzip@1'}
 # Touch firmware the device tree requests (firmware-name); J171 shares the iPad 7 DT with J172.
 TOUCH = {'d10': 'dfrmtfw-d10-c1f5d-2.bin', 'd101': 'dfrmtfw-d101-c1f5d-2.bin',
          'd11': 'dfrmtfw-d11-c1f5e-2.bin', 'd111': 'dfrmtfw-d111-c1f5e-2.bin',
@@ -84,8 +84,9 @@ class T8010DeviceData(unittest.TestCase):
                 names = [PurePosixPath(o['destination']).name for o in self.load(profile)[1]['outputs']]
                 for name in names:
                     self.assertTrue(name.startswith(('brcmfmac4355', 'BCM.apple,', 't8010-smartio.bin',
-                                                     'ave-t8010.bin',
+                                                     'ave-t8010.bin', 'isp-t8010.bin',
                                                      'vxd-deva.bin', 'gfx-t8010.bin', 'aop-ipad7', 'aop-t8010',
+                                                     'maggie-t8010.bin',
                                                      profile + '-fwstart')) or name == TOUCH.get(profile), name)
 
     def test_touch_is_claimed_exactly_where_firmware_is_built(self):

@@ -14,7 +14,324 @@
         "zip": "Firmware/all_flash/DeviceTree.j98aap.im4p"
       },
       "sha256": "407bb78afa17fc912919e9a11bb41f822427021f1b87fada90cd439c614234dd"
+    },
+    "s-C2_whitezina.trx": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/whitezina.trx"
+      },
+      "device": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/whitezina.trx",
+      "sha256": "fb1c8d1d73c6742226bd12a19d09630190f4cac053792a6bae96aab6bc1e59f8"
+    },
+    "s-C2_whitezina.clmb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/whitezina.clmb"
+      },
+      "device": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/whitezina.clmb",
+      "sha256": "92a4e282a9496ff173e9dc405ea3b94def09cf5ac7387f5830a1b20f158f24b8"
+    },
+    "s-C2_whitezina.txcb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/whitezina.txcb"
+      },
+      "device": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/whitezina.txcb",
+      "sha256": "2582898fe83141eaff6e6fa09d0ee21a1b8add6a146d9bdedbcc10c6e8380fc2"
+    },
+    "s-C2_P-whitezina_M-CIDR_V-m__m-2.0.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/P-whitezina_M-CIDR_V-m__m-2.0.txt"
+      },
+      "device": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/P-whitezina_M-CIDR_V-m__m-2.0.txt",
+      "sha256": "972d438560498741c0a9076dd92764b95f9ba47608d4847707e9a79229ec836d"
+    },
+    "s-C2_P-whitezina_M-CIDR_V-m__m-2.1.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/P-whitezina_M-CIDR_V-m__m-2.1.txt"
+      },
+      "device": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/P-whitezina_M-CIDR_V-m__m-2.1.txt",
+      "sha256": "972d438560498741c0a9076dd92764b95f9ba47608d4847707e9a79229ec836d"
+    },
+    "s-C2_P-whitezina_M-CIDR_V-m__m-2.13.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/P-whitezina_M-CIDR_V-m__m-2.13.txt"
+      },
+      "device": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/P-whitezina_M-CIDR_V-m__m-2.13.txt",
+      "sha256": "972d438560498741c0a9076dd92764b95f9ba47608d4847707e9a79229ec836d"
+    },
+    "s-C2_P-whitezina_M-CIDR_V-m__m-2.2.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/P-whitezina_M-CIDR_V-m__m-2.2.txt"
+      },
+      "device": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/P-whitezina_M-CIDR_V-m__m-2.2.txt",
+      "sha256": "972d438560498741c0a9076dd92764b95f9ba47608d4847707e9a79229ec836d"
+    },
+    "s-C2_P-whitezina_M-CIDR_V-m__m-2.3.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/P-whitezina_M-CIDR_V-m__m-2.3.txt"
+      },
+      "device": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/P-whitezina_M-CIDR_V-m__m-2.3.txt",
+      "sha256": "972d438560498741c0a9076dd92764b95f9ba47608d4847707e9a79229ec836d"
+    },
+    "s-C2_P-whitezina_M-CIDR_V-m__m-2.9.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/P-whitezina_M-CIDR_V-m__m-2.9.txt"
+      },
+      "device": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/P-whitezina_M-CIDR_V-m__m-2.9.txt",
+      "sha256": "972d438560498741c0a9076dd92764b95f9ba47608d4847707e9a79229ec836d"
+    },
+    "s-C2_P-whitezina_M-CIDR_V-u__m-2.0.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/P-whitezina_M-CIDR_V-u__m-2.0.txt"
+      },
+      "device": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/P-whitezina_M-CIDR_V-u__m-2.0.txt",
+      "sha256": "da9a86cce4dec56c86041daa1603ae41269ee443345d26dd51601479ccb38936"
+    },
+    "s-C2_P-whitezina_M-CIDR_V-u__m-2.1.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/P-whitezina_M-CIDR_V-u__m-2.1.txt"
+      },
+      "device": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/P-whitezina_M-CIDR_V-u__m-2.1.txt",
+      "sha256": "da9a86cce4dec56c86041daa1603ae41269ee443345d26dd51601479ccb38936"
+    },
+    "s-C2_P-whitezina_M-CIDR_V-u__m-2.9.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/P-whitezina_M-CIDR_V-u__m-2.9.txt"
+      },
+      "device": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/P-whitezina_M-CIDR_V-u__m-2.9.txt",
+      "sha256": "da9a86cce4dec56c86041daa1603ae41269ee443345d26dd51601479ccb38936"
+    },
+    "s-C5_whitezina.trx": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C5/whitezina.trx"
+      },
+      "device": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C5/whitezina.trx",
+      "sha256": "7c87c5cb6f70bfc89b82a00c6ca7027552014514a778f930a3e8681b994117d9"
+    },
+    "s-C5_whitezina.clmb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C5/whitezina.clmb"
+      },
+      "device": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C5/whitezina.clmb",
+      "sha256": "7ee74d49f530efcc59ebc4cef104d9088a264ff4d2c8e8d1c5b339d4732051c2"
+    },
+    "s-C5_whitezina.txcb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C5/whitezina.txcb"
+      },
+      "device": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C5/whitezina.txcb",
+      "sha256": "fc927a56785bf41e3781f9ada59f0d4f0de6e71bfa5b39afa2e6b2fd5b2e4794"
+    },
+    "s-C5_P-whitezina_M-CIDR_V-m__m-2.15.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C5/P-whitezina_M-CIDR_V-m__m-2.15.txt"
+      },
+      "device": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C5/P-whitezina_M-CIDR_V-m__m-2.15.txt",
+      "sha256": "972d438560498741c0a9076dd92764b95f9ba47608d4847707e9a79229ec836d"
+    },
+    "s-C5_P-whitezina_M-CIDR_V-u__m-2.11.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C5/P-whitezina_M-CIDR_V-u__m-2.11.txt"
+      },
+      "device": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C5/P-whitezina_M-CIDR_V-u__m-2.11.txt",
+      "sha256": "da9a86cce4dec56c86041daa1603ae41269ee443345d26dd51601479ccb38936"
+    },
+    "BlueTool": {
+      "ipsw": {
+        "rootfs": "usr/sbin/BlueTool"
+      },
+      "device": "/usr/sbin/BlueTool",
+      "sha256": "5eec00a4a2a710688bc5ee453c1f3c875966374258b3d455f4347a7458cbff90"
     }
   },
-  "outputs": []
+  "outputs": [
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4350c2-pcie.apple,whitezina.bin",
+      "sha256": "fb1c8d1d73c6742226bd12a19d09630190f4cac053792a6bae96aab6bc1e59f8",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "s-C2_whitezina.trx"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4350c2-pcie.apple,whitezina.clm_blob",
+      "sha256": "92a4e282a9496ff173e9dc405ea3b94def09cf5ac7387f5830a1b20f158f24b8",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "s-C2_whitezina.clmb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4350c2-pcie.apple,whitezina.txcap_blob",
+      "sha256": "2582898fe83141eaff6e6fa09d0ee21a1b8add6a146d9bdedbcc10c6e8380fc2",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "s-C2_whitezina.txcb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4350c2-pcie.apple,whitezina-CIDR-m-2.0.txt",
+      "sha256": "972d438560498741c0a9076dd92764b95f9ba47608d4847707e9a79229ec836d",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "s-C2_P-whitezina_M-CIDR_V-m__m-2.0.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4350c2-pcie.apple,whitezina-CIDR-m-2.1.txt",
+      "sha256": "972d438560498741c0a9076dd92764b95f9ba47608d4847707e9a79229ec836d",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "s-C2_P-whitezina_M-CIDR_V-m__m-2.1.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4350c2-pcie.apple,whitezina-CIDR-m-2.13.txt",
+      "sha256": "972d438560498741c0a9076dd92764b95f9ba47608d4847707e9a79229ec836d",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "s-C2_P-whitezina_M-CIDR_V-m__m-2.13.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4350c2-pcie.apple,whitezina-CIDR-m-2.2.txt",
+      "sha256": "972d438560498741c0a9076dd92764b95f9ba47608d4847707e9a79229ec836d",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "s-C2_P-whitezina_M-CIDR_V-m__m-2.2.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4350c2-pcie.apple,whitezina-CIDR-m-2.3.txt",
+      "sha256": "972d438560498741c0a9076dd92764b95f9ba47608d4847707e9a79229ec836d",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "s-C2_P-whitezina_M-CIDR_V-m__m-2.3.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4350c2-pcie.apple,whitezina-CIDR-m-2.9.txt",
+      "sha256": "972d438560498741c0a9076dd92764b95f9ba47608d4847707e9a79229ec836d",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "s-C2_P-whitezina_M-CIDR_V-m__m-2.9.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4350c2-pcie.apple,whitezina-CIDR-u-2.0.txt",
+      "sha256": "da9a86cce4dec56c86041daa1603ae41269ee443345d26dd51601479ccb38936",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "s-C2_P-whitezina_M-CIDR_V-u__m-2.0.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4350c2-pcie.apple,whitezina-CIDR-u-2.1.txt",
+      "sha256": "da9a86cce4dec56c86041daa1603ae41269ee443345d26dd51601479ccb38936",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "s-C2_P-whitezina_M-CIDR_V-u__m-2.1.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4350c2-pcie.apple,whitezina-CIDR-u-2.9.txt",
+      "sha256": "da9a86cce4dec56c86041daa1603ae41269ee443345d26dd51601479ccb38936",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "s-C2_P-whitezina_M-CIDR_V-u__m-2.9.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4350-pcie.apple,whitezina.bin",
+      "sha256": "7c87c5cb6f70bfc89b82a00c6ca7027552014514a778f930a3e8681b994117d9",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "s-C5_whitezina.trx"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4350-pcie.apple,whitezina.clm_blob",
+      "sha256": "7ee74d49f530efcc59ebc4cef104d9088a264ff4d2c8e8d1c5b339d4732051c2",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "s-C5_whitezina.clmb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4350-pcie.apple,whitezina.txcap_blob",
+      "sha256": "fc927a56785bf41e3781f9ada59f0d4f0de6e71bfa5b39afa2e6b2fd5b2e4794",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "s-C5_whitezina.txcb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4350-pcie.apple,whitezina-CIDR-m-2.15.txt",
+      "sha256": "972d438560498741c0a9076dd92764b95f9ba47608d4847707e9a79229ec836d",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "s-C5_P-whitezina_M-CIDR_V-m__m-2.15.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4350-pcie.apple,whitezina-CIDR-u-2.11.txt",
+      "sha256": "da9a86cce4dec56c86041daa1603ae41269ee443345d26dd51601479ccb38936",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "s-C5_P-whitezina_M-CIDR_V-u__m-2.11.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/BCM.apple,j98a-MUR.hcd",
+      "sha256": "8b23486cd641beb80bf4975d3da1067f1567ee3d2b03af1d415fbf4cc6b5ff44",
+      "steps": [
+        {
+          "step": "bluetool-hcd@1",
+          "input": "BlueTool"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/BCM.apple,j98a-USI.hcd",
+      "sha256": "958ee3706c9479017704aab1ea246ff77865628e75eae2d62bcb934cd10ab8a4",
+      "steps": [
+        {
+          "step": "bluetool-hcd@1",
+          "input": "BlueTool"
+        }
+      ]
+    }
+  ]
 }

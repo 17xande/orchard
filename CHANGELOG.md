@@ -26,6 +26,10 @@ is missing or empty.
 
 ### Devices
 
+- iPad mini 2 (Wi-Fi): the gyroscope works. Its readings are already in the
+  accelerometer's frame, so it needs no matrix of its own. The accelerometer
+  readings match the expected orientations in a minimal RAM boot; the screen
+  turning on a desktop is not confirmed yet.
 - Every 32-bit iPhone and iPad (A5, A5X, A6, A6X): a hung system restarts
   the device on its own within 60 s, and power off restarts into iOS
   instead of sitting there. Linux takes over the watchdog m1n1 hands it.
@@ -34,6 +38,10 @@ is missing or empty.
   the watchdog on the iPhone 5 only so far.
 - iPhone 5: the kernel Orchard builds runs both CPU cores, USB serial and
   network, and restart.
+- iPad 4 (all three models): the kernel Orchard builds has their device
+  trees, and Orchard builds for them (`--device p101`, `p102`, `p103`),
+  with the framebuffer, USB serial and USB network ready to try. No iPad 4
+  has booted it yet.
 - iPad mini 1 (16 GB): Linux no longer refuses the flash after iOS has
   written to it (6 of 6 cold boots read it). Its images carry the raw flash
   capture module (`p105_capture`) again, now built from the kernel.

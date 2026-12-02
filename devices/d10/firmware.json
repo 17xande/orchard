@@ -79,6 +79,12 @@
       "device": "/usr/sbin/BlueTool",
       "sha256": "78115abe9705d30596768231d2f1587bf68670f6a7a2d1db7d88620aa54cca8d"
     },
+    "maggie.im4p": {
+      "ipsw": {
+        "zip": "Firmware/Maggie/AppleMaggieFirmwareImage.im4p"
+      },
+      "sha256": "c0c3532d1596ce9707171866714e85e6a575af3a3275d2620e41e83536eb9d71"
+    },
     "aop.im4p": {
       "ipsw": {
         "zip": "Firmware/AOP/aopfw-t8010aop.im4p"
@@ -104,6 +110,12 @@
         }
       },
       "sha256": "5c0822a78a10191b56edd468f100b331b0e86bcafa3fdcc5d974dadc427dbec9"
+    },
+    "adc-hephaestus.bin.gz": {
+      "ipsw": {
+        "rootfs": "System/Library/PrivateFrameworks/H9ISPServices.framework/adc-hephaestus.bin.gz"
+      },
+      "sha256": "4c7daf55b545a59a9f1d6ce3b226cfc7b76e08793cd20745e686e7b30d237fc3"
     }
   },
   "outputs": [
@@ -228,6 +240,16 @@
       ]
     },
     {
+      "destination": "lib/firmware/apple/maggie-t8010.bin",
+      "sha256": "fcb2a098aff4095513201df37aefc7c61cc8dadfa63432de640ba23199a759f4",
+      "steps": [
+        {
+          "step": "im4p-payload@1",
+          "input": "maggie.im4p"
+        }
+      ]
+    },
+    {
       "destination": "lib/firmware/apple/aop-t8010.bin",
       "sha256": "5f52d5e4239bfb08330b3d0d970be46c67c52414a383cad10387b5f6b6c71cd6",
       "steps": [
@@ -264,6 +286,16 @@
           "input": "D10.mtprops",
           "profile": "C1F5D,2",
           "packet": "Z2"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/isp-t8010.bin",
+      "sha256": "91c02c29d866626d3630dbbbba65c3b1bfce4130aa9da5715eaf8a59a57b07bc",
+      "steps": [
+        {
+          "step": "gunzip@1",
+          "input": "adc-hephaestus.bin.gz"
         }
       ]
     }
