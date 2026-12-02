@@ -43,6 +43,12 @@ is missing or empty.
   "Microphone" input: mono is the main microphone at the bottom, stereo
   adds the rear one, and four channels add the front one and the one by
   the loudspeaker.
+- A11 iPhones: the always-on processor and Bluetooth start on every
+  iPhone 8, 8 Plus and X. On the iPhone X, Bluetooth headphones play,
+  the screen turns with the phone, and the accelerometer, gyroscope,
+  compass and barometer work. Orchard installs each phone's AOP and
+  Bluetooth firmware; it needs the kernel change in OrchardLinux/linux
+  that shares the AOP and Bluetooth across the A11 iPhones.
 - iPad mini 2 (Wi-Fi): the gyroscope works. Its readings are already in the
   accelerometer's frame, so it needs no matrix of its own. The accelerometer
   readings match the expected orientations in a minimal RAM boot; the screen

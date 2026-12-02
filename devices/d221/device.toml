@@ -24,7 +24,7 @@ platform = "apple-16k" # kernel/series/apple-16k, kernel/configs/apple-16k
 dtb = "t8015-d221"     # arch/arm64/boot/dts/apple/<dtb>.dtb
 
 [firmware]
-recipe = "firmware.json" # Relative to this device.toml; public recipe, not firmware bytes. Includes the PMP firmware (AppleT8015PMPFirmware in the kernelcache).
+recipe = "firmware.json" # Relative to this device.toml; public recipe, not firmware bytes. Includes the AOP firmware and the PMP firmware (AppleT8015PMPFirmware in the kernelcache).
 
 [support]
 status = "supported"
@@ -38,14 +38,14 @@ backlight = "working" # apple_dsi_bl: DCS 0x51 to the OLED panel (docs/bring-up/
 gpu_desktop = "missing"
 touch = "working" # On the C1R1FC0,2 variant; C1R1FC0,1 and ,2-W3 are installed but untested. apple_hidspi_ts: firmware from the recipe, calibration from the ADT (docs/bring-up/d221-touch.md).
 buttons = "working" # macsmc-input: volume, side button, ring/silent switch.
-accelerometer = "missing"
-gyroscope = "missing"
+accelerometer = "untested" # AOP with its firmware from the recipe, as on the D22 (same iPhone X AOP image)
+gyroscope = "untested" # As the accelerometer
 light_sensor = "missing"
 touch_id = "none"
 storage_read = "working"
 storage_write = "working" # nvme-apple binds; reads and partition writes tested from the recovery. Omarchy A installed through the Dopamine route, lock screen shown (reported on X by @wujku, 2026-12-02; GSM or Global not stated, recorded here)
 wifi = "untested" # Shared A11 Wi-Fi port (t8015-common.dtsi); board-type apple,herculesk from the ADT's uart4/wlan module-instance, in t8015-d221.dts and set by m1n1 from the ADT
-bluetooth_input = "missing"
+bluetooth_input = "untested" # As the D22: node shared in t8015-common.dtsi, Patchram Hercules-E from BlueTool (BlueTool has no Hercules-K), Murata by default
 bluetooth_audio = "missing"
 cellular = "missing"
 battery = "working" # macsmc-power; charge_now reads negative.

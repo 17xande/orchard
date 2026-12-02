@@ -80,6 +80,19 @@
       "ipsw": {
         "kernelcache": true
       }
+    },
+    "aop.im4p": {
+      "ipsw": {
+        "zip": "Firmware/AOP/aopfw-iphone10aop.im4p"
+      },
+      "sha256": "46e0a6b6ca0b6910e81989ed51c22cdbb8848d7682a53518dd5afdd02e3f2e22"
+    },
+    "BlueTool": {
+      "ipsw": {
+        "rootfs": "usr/sbin/BlueTool"
+      },
+      "device": "/usr/sbin/BlueTool",
+      "sha256": "5eec00a4a2a710688bc5ee453c1f3c875966374258b3d455f4347a7458cbff90"
     }
   },
   "outputs": [
@@ -195,6 +208,64 @@
           "bundle": "com.apple.driver.AppleT8015PMPFirmware",
           "segment": "__DATA",
           "section": "fwFirmwareImage"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/aop-t8015.bin",
+      "sha256": "76a3cafc2eb9657392697731325583b7ef6fcef3a7d74fc0a7e5bc4842ef741e",
+      "steps": [
+        {
+          "step": "im4p-payload@1",
+          "input": "aop.im4p"
+        },
+        {
+          "step": "aop-image@1",
+          "coprocessor": "AOP"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/aop-t8015-ext.bin",
+      "sha256": "5a3a860ee77251a7538376b3724c5e46badb23f2442cb557644e51e366ceaf60",
+      "steps": [
+        {
+          "step": "im4p-payload@1",
+          "input": "aop.im4p"
+        },
+        {
+          "step": "aop-image@1",
+          "coprocessor": "AOP_ext"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/BCM.apple,d201-MUR.hcd",
+      "sha256": "dff90cae10dd2c44f7f52f74c8a9305aadd5cd1279865ad78febe81baf445b5e",
+      "steps": [
+        {
+          "step": "bluetool-hcd@1",
+          "input": "BlueTool"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/BCM.apple,d201-USI.hcd",
+      "sha256": "1a0e7570c891e978ffc65200fe400230bcb51289fd91db383d5222161d100c2b",
+      "steps": [
+        {
+          "step": "bluetool-hcd@1",
+          "input": "BlueTool"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/BCM.apple,d201.hcd",
+      "sha256": "dff90cae10dd2c44f7f52f74c8a9305aadd5cd1279865ad78febe81baf445b5e",
+      "steps": [
+        {
+          "step": "bluetool-hcd@1",
+          "input": "BlueTool"
         }
       ]
     }
