@@ -32,7 +32,7 @@ status = "supported"
 # (OrchardLinux/linux#80, from the P103's Apple device tree). No iPad 4 has
 # booted it yet, so nothing is "working".
 [features]
-display = "untested" # simplefb on iBoot's scanout, fbcon.
+display = "untested" # simpledrm on iBoot's scanout, turned upright (rotation = <90>, the iPad 3's panel), fbcon.
 screen_off = "missing"
 backlight = "missing"
 gpu_desktop = "missing"
