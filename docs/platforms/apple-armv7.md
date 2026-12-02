@@ -140,7 +140,7 @@ Only what the data and the linked PRs record:
 
 | Board | Chip | Booted by | By whom | What is proven |
 |---|---|---|---|---|
-| iPad mini 1 (`p105`) | A5 | kDFU or Pico, then Cascadia's autogo route | shaynelegault | From RAM: display, USB serial and network, flash read. 64 GB flash writes. 16 GB read-only. The m1n1 route has not run. |
+| iPad mini 1 (`p105`) | A5 | kDFU or Pico, then Cascadia's autogo route | shaynelegault | Omarchy A from the 16 GB unit's flash (read-only): display, touch, buttons, rotation, Wi-Fi, sound, battery and charging. 64 GB flash writes; the 16 GB disk is read-only. The m1n1 route has not run. |
 | iPad 3 (`j1`) | A5X | kDFU (kloader from iOS 9.3.5), then Cascadia's staging loader | – | Linux from RAM with Cascadia's kit (`devices/j1/README.md`). No flash access. The m1n1 route has not run. |
 | iPad 2 (`k93`) | A5 | – | – | Boot data only (`boot.json`, autogo addresses). |
 | iPhone 5 (`n42`) | A6 | kDFU, then patched iBSS and iBEC into m1n1 | brkosebay | Linux from RAM through m1n1, and the watchdog handed over (OrchardLinux/m1n1#17). Board data is in orchard#395. |
