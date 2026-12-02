@@ -30,6 +30,8 @@ is missing or empty.
   loudspeaker, the right from the earpiece. The audio codec's speaker
   protection firmware comes from the IPSW with the rest of the XR's
   firmware.
+- iPhone XR: the main microphone records, as on iOS, as the sound card's
+  "Microphone" input.
 - iPad mini 2 (Wi-Fi): the gyroscope works. Its readings are already in the
   accelerometer's frame, so it needs no matrix of its own. The accelerometer
   readings match the expected orientations in a minimal RAM boot; the screen
