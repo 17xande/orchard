@@ -31,7 +31,7 @@ status = "supported"
 # (tools/catalog/drivers.json), plus the display's boot console. Its device tree
 # is the J120's (t8011-pro2.dtsi), whose features tompta1 saw working on a J120.
 [features]
-display = "untested"
+display = "working" # desktop and Omactivity shown on the panel (reported on X by @jbuildverse, 2026-12-02: Omarchy A installed and running on the 10.5-inch iPad Pro; Wi-Fi or Cellular not stated, the two share this hardware)
 screen_off = "missing"
 backlight = "untested"
 gpu_desktop = "missing"
@@ -41,8 +41,8 @@ accelerometer = "untested"
 gyroscope = "untested"
 light_sensor = "untested" # two CT709 on I2C3, as on the J120
 touch_id = "missing"
-storage_read = "untested"
-storage_write = "untested"
+storage_read = "working" # the installed system boots from the flash (reported on X by @jbuildverse, 2026-12-02: Omarchy A installed and running on the 10.5-inch iPad Pro; Wi-Fi or Cellular not stated, the two share this hardware)
+storage_write = "working" # installed to the flash (reported on X by @jbuildverse, 2026-12-02: Omarchy A installed and running on the 10.5-inch iPad Pro; Wi-Fi or Cellular not stated, the two share this hardware)
 wifi = "untested" # BCM4355 C0 on PCIe port 2, as on the J120
 bluetooth_input = "missing" # BCM4355 C0 as on the J120; its Patchram for this board is not in the recipe yet
 bluetooth_audio = "missing" # see bluetooth_input
