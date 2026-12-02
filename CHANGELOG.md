@@ -14,7 +14,8 @@ is missing or empty.
 ### Devices
 
 - A11 iPhones: the always-on processor and Bluetooth start on every
-  iPhone 8, 8 Plus and X. On the iPhone X, the accelerometer, gyroscope,
+  iPhone 8, 8 Plus and X. On the iPhone X, Bluetooth headphones play,
+  the screen turns with the phone, and the accelerometer, gyroscope,
   compass and barometer work. Orchard installs each phone's AOP and
   Bluetooth firmware; it needs the kernel change in OrchardLinux/linux
   that shares the AOP and Bluetooth across the A11 iPhones.
