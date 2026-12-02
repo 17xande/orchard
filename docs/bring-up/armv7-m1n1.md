@@ -8,8 +8,13 @@ m1n1 starts Linux, with the same USB proxy, boot entries and splash. Like the
 64-bit m1n1 it is one binary for all its boards; what differs comes from the
 Apple device tree.
 
-**Nothing here has run on a tablet.** apple-armv7 therefore still builds
-the Cascadia loader too, and that route stays the comparison.
+It is the first boot method of every 32-bit board (`ibss-m1n1`). On
+2026-12-02 an iPhone 5 (N42, A6, iOS 8.4.1 12H321) booted Linux by it from
+kDFU, with the loader of OrchardLinux/m1n1#17 (not yet in `upstream.lock`):
+iBSS, patched iBEC, DeviceTree, m1n1 with Linux behind it, `bootx`; Linux's
+USB gadget came up 14 seconds after `bootx`. No A5, A5X or A6X board has run
+it yet. apple-armv7 still builds the Cascadia loader too, and that route
+(`--boot autogo`) stays the fallback and the comparison.
 
 ## How it starts
 
@@ -58,8 +63,10 @@ sends is byte for byte the one the earlier Python producer made; that the
 P105's patched iBSS and iBEC are byte for byte Project Cascadia's. The 64-bit
 build from the same source boots a J71b.
 
-Not checked anywhere: the real iBEC hand-off, USB, the flash controller and
-map loading inside m1n1, timing, A5X and A6 boards.
+On an iPhone 5 (OrchardLinux/m1n1#17): the real iBEC hand-off from kDFU, and
+Linux behind m1n1 up to its USB gadget. Not checked anywhere yet: the flash
+controller and map loading inside m1n1, the Pico checkm8 entry, and the A5,
+A5X and A6X boards.
 
 ## First device session (P105)
 
