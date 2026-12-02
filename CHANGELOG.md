@@ -26,6 +26,10 @@ is missing or empty.
 
 ### Devices
 
+- iPhone XR: both speakers play, as on iOS: the left channel from the bottom
+  loudspeaker, the right from the earpiece. The audio codec's speaker
+  protection firmware comes from the IPSW with the rest of the XR's
+  firmware.
 - iPad mini 2 (Wi-Fi): the gyroscope works. Its readings are already in the
   accelerometer's frame, so it needs no matrix of its own. The accelerometer
   readings match the expected orientations in a minimal RAM boot; the screen
