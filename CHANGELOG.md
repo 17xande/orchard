@@ -11,6 +11,12 @@ is missing or empty.
 
 ## Unreleased
 
+### Install & launch
+
+- [Removing iOS](docs/remove-ios.md): on a device too small to keep iOS next
+  to Linux, delete iOS's partitions from a RAM session and install Linux on
+  the whole disk. The hardware-check RAM system carries `sfdisk` again for it.
+
 ## [0.3.20] - 2026-12-02
 
 ### Devices
