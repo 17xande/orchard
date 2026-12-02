@@ -62,10 +62,7 @@
           "pattern": "^/(?:[A-Za-z0-9][A-Za-z0-9._-]{0,63})?$"
         },
         "base": {
-          "enum": [
-            "pacman",
-            "apk"
-          ],
+          "enum": ["pacman", "apk"],
           "description": "The root's package manager; the installer installs the kernel as its package (kernel_packages.py). Without it the installer asks the root."
         },
         "ready": {
@@ -171,18 +168,6 @@
     "board_data": {
       "$ref": "#/$defs/receipt",
       "description": "orchard's board data (devices/, chips/, platforms/, features.toml) for installers that read only the release."
-    },
-    "m1n1_armv7": {
-      "type": "object",
-      "description": "ARMv7 m1n1 Mach-O receipt by board.",
-      "minProperties": 1,
-      "propertyNames": {
-        "type": "string",
-        "pattern": "^[a-z0-9][a-z0-9._-]*$"
-      },
-      "additionalProperties": {
-        "$ref": "#/$defs/receipt"
-      }
     }
   },
   "required": [
@@ -219,7 +204,7 @@
       }
     },
     {
-      "description": "A release installs from a block image (root.format), or has a recovery per platform. A block-image release names its loader: m1n1 for an arm64 root, or board-specific Cascadia and ARMv7 m1n1 loaders for a 32-bit root.",
+      "description": "A release installs from a block image (root.format), or has a recovery per platform. A block-image release names its loader: m1n1 (arm64 roots) or per board the Cascadia loader (32-bit roots).",
       "if": {
         "properties": {
           "root": {
@@ -247,17 +232,8 @@
             ]
           },
           {
-            "anyOf": [
-              {
-                "required": [
-                  "cascadia"
-                ]
-              },
-              {
-                "required": [
-                  "m1n1_armv7"
-                ]
-              }
+            "required": [
+              "cascadia"
             ]
           }
         ]

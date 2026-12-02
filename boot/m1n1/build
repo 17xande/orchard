@@ -96,20 +96,5 @@ in_builder make -j2 M1N1_ARCH=arm USE_CLANG=1 \
     TOOLCHAIN=/usr/lib/llvm-19/bin/ LLDDIR=/usr/lib/llvm-19/bin/ CHAINLOADING=1 \
     EXTRA_CFLAGS="$extra_cflags -g0"
 cp "$source/build/m1n1-armv7.macho" "$(dirname "$output")/"
-# A6 needs its own watchdog addresses before the ADT is available. The
-# diagnostic also records startup stages in N42 PRAM and on the panel.
-for variant in n42 n42-diagnostic; do
-  n42_flags="$extra_cflags -g0"
-  n42_options=(A32_EARLY_WDT_SECS=20 A32_WDT_LINUX_SECS=170)
-  if [[ "$variant" == n42-diagnostic ]]; then
-    n42_flags+=" -UQUIET_BOOT -DM1N1_DIAG_FB"
-    n42_options+=(A32_CRUMB_PHYS=0xbfffc400)
-  fi
-  in_builder make clean
-  in_builder make -j2 M1N1_ARCH=arm USE_CLANG=1 \
-      TOOLCHAIN=/usr/lib/llvm-19/bin/ LLDDIR=/usr/lib/llvm-19/bin/ CHAINLOADING=1 \
-      "${n42_options[@]}" EXTRA_CFLAGS="$n42_flags"
-  cp "$source/build/m1n1-armv7.macho" "$(dirname "$output")/m1n1-armv7-$variant.macho"
-done
 sha256sum "$output" 2>/dev/null || shasum -a 256 "$output"
 echo "Loader: $output"
