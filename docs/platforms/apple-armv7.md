@@ -16,9 +16,11 @@ device).
   [OrchardLinux/linux](https://github.com/OrchardLinux/linux), built as a
   `zImage` with one device tree (DTB) per board
   (`platforms/apple-armv7.toml`).
-- **One loader:** m1n1's 32-bit build, `m1n1-armv7.macho`. It comes from the
-  same source as the 64-bit m1n1 ([boot/m1n1](../../boot/m1n1/README.md)).
-  What differs per board comes from Apple's device tree.
+- **One loader:** m1n1's 32-bit build, `m1n1-armv7.macho`, the same file for
+  every board. It comes from the same source as the 64-bit m1n1
+  ([boot/m1n1](../../boot/m1n1/README.md)). What differs per board comes from
+  Apple's device tree, and m1n1 is to pick board settings such as the
+  watchdog's at run time. Orchard builds no per-board m1n1.
 
 ## The boot chain
 
@@ -44,7 +46,13 @@ Only the way into the first step differs:
   like plain DFU mode.
 - **Patched iBSS and iBEC.** These are Apple's own files from the board's
   IPSW (`devices/<board>/boot.json`) with the open patcher's changes. Nothing
-  else is per board: only the firmware and its keys.
+  else is per board: only the firmware and its keys. The public keys for the
+  iBSS, iBEC and DeviceTree are in `boot.json` (`firmware[].keys`), each
+  checked by decrypting the file. From kDFU the iBEC only takes a decrypted
+  DeviceTree, so the route needs that key there. iOS 10's images for the A6
+  and A6X are not encrypted and need no keys. The iPad mini (GSM, `p106`)
+  and the iPad 3 (CDMA, GSM; `j2`, `j2a`) have no public keys for the firmware
+  they select, so they need `--keys FILE` for now.
 - **DeviceTree, m1n1, bootx.** The iBEC takes Apple's DeviceTree, then m1n1
   as its kernel, and `bootx` starts m1n1 the way iBoot starts iOS. m1n1 then
   starts Linux.
