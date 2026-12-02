@@ -13,7 +13,7 @@ Apple device tree.
 
 It is the first boot method of every 32-bit board (`ibss-m1n1`). On
 2026-12-02 an iPhone 5 (N42, A6, iOS 8.4.1 12H321) booted Linux by it from
-kDFU, with the loader of OrchardLinux/m1n1#17 (not yet in `upstream.lock`):
+kDFU, with the loader of OrchardLinux/m1n1#17, which `upstream.lock` now names:
 iBSS, patched iBEC, DeviceTree, m1n1 with Linux behind it, `bootx`; Linux's
 USB gadget came up 14 seconds after `bootx`. No A5, A5X or A6X board has run
 it yet. apple-armv7 still builds the Cascadia loader too, and that route
