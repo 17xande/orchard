@@ -42,6 +42,8 @@ is missing or empty.
   loudspeaker, the right from the earpiece. The audio codec's speaker
   protection firmware comes from the IPSW with the rest of the XR's
   firmware.
+- iPhone XR: the desktop plays through the speakers and records from the
+  microphone; the sound card no longer goes missing after some boots.
 - iPhone XR: all four microphones record, as on iOS, as the sound card's
   "Microphone" input: mono is the main microphone at the bottom, stereo
   adds the rear one, and four channels add the front one and the one by
