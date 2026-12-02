@@ -305,6 +305,16 @@
           "input": "P-angera_M-YSBU_V-u__m-1.1.txt"
         }
       ]
+    },
+    {
+      "destination": "lib/firmware/apple/gfx-t8011.bin",
+      "sha256": "f9c8b823cb1c6f04c2470df3e10f162229ceba47ed7d4feb3fab755519119e33",
+      "steps": [
+        {
+          "step": "agx-g9g-firmware-from-kernelcache@1",
+          "input": "kernelcache"
+        }
+      ]
     }
   ]
 }

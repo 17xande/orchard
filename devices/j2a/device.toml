@@ -1,5 +1,7 @@
-# iPad 3 (GSM) (J2A): identity from public sources
-# (tools/catalog/generate). No Orchard bring-up yet; see docs/device-bring-up.md.
+# iPad 3 (GSM) (J2A): identity, kernel and manual boot prerequisites.
+# Brought up by @Developerr86 (Ashish Tembhekar) on one 32 GB unit, 2026-12-02/03; his
+# write-up, boot scripts and lab notes are in his fork:
+# https://github.com/Developerr86/orchard/tree/j2a-bringup (docs/bring-up/j2a.md, devices/j2a/bringup/).
 schema = 1
 kind = "hardware.device"
 
@@ -7,11 +9,62 @@ kind = "hardware.device"
 profile = "j2a"
 name = "iPad 3 (GSM)"
 apple_products = ["iPad3,3"]
+dt_compatible = ["apple,j2aap"]
 
 [match.dfu]
 chip = 0x8945
 board = 0x04
 
 [boot]
-methods = ["ibss-m1n1"]
+methods = ["ibss-m1n1", "jailbreak-kdfu"]
 entries = ["pico-checkm8", "kdfu"]
+# orchard starts the board by its ibss boot route (routes.toml) into the 32-bit m1n1, as
+# on J1. It was booted from a jailbroken iOS 9.3.6 with kloader and the J1 kit's staging
+# loader (his fork's devices/j2a/bringup/), which orchard does not run.
+
+[kernel]
+platform = "apple-armv7"  # kernel/series/apple-armv7, kernel/configs/apple-armv7
+dtb = "s5l8945x-j2a"      # arch/arm/boot/dts/apple/<dtb>.dtb (linux#103)
+
+[firmware]
+recipe = "firmware.json"
+
+[support]
+status = "supported"
+
+# States: working, untested, missing, none (features.toml).
+# "working": seen by @Developerr86 on 2026-12-03, Omarchy A booting from this iPad's own
+# flash to a usable touch desktop, on his kernel changes (Developerr86/linux j2a-bringup,
+# imported as linux#103); his report on X and his fork.
+# "untested": seen on 2026-12-02 on OrchardLinux/linux armv7 @30699238 built with
+# GCC 11.4 and the J1 kit's config plus the J2A tree, but orchard's own clang build
+# has not booted on a J2A yet.
+[features]
+display = "working" # 2026-12-03: iBoot's scanout, portrait (simpledrm with rotation = <90>; earlier simplefb with fbcon rotated).
+screen_off = "missing"
+backlight = "untested" # PMU WLED on at 1669/2047.
+gpu_desktop = "missing"
+touch = "working" # 2026-12-03: drove the Omarchy A desktop; touchscreen-inverted-y, lost-frame lift (apple-z2).
+buttons = "missing"
+accelerometer = "missing"
+gyroscope = "missing"
+light_sensor = "missing"
+touch_id = "none"
+storage_read = "working" # 2026-12-03: Omarchy A ran from LwVM partition 3 through the read-only NAND driver and SFTL on 8 KiB pages.
+storage_write = "missing" # the NAND driver is read-only: no program or erase path; the root is written from iOS.
+wifi = "untested" # BCM4330 firmware loaded, wlan0 up; association not tried.
+bluetooth_input = "missing"
+bluetooth_audio = "missing"
+cellular = "missing" # baseband (n90) present in the ADT, left unclaimed.
+battery = "missing"
+charging = "untested" # PMU input limit raised to ~1000 mA by the kit's charge-up.
+charging_control = "missing"
+suspend = "missing"
+resume = "missing"
+usb_serial = "untested" # Root shell on ttyGS0.
+usb_network = "untested" # CDC ECM, link-local; bulk NAND dumps at up to 5.9 MB/s.
+usb_host = "untested" # EHCI for the Wi-Fi HSIC.
+audio_output = "missing"
+audio_input = "missing"
+camera = "missing"
+video_decode_hevc = "missing"

@@ -34,7 +34,7 @@ status = "supported"
 # with GCC 11.4 and the boot kit's config (README.md), but orchard's own clang
 # build has not booted on a J1 yet.
 [features]
-display = "untested" # simplefb on iBoot's scanout; a userspace dashboard drew to fb0 on the LCD.
+display = "untested" # simpledrm on iBoot's scanout, turned upright (rotation = <90>), as on the J2A; earlier a userspace dashboard drew to fb0 on the LCD.
 screen_off = "missing"
 backlight = "untested" # PMU WLED, from Cascadia PR #35; not run on orchard's build.
 gpu_desktop = "missing"
@@ -44,7 +44,7 @@ accelerometer = "missing"
 gyroscope = "missing"
 light_sensor = "missing"
 touch_id = "none"
-storage_read = "missing"
+storage_read = "untested" # same SoC and NAND controller as J2A (linux#103, 2026-12-03): its read-only driver reads 32 GB units, the geometry measured on J2A.
 storage_write = "missing"
 wifi = "untested" # Joined WPA2 on 5 GHz and held a DHCP lease past 5 min; second USB complex brought up from userspace.
 bluetooth_input = "untested" # BCM4330 on UART3, from Cascadia PR #35.

@@ -1,0 +1,299 @@
+{
+  "schema": 1,
+  "prepared_date": "2026-12-01",
+  "status": "qualified custom RAM hardware validation report",
+  "scope": "one custom RAM boot; not stock installation validation",
+  "hardware": {
+    "board": "d201",
+    "product": "iPhone10,4",
+    "ios": "14.2",
+    "ios_build": "18B92",
+    "touch_personality": "C1F5D,4",
+    "hbpp_version": "0x103"
+  },
+  "tested": {
+    "orchard_release_components": "v0.3.18",
+    "kernel_commit": "ca76436510e60584bfcd69339c64e101c995a475",
+    "kernel_release": "7.3.0-rc1-orchard-apple-16k",
+    "module_sha256": "70206848360e899276796f4bc56c05287b7199107086decf2a8a7a1425159722",
+    "custom_image_sha256": "9bbbfb8a38e5a4792a03153954304912fa534264796ebd7ce68ee6671521b2e1",
+    "image_component_hashes_rechecked": 6,
+    "desktop": "Omarchy A v0.2.0",
+    "rendering": "software",
+    "root": "read-only USB NBD with writable RAM overlay",
+    "internal_storage_tested": false,
+    "stock_recipe_tested_on_this_unit": false,
+    "dynamic_calibration_tested_on_this_candidate": false
+  },
+  "observations": {
+    "desktop_owner_confirmed": true,
+    "touch_owner_confirmation": "Touch works now",
+    "touch_device": "iPhone10,4 Touchscreen",
+    "udev_touchscreen_tag": true,
+    "foot_bash_pairs_after_devpts_fix": 2,
+    "firmware_upload_ack": "4b c1",
+    "four_calibration_upload_acks": [
+      "4b c1",
+      "4b c1",
+      "4b c1",
+      "4b c1"
+    ],
+    "final_entry_ack": "00 00",
+    "theme_background_menus_owner_confirmed": true,
+    "horizontal_drag_owner_confirmed": false
+  },
+  "public_firmware_source": {
+    "member": "Firmware/D201_Multitouch.im4p",
+    "ios_build": "18B92",
+    "sha256": "b399d909eea7c41367bce8a418c861a2d4cf7c0bbbefa12043265055667b2ad8",
+    "prior_buildmanifest_digest_verified": true,
+    "ios14_2_profile_payloads": {
+      "C1F5D,3": [
+        {
+          "description": "0x0753 (1/2)",
+          "address": 0,
+          "size": 63412,
+          "sha256": "fb196fcc15ab469e2d1c476c2671e4f169d4594aa5dcee30db6287fe2dffde13"
+        },
+        {
+          "description": "0x0753 (2/2)",
+          "address": 4201184,
+          "size": 17320,
+          "sha256": "8a405e7ab67ba796c86120a04fe52c6749d10f4117656d72c2c25c28492b4e1a"
+        }
+      ],
+      "C1F5D,4": [
+        {
+          "description": "0x0773 (1/2)",
+          "address": 0,
+          "size": 64192,
+          "sha256": "edbe2e48cd953ddad33a8ac5aa0f818fb3850d93f5e38ec1902a2fe5289190af"
+        },
+        {
+          "description": "0x0773 (2/2)",
+          "address": 4201184,
+          "size": 17736,
+          "sha256": "d39e6d5fd51c8bf1e4d08af8aea4e4a3f0ca93195fa752b093d46d198ce6070e"
+        }
+      ]
+    },
+    "ios14_2_nonbinary_profile_records_identical": true,
+    "newer_recipe_source_profile_equivalence_verified": true
+  },
+  "private_container_structure_only": [
+    {
+      "index": 0,
+      "command": 4,
+      "bytes": 44
+    },
+    {
+      "index": 1,
+      "command": 0,
+      "bytes": 4
+    },
+    {
+      "index": 2,
+      "command": 1,
+      "bytes": 64208,
+      "payload_bytes": 64192,
+      "payload_word_count": 16048,
+      "full_word_count": true,
+      "header_checksum_valid": true,
+      "payload_checksum_valid": true
+    },
+    {
+      "index": 3,
+      "command": 1,
+      "bytes": 17752,
+      "payload_bytes": 17736,
+      "payload_word_count": 4434,
+      "full_word_count": true,
+      "header_checksum_valid": true,
+      "payload_checksum_valid": true
+    },
+    {
+      "index": 4,
+      "command": 1,
+      "bytes": 16
+    },
+    {
+      "index": 5,
+      "command": 1,
+      "bytes": 16
+    },
+    {
+      "index": 6,
+      "command": 1,
+      "bytes": 16
+    },
+    {
+      "index": 7,
+      "command": 1,
+      "bytes": 16
+    },
+    {
+      "index": 8,
+      "command": 1,
+      "bytes": 16
+    },
+    {
+      "index": 9,
+      "command": 1,
+      "bytes": 2
+    },
+    {
+      "index": 10,
+      "command": 1,
+      "bytes": 1040,
+      "payload_bytes": 1024,
+      "payload_word_count": 256,
+      "full_word_count": true,
+      "header_checksum_valid": true,
+      "payload_checksum_valid": true
+    },
+    {
+      "index": 11,
+      "command": 1,
+      "bytes": 1008,
+      "payload_bytes": 992,
+      "payload_word_count": 248,
+      "full_word_count": true,
+      "header_checksum_valid": true,
+      "payload_checksum_valid": true
+    },
+    {
+      "index": 12,
+      "command": 1,
+      "bytes": 1492,
+      "payload_bytes": 1476,
+      "payload_word_count": 369,
+      "full_word_count": true,
+      "header_checksum_valid": true,
+      "payload_checksum_valid": true
+    },
+    {
+      "index": 13,
+      "command": 1,
+      "bytes": 224,
+      "payload_bytes": 208,
+      "payload_word_count": 52,
+      "full_word_count": true,
+      "header_checksum_valid": true,
+      "payload_checksum_valid": true
+    },
+    {
+      "index": 14,
+      "command": 1,
+      "bytes": 16
+    },
+    {
+      "index": 15,
+      "command": 3,
+      "bytes": 4
+    }
+  ],
+  "upstream_review": {
+    "orchard_commit": "a9083f520e480e5a419293615e9fea4a017654d8",
+    "linux_pin": "218ceb9cbb7fbf05ca6475e665fe2c44e24e3f32",
+    "m1n1_pin": "1e53a9f97d8ce3e71be3024729035da26fc6b95e",
+    "tools_review_commit": "702cb3febc47f03ea603f9f975d785c4b3f4743c",
+    "recipe_profile": "C1F5D,3",
+    "recipe_output_sha256": "c6f3b449124d98dc2ac0f1a3550ac1a048c7e86407131b6246745a282d30eea1",
+    "d201_dts_firmware": "apple/dfrmtfw-d201-c1f5d-3.bin",
+    "dynamic_calibration_length_expression": "words - 1",
+    "public_candidate_hardware_validated": false
+  },
+  "local_log_inventory": [
+    {
+      "name": "touch-load.txt",
+      "sha256": "d6555e3e95591cf9129b442401ee79fb5774fceac1b25a04f919de503d259a6e",
+      "published": false
+    },
+    {
+      "name": "desktop-touch-status.txt",
+      "sha256": "5f0d83d09094671043861bb252c9db79acb83c8a6bda039ff40da54f3084b15b",
+      "published": false
+    },
+    {
+      "name": "input-discovery-confirmed.txt",
+      "sha256": "9a14f9cfe13365679915ca8912471084d59f6f8628af57c28d8e5942ad6ace07",
+      "published": false
+    },
+    {
+      "name": "foot-diagnosis.txt",
+      "sha256": "24eb72acdb5574f621ae4624d63bb6a72d23c1d5da33e5b6ccfe499362422070",
+      "published": false
+    },
+    {
+      "name": "foot-fix-verification.txt",
+      "sha256": "ebb7136d816ab6a268089ad23a62eb4ff46e5c1f2174edef9e2507e372858b1a",
+      "published": false
+    }
+  ],
+  "excluded": "No ADT dump, calibration bytes, calibration hashes, ECID, serial, boot UUID, host paths or firmware binaries included. Original logs remain local.",
+  "review_actions": "Source/log review, offline hashing, local implementation and tests, RAM-only desktop fixes. No new firmware boot, installation or partition change.",
+  "public_candidate_offline": {
+    "public_container_sha256": "eaefa63f740b305789f7319710b8d4113880dc0e07c464d0897a3072416357a0",
+    "record_count": 16,
+    "records_identical_to_working_private_container": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      14,
+      15
+    ],
+    "configuration_words": [
+      2431,
+      16,
+      125,
+      0,
+      1,
+      1,
+      0,
+      125,
+      0,
+      500,
+      259
+    ],
+    "calibration_records": [
+      {
+        "record": 10,
+        "command": 6,
+        "address": "0x10009000",
+        "max_size": 1800,
+        "provider": 0
+      },
+      {
+        "record": 11,
+        "command": 6,
+        "address": "0x400568",
+        "max_size": 992,
+        "provider": 1
+      },
+      {
+        "record": 12,
+        "command": 6,
+        "address": "0x4010d0",
+        "max_size": 1476,
+        "provider": 2
+      },
+      {
+        "record": 13,
+        "command": 6,
+        "address": "0x401a10",
+        "max_size": 208,
+        "provider": 3
+      }
+    ],
+    "c1f5d_3_hash_unchanged": true,
+    "unit_calibration_embedded": false,
+    "hardware_tested": false
+  }
+}

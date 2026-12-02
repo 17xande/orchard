@@ -26,6 +26,23 @@ is missing or empty.
 
 ### Devices
 
+- iPhone XS, XS Max: the touchscreen, on the iPhone X's touch driver.
+- iPad 8: the speakers, on the A12 speaker card. Neither has run on these
+  devices yet.
+- iPhone XS, XS Max and XS Max (China): Wi-Fi and Bluetooth, with their
+  firmware from iOS 17.7, and the light sensor. Not tried on these phones yet.
+- Every 32-bit iPhone and iPad shows its screen through simpledrm, as the
+  64-bit ones do. The iPad 3 and iPad 4 come up upright in portrait, console
+  and desktop alike; the iPad 2 keeps its landscape screen. The boot console
+  still shows on every board.
+- iPhone XR: both speakers play, as on iOS: the left channel from the bottom
+  loudspeaker, the right from the earpiece. The audio codec's speaker
+  protection firmware comes from the IPSW with the rest of the XR's
+  firmware.
+- iPhone XR: all four microphones record, as on iOS, as the sound card's
+  "Microphone" input: mono is the main microphone at the bottom, stereo
+  adds the rear one, and four channels add the front one and the one by
+  the loudspeaker.
 - A11 iPhones: the always-on processor and Bluetooth start on every
   iPhone 8, 8 Plus and X. On the iPhone X, Bluetooth headphones play,
   the screen turns with the phone, and the accelerometer, gyroscope,

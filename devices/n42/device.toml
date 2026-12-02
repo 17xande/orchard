@@ -41,7 +41,7 @@ status = "supported"
 # iPhone5,2 from RAM. What Berkay's open kernel PRs bring is "missing" here,
 # with the PR that brings it, until that PR is in armv7.
 [features]
-display = "working" # simplefb on iBoot's 640x1136 scanout, fbcon.
+display = "working" # iBoot's 640x1136 scanout with fbcon: simpledrm since linux#110 (simplefb before).
 screen_off = "missing"
 backlight = "missing" # LM3534 backlight: OrchardLinux/linux#59 (not in armv7 yet); worked on its kernel.
 gpu_desktop = "missing" # SGX543MP3: OrchardLinux/linux#61 (not in armv7 yet).

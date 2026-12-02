@@ -23,7 +23,7 @@ platform = "apple-16k"
 dtb = "t8020-d321" # arch/arm64/boot/dts/apple/<dtb>.dtb
 
 [firmware]
-recipe = "firmware.json" # Pins this board's public IPSW; converts nothing until bring-up needs it.
+recipe = "firmware.json" # iOS 17.7: BCM4377 Wi-Fi and Bluetooth (iOS 18's system image is encrypted)
 
 [support]
 status = "supported"
@@ -36,19 +36,19 @@ display = "untested" # Boot loader's framebuffer, shared A12 file
 screen_off = "missing"
 backlight = "missing"
 gpu_desktop = "missing"
-touch = "missing"
+touch = "untested" # apple_hidspi_ts XS variant (the iPhone X's controller), firmware from iOS 17.7
 buttons = "untested" # macsmc-input, shared A12 file
 accelerometer = "missing"
 gyroscope = "missing"
-light_sensor = "missing"
+light_sensor = "untested" # CT721 on the AOP's I2C, raw counts
 touch_id = "none" # Face ID
 storage_read = "untested"
 storage_write = "untested"
-wifi = "missing"
-bluetooth_input = "missing"
+wifi = "untested" # BCM4377 B2 on PCIe (aladdink), firmware from iOS 17.7
+bluetooth_input = "untested" # BCM4377 Bluetooth on PCIe (hci_bcm4377)
 bluetooth_audio = "missing"
 cellular = "missing"
-battery = "untested"
+battery = "untested" # macsmc-power, remaining capacity read in either byte order
 charging = "missing"
 charging_control = "missing"
 suspend = "untested"

@@ -2,19 +2,448 @@
   "schema": 2,
   "device": "iPhone11,2",
   "ipsw": {
-    "version": "18.7.10",
-    "build": "22H374",
-    "url": "https://updates.cdn-apple.com/2026WinterFCS/fullrestores/140-97977/CB8B320D-008B-4FC2-8256-56A1DB86C586/iPhone11,2,iPhone11,4,iPhone11,6_18.7.10_22H374_Restore.ipsw",
-    "bytes": 8848412771,
-    "sha256": "32d658948766d1de8f24e0cd63bf4fc2c1246d3b99d819db5d200b7f38eae7df"
+    "version": "17.7",
+    "build": "21H16",
+    "url": "https://updates.cdn-apple.com/2024FallFCS/fullrestores/062-79002/2CDE0E28-284D-4554-A20B-DAFB4703AF3F/iPhone11,2,iPhone11,4,iPhone11,6_17.7_21H16_Restore.ipsw",
+    "bytes": 7805610705,
+    "sha256": "6fd757bed0d54ea97c60df7492024a778db28077ccab40b59861343c1b2cb722"
   },
   "inputs": {
-    "DeviceTree.im4p": {
+    "P-aladdink-JP_M-DTCK_V-m__m-5.3.txt": {
       "ipsw": {
-        "zip": "Firmware/all_flash/DeviceTree.d321ap.im4p"
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4377__s-B2/P-aladdink-JP_M-DTCK_V-m__m-5.3.txt"
       },
-      "sha256": "543d06b017d76c8129a76fc58e0b7f76f15108162e217ae994f5e5625fc698f9"
+      "sha256": "382c7894ab28ac3cd49ac44af4512f10128c0ff00d3bd9c264a5ecd486995acd"
+    },
+    "P-aladdink-JP_M-DTCK_V-u__m-5.3.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4377__s-B2/P-aladdink-JP_M-DTCK_V-u__m-5.3.txt"
+      },
+      "sha256": "3f5dff8fb740a79bd030b1c2344946bc756b419155ece265d85c6df48743d866"
+    },
+    "P-aladdink-NA_M-DTCK_V-m__m-5.3.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4377__s-B2/P-aladdink-NA_M-DTCK_V-m__m-5.3.txt"
+      },
+      "sha256": "382c7894ab28ac3cd49ac44af4512f10128c0ff00d3bd9c264a5ecd486995acd"
+    },
+    "P-aladdink-NA_M-DTCK_V-u__m-5.3.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4377__s-B2/P-aladdink-NA_M-DTCK_V-u__m-5.3.txt"
+      },
+      "sha256": "3f5dff8fb740a79bd030b1c2344946bc756b419155ece265d85c6df48743d866"
+    },
+    "P-aladdink-R_M-DTCK_V-m__m-5.3.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4377__s-B2/P-aladdink-R_M-DTCK_V-m__m-5.3.txt"
+      },
+      "sha256": "382c7894ab28ac3cd49ac44af4512f10128c0ff00d3bd9c264a5ecd486995acd"
+    },
+    "P-aladdink-R_M-DTCK_V-u__m-5.3.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4377__s-B2/P-aladdink-R_M-DTCK_V-u__m-5.3.txt"
+      },
+      "sha256": "3f5dff8fb740a79bd030b1c2344946bc756b419155ece265d85c6df48743d866"
+    },
+    "P-aladdink-US_M-DTCK_V-m__m-5.3.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4377__s-B2/P-aladdink-US_M-DTCK_V-m__m-5.3.txt"
+      },
+      "sha256": "382c7894ab28ac3cd49ac44af4512f10128c0ff00d3bd9c264a5ecd486995acd"
+    },
+    "P-aladdink-US_M-DTCK_V-u__m-5.3.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4377__s-B2/P-aladdink-US_M-DTCK_V-u__m-5.3.txt"
+      },
+      "sha256": "3f5dff8fb740a79bd030b1c2344946bc756b419155ece265d85c6df48743d866"
+    },
+    "P-aladdink_M-DTCK_V-m__m-5.3.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4377__s-B2/P-aladdink_M-DTCK_V-m__m-5.3.txt"
+      },
+      "sha256": "382c7894ab28ac3cd49ac44af4512f10128c0ff00d3bd9c264a5ecd486995acd"
+    },
+    "P-aladdink_M-DTCK_V-u__m-5.3.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4377__s-B2/P-aladdink_M-DTCK_V-u__m-5.3.txt"
+      },
+      "sha256": "3f5dff8fb740a79bd030b1c2344946bc756b419155ece265d85c6df48743d866"
+    },
+    "aladdink-JP.clmb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4377__s-B2/aladdink-JP.clmb"
+      },
+      "sha256": "2a7ec7e0ebeb551cce7bdbec129748cd09374cb1a78ad643e33ad28fa1503ca8"
+    },
+    "aladdink-JP.txcb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4377__s-B2/aladdink-JP.txcb"
+      },
+      "sha256": "0d7ad1ea487b7969bc0b2bae1b41292cc83e8662624bfa0b5a519f6c3b99f4cb"
+    },
+    "aladdink-NA.clmb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4377__s-B2/aladdink-NA.clmb"
+      },
+      "sha256": "c245bd70465230daed668667e3b50ef34531e70d93bb41c3f00334c2f9106759"
+    },
+    "aladdink-NA.txcb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4377__s-B2/aladdink-NA.txcb"
+      },
+      "sha256": "f0c94606051085a3791ca1e8a1a5fac41318f717e9b43641915969814c82b1c8"
+    },
+    "aladdink-R.clmb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4377__s-B2/aladdink-R.clmb"
+      },
+      "sha256": "09e9abe8956d1f68ac9c8764f2529e81faa05d4d4a0d2e533e76667edc87003c"
+    },
+    "aladdink-R.txcb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4377__s-B2/aladdink-R.txcb"
+      },
+      "sha256": "76fcb1df084e1af088250d5bfc572767117a0a81e24c886b5f3083f551a661ab"
+    },
+    "aladdink-US.clmb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4377__s-B2/aladdink-US.clmb"
+      },
+      "sha256": "921759a95d381628a1712c96db343fe6035a0aae7586c1dfb5a8ec8972af5e4c"
+    },
+    "aladdink-US.txcb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4377__s-B2/aladdink-US.txcb"
+      },
+      "sha256": "c0b588ac46375713d1ce1096d06d9e3cca729c3f5e9bf282ed33bf4b167aecca"
+    },
+    "aladdink.clmb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4377__s-B2/aladdink.clmb"
+      },
+      "sha256": "0ac0bafb0b2b617b6dde826c9bf1567f84fe371cdbe64767cbfeab8babaa8bd6"
+    },
+    "aladdink.trx": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4377__s-B2/aladdink.trx"
+      },
+      "sha256": "92d2c060211a692e0286d94351649059640e8c4a3d6e63cb9bad8d4db720c92c"
+    },
+    "aladdink.txcb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4377__s-B2/aladdink.txcb"
+      },
+      "sha256": "a67c0df995cd223e7f3096e88ad7f0b449cb94296fb7e65ed7697ebf522e9406"
+    },
+    "BCM4377B2_21.1.238.6947_PCIE_Aladdin_OS_MUR_20221212.bin": {
+      "ipsw": {
+        "rootfs": "usr/share/firmware/bluetooth/BCM4377B2_21.1.238.6947_PCIE_Aladdin_OS_MUR_20221212.bin"
+      },
+      "sha256": "9401b7dc718c37a0057c0ed9ff7a288de9338e89e304625f229b8492d8e9882c"
+    },
+    "BCM4377B2_21.1.238.6948_PCIE_Aladdin_OS_USI_20221212.bin": {
+      "ipsw": {
+        "rootfs": "usr/share/firmware/bluetooth/BCM4377B2_21.1.238.6948_PCIE_Aladdin_OS_USI_20221212.bin"
+      },
+      "sha256": "2d29d05d97aea5f47b13398019fbc2b1abde8947151f94b8b71e1c22555186f5"
+    },
+    "BCM4377B2_CRBv2_Aladdin_OS_MUR_K_NA_20180704.ptb": {
+      "ipsw": {
+        "rootfs": "usr/share/firmware/bluetooth/BCM4377B2_CRBv2_Aladdin_OS_MUR_K_NA_20180704.ptb"
+      },
+      "sha256": "394c4e2bd7897fa57d9816623fce6e94616b161ff2d5e8e513ddb92bd4bb1ec6"
+    },
+    "BCM4377B2_CRBv2_Aladdin_OS_USI_K_NA_20180704.ptb": {
+      "ipsw": {
+        "rootfs": "usr/share/firmware/bluetooth/BCM4377B2_CRBv2_Aladdin_OS_USI_K_NA_20180704.ptb"
+      },
+      "sha256": "394c4e2bd7897fa57d9816623fce6e94616b161ff2d5e8e513ddb92bd4bb1ec6"
+    },
+    "D321_Multitouch.im4p": {
+      "ipsw": {
+        "zip": "Firmware/D321_Multitouch.im4p"
+      },
+      "sha256": "3ce645e803d6d0c7b59e529efafb84a653c1da157d720b1fb633fa98012287a0"
     }
   },
-  "outputs": []
+  "outputs": [
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4377b3-pcie.apple,aladdink-DTCK-m-5.3-JP.txt",
+      "sha256": "382c7894ab28ac3cd49ac44af4512f10128c0ff00d3bd9c264a5ecd486995acd",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-aladdink-JP_M-DTCK_V-m__m-5.3.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4377b3-pcie.apple,aladdink-DTCK-u-5.3-JP.txt",
+      "sha256": "3f5dff8fb740a79bd030b1c2344946bc756b419155ece265d85c6df48743d866",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-aladdink-JP_M-DTCK_V-u__m-5.3.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4377b3-pcie.apple,aladdink-DTCK-m-5.3-NA.txt",
+      "sha256": "382c7894ab28ac3cd49ac44af4512f10128c0ff00d3bd9c264a5ecd486995acd",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-aladdink-NA_M-DTCK_V-m__m-5.3.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4377b3-pcie.apple,aladdink-DTCK-u-5.3-NA.txt",
+      "sha256": "3f5dff8fb740a79bd030b1c2344946bc756b419155ece265d85c6df48743d866",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-aladdink-NA_M-DTCK_V-u__m-5.3.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4377b3-pcie.apple,aladdink-DTCK-m-5.3-R.txt",
+      "sha256": "382c7894ab28ac3cd49ac44af4512f10128c0ff00d3bd9c264a5ecd486995acd",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-aladdink-R_M-DTCK_V-m__m-5.3.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4377b3-pcie.apple,aladdink-DTCK-u-5.3-R.txt",
+      "sha256": "3f5dff8fb740a79bd030b1c2344946bc756b419155ece265d85c6df48743d866",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-aladdink-R_M-DTCK_V-u__m-5.3.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4377b3-pcie.apple,aladdink-DTCK-m-5.3-US.txt",
+      "sha256": "382c7894ab28ac3cd49ac44af4512f10128c0ff00d3bd9c264a5ecd486995acd",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-aladdink-US_M-DTCK_V-m__m-5.3.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4377b3-pcie.apple,aladdink-DTCK-u-5.3-US.txt",
+      "sha256": "3f5dff8fb740a79bd030b1c2344946bc756b419155ece265d85c6df48743d866",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-aladdink-US_M-DTCK_V-u__m-5.3.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4377b3-pcie.apple,aladdink-DTCK-m-5.3.txt",
+      "sha256": "382c7894ab28ac3cd49ac44af4512f10128c0ff00d3bd9c264a5ecd486995acd",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-aladdink_M-DTCK_V-m__m-5.3.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4377b3-pcie.apple,aladdink-DTCK-u-5.3.txt",
+      "sha256": "3f5dff8fb740a79bd030b1c2344946bc756b419155ece265d85c6df48743d866",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-aladdink_M-DTCK_V-u__m-5.3.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4377b3-pcie.apple,aladdink-JP.clm_blob",
+      "sha256": "2a7ec7e0ebeb551cce7bdbec129748cd09374cb1a78ad643e33ad28fa1503ca8",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "aladdink-JP.clmb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4377b3-pcie.apple,aladdink-JP.txcap_blob",
+      "sha256": "0d7ad1ea487b7969bc0b2bae1b41292cc83e8662624bfa0b5a519f6c3b99f4cb",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "aladdink-JP.txcb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4377b3-pcie.apple,aladdink-NA.clm_blob",
+      "sha256": "c245bd70465230daed668667e3b50ef34531e70d93bb41c3f00334c2f9106759",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "aladdink-NA.clmb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4377b3-pcie.apple,aladdink-NA.txcap_blob",
+      "sha256": "f0c94606051085a3791ca1e8a1a5fac41318f717e9b43641915969814c82b1c8",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "aladdink-NA.txcb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4377b3-pcie.apple,aladdink-R.clm_blob",
+      "sha256": "09e9abe8956d1f68ac9c8764f2529e81faa05d4d4a0d2e533e76667edc87003c",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "aladdink-R.clmb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4377b3-pcie.apple,aladdink-R.txcap_blob",
+      "sha256": "76fcb1df084e1af088250d5bfc572767117a0a81e24c886b5f3083f551a661ab",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "aladdink-R.txcb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4377b3-pcie.apple,aladdink-US.clm_blob",
+      "sha256": "921759a95d381628a1712c96db343fe6035a0aae7586c1dfb5a8ec8972af5e4c",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "aladdink-US.clmb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4377b3-pcie.apple,aladdink-US.txcap_blob",
+      "sha256": "c0b588ac46375713d1ce1096d06d9e3cca729c3f5e9bf282ed33bf4b167aecca",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "aladdink-US.txcb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4377b3-pcie.apple,aladdink.clm_blob",
+      "sha256": "0ac0bafb0b2b617b6dde826c9bf1567f84fe371cdbe64767cbfeab8babaa8bd6",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "aladdink.clmb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4377b3-pcie.apple,aladdink.bin",
+      "sha256": "92d2c060211a692e0286d94351649059640e8c4a3d6e63cb9bad8d4db720c92c",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "aladdink.trx"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4377b3-pcie.apple,aladdink.txcap_blob",
+      "sha256": "a67c0df995cd223e7f3096e88ad7f0b449cb94296fb7e65ed7697ebf522e9406",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "aladdink.txcb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmbt4377b2-apple,aladdink-m.bin",
+      "sha256": "9401b7dc718c37a0057c0ed9ff7a288de9338e89e304625f229b8492d8e9882c",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "BCM4377B2_21.1.238.6947_PCIE_Aladdin_OS_MUR_20221212.bin"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmbt4377b2-apple,aladdink-u.bin",
+      "sha256": "2d29d05d97aea5f47b13398019fbc2b1abde8947151f94b8b71e1c22555186f5",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "BCM4377B2_21.1.238.6948_PCIE_Aladdin_OS_USI_20221212.bin"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmbt4377b2-apple,aladdink-m.ptb",
+      "sha256": "394c4e2bd7897fa57d9816623fce6e94616b161ff2d5e8e513ddb92bd4bb1ec6",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "BCM4377B2_CRBv2_Aladdin_OS_MUR_K_NA_20180704.ptb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmbt4377b2-apple,aladdink-u.ptb",
+      "sha256": "394c4e2bd7897fa57d9816623fce6e94616b161ff2d5e8e513ddb92bd4bb1ec6",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "BCM4377B2_CRBv2_Aladdin_OS_USI_K_NA_20180704.ptb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/d321-touch-C1R1FC0,2.bin",
+      "sha256": "cfba68d8d2f1acb803e64a97225d053df299d5d87597a87e10b2e5b94c8e394f",
+      "steps": [
+        {
+          "step": "im4p-payload@1",
+          "input": "D321_Multitouch.im4p"
+        },
+        {
+          "step": "hidspi-from-mtfw@1",
+          "profile": "C1R1FC0,2"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/d321-touch-C1R1FC0,3.bin",
+      "sha256": "2acc0a20a2e97168a9a1d69aebba85378a939de74055b52438bc5b68483214c8",
+      "steps": [
+        {
+          "step": "im4p-payload@1",
+          "input": "D321_Multitouch.im4p"
+        },
+        {
+          "step": "hidspi-from-mtfw@1",
+          "profile": "C1R1FC0,3"
+        }
+      ]
+    }
+  ]
 }

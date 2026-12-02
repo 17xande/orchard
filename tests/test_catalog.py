@@ -119,6 +119,19 @@ class Catalog(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'SIO is not in the archive'):
             generate.check_loaded_by_iboot(identity, ['SIO'], {})
 
+    def test_generation_keeps_inputs_pinned_to_another_restore_image(self):
+        generate = tool()
+        gfx = {'ipsw': {'zip': 'Firmware/agx/armfw_g11p.im4p',
+                        'restore': {'version': '17.1.1', 'build': '21B91', 'url': 'https://x',
+                                    'bytes': 1, 'sha256': '00' * 32}},
+               'sha256': '11' * 32}
+        existing = {'firmware': [{'ipsw': {'build': 'A'},
+                                  'inputs': {'SIO': {'ipsw': {'zip': 'Firmware/sio.im4p'}, 'sha256': '22' * 32},
+                                             'GFX': gfx}}]}
+        self.assertEqual(generate.restore_inputs(existing, 'A'), {'GFX': gfx})
+        self.assertEqual(generate.restore_inputs(existing, 'B'), {})
+        self.assertEqual(generate.restore_inputs({}, 'A'), {})
+
     def test_generation_keeps_public_keys_only_for_the_same_firmware(self):
         generate = tool()
         keys = {'Firmware/ibss': {'kind': 'im4p', 'iv': '00' * 16, 'key': '01' * 32, 'source': 'a test'}}
