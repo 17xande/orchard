@@ -487,6 +487,9 @@ system's boot entries ([boot contract](boot-contract.md#kernel-packages)).
 
 ## 32-bit boot (A5 to A6X)
 
+The whole platform, boot to install, is described in
+[The 32-bit platform](platforms/apple-armv7.md).
+
 Every 32-bit board boots the way the 64-bit ones do: (pwned or kDFU) DFU,
 patched iBSS, patched iBEC, m1n1, Linux. That is the `ibss` boot route
 (`routes.toml`) and the `ibss-m1n1` method (`methods.toml`), listed first on
