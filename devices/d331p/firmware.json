@@ -158,6 +158,12 @@
         "rootfs": "usr/share/firmware/bluetooth/BCM4377B2_CRBv1_Genie_OS_USI_K_NA_20180716.ptb"
       },
       "sha256": "a11b855ac726e073e24de04d8b1cbd967934ec8ec5766c344101d53fd3c12cd9"
+    },
+    "D331p_Multitouch.im4p": {
+      "ipsw": {
+        "zip": "Firmware/D331p_Multitouch.im4p"
+      },
+      "sha256": "8c64c3ce1e1f088801cd72528bcb4a56dd08f73677f7352081df11729f5834d3"
     }
   },
   "outputs": [
@@ -408,6 +414,20 @@
         {
           "step": "copy@1",
           "input": "BCM4377B2_CRBv1_Genie_OS_USI_K_NA_20180716.ptb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/d331p-touch-C1R1FC1,1.bin",
+      "sha256": "34d2c2ca919a49d33dc916826939e1a7da2fb13e759d2aa25b09fb484107513a",
+      "steps": [
+        {
+          "step": "im4p-payload@1",
+          "input": "D331p_Multitouch.im4p"
+        },
+        {
+          "step": "hidspi-from-mtfw@1",
+          "profile": "C1R1FC1,1"
         }
       ]
     }

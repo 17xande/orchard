@@ -158,6 +158,12 @@
         "rootfs": "usr/share/firmware/bluetooth/BCM4377B2_CRBv2_Aladdin_OS_USI_K_NA_20180704.ptb"
       },
       "sha256": "394c4e2bd7897fa57d9816623fce6e94616b161ff2d5e8e513ddb92bd4bb1ec6"
+    },
+    "D321_Multitouch.im4p": {
+      "ipsw": {
+        "zip": "Firmware/D321_Multitouch.im4p"
+      },
+      "sha256": "3ce645e803d6d0c7b59e529efafb84a653c1da157d720b1fb633fa98012287a0"
     }
   },
   "outputs": [
@@ -408,6 +414,34 @@
         {
           "step": "copy@1",
           "input": "BCM4377B2_CRBv2_Aladdin_OS_USI_K_NA_20180704.ptb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/d321-touch-C1R1FC0,2.bin",
+      "sha256": "cfba68d8d2f1acb803e64a97225d053df299d5d87597a87e10b2e5b94c8e394f",
+      "steps": [
+        {
+          "step": "im4p-payload@1",
+          "input": "D321_Multitouch.im4p"
+        },
+        {
+          "step": "hidspi-from-mtfw@1",
+          "profile": "C1R1FC0,2"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/d321-touch-C1R1FC0,3.bin",
+      "sha256": "2acc0a20a2e97168a9a1d69aebba85378a939de74055b52438bc5b68483214c8",
+      "steps": [
+        {
+          "step": "im4p-payload@1",
+          "input": "D321_Multitouch.im4p"
+        },
+        {
+          "step": "hidspi-from-mtfw@1",
+          "profile": "C1R1FC0,3"
         }
       ]
     }
