@@ -217,8 +217,12 @@ unit to unit of the same model. Those units select it the same way everywhere:
    variant that's missing. A unit never gets a different variant's firmware.
 
 Wi-Fi works this way (brcmfmac: `module-instance`, vendor and antenna values),
-and so does the iPhone X touchscreen (`hid-merge-personality`, file
-`apple/d221-touch-<variant>.bin`).
+the iPhone X touchscreen (`hid-merge-personality`, file
+`apple/d221-touch-<variant>.bin`) and the iPhone 8 and 8 Plus touchscreens
+(`hid-merge-personality`, file `<apple,firmware-prefix>-<variant>.bin` with
+the variant in lower case and its comma as a dash, such as
+`apple/dfrmtfw-d201-c1f5d-4.bin`). The Z2 touchscreens keep `firmware-name`
+for a boot whose bootloader passes no variant.
 Bluetooth on the A10 boards whose Wi-Fi and Bluetooth share a module follows
 the Wi-Fi OTP: brcmfmac records the module vendor in the device tree, and
 hci_bcm loads `brcm/BCM.apple,<board>-MUR.hcd` or `-USI.hcd` for it.
