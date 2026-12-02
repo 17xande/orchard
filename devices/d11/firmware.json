@@ -79,6 +79,12 @@
       "device": "/usr/share/firmware/multitouch/D11.mtprops",
       "sha256": "7f9b16b749dd0f3e12633ce5140220ea89317006dc0278b24cf2d815578e3ff6"
     },
+    "maggie.im4p": {
+      "ipsw": {
+        "zip": "Firmware/Maggie/AppleMaggieFirmwareImage.im4p"
+      },
+      "sha256": "c0c3532d1596ce9707171866714e85e6a575af3a3275d2620e41e83536eb9d71"
+    },
     "aop.im4p": {
       "ipsw": {
         "zip": "Firmware/AOP/aopfw-t8010aop.im4p"
@@ -229,6 +235,16 @@
         {
           "step": "vxd-firmware-from-kernelcache@1",
           "input": "kernelcache"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/maggie-t8010.bin",
+      "sha256": "fcb2a098aff4095513201df37aefc7c61cc8dadfa63432de640ba23199a759f4",
+      "steps": [
+        {
+          "step": "im4p-payload@1",
+          "input": "maggie.im4p"
         }
       ]
     },

@@ -557,9 +557,10 @@ next kernel; VXD stops its firmware on shutdown, and the H9P host takes the
 ports down for kexec and powers the endpoints off, so the next probe starts
 them fresh (on the 6s, the baseband).
 
-**`orchard-warm-restart IMAGE [INITRD|-] [CMDLINE]`**, a static tool in
-every RAM payload (`boot/initramfs/recovery/orchard-warm-restart.c`;
-BusyBox has no kexec): refuses while an NVMe controller is registered,
+**`orchard-warm-restart IMAGE [INITRD|-] [CMDLINE]`**, a static tool of
+the RAM tools list, in every RAM payload that names it, such as
+hardware-check (`boot/initramfs/recovery/orchard-warm-restart.c`; BusyBox
+has no kexec): refuses while an NVMe controller is registered,
 unloads powervr, apple_vxd and apple_aop (refuses if one stays), then
 `kexec_file_load` (the kernel reuses the running tree with m1n1's fixups and
 adds `linux,booted-from-kexec`) and `reboot(LINUX_REBOOT_CMD_KEXEC)`. `-n`

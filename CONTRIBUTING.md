@@ -72,11 +72,16 @@ the follow-ups under "Open work", so you can pick them up from there.
 
 ## Sign-off
 
-Every commit, in every Orchard repository, carries its author's sign-off:
-`Signed-off-by: Your Name <you@example.org>` (`git commit -s`), with your real
-name and email. By signing off you certify the
+Every commit to the repositories whose work can go upstream,
+[OrchardLinux/linux](https://github.com/OrchardLinux/linux),
+[OrchardLinux/mesa](https://github.com/OrchardLinux/mesa) and
+[OrchardLinux/m1n1](https://github.com/OrchardLinux/m1n1), carries its author's
+sign-off: `Signed-off-by: Your Name <you@example.org>` (`git commit -s`), with
+your real name and email. By signing off you certify the
 [Developer Certificate of Origin](https://developercertificate.org/) for your
-own work.
+own work; upstream takes no change without it. The other Orchard repositories
+(this one, tools, the distributions and the rest) need no sign-off: what you
+contribute there is under the repository's licence.
 
 - Sign off only what you wrote. Nobody claims someone else's work with their
   own sign-off.
