@@ -90,8 +90,9 @@ is yours to fix. Don't compare against main.
   orchard. Build a tree with `orchard build … --kernel-tree DIR`; its build
   output stays inside the tree, in `.orchard-out/` (git ignores it there).
 - Commits in upstream style, one topic each, with `Assisted-by: LLM`.
-- Every commit carries its actual author's `Signed-off-by` (CONTRIBUTING.md,
-  Sign-off). Work you write for the person you work for: they are the author
+- Every commit to linux, mesa and m1n1 (whose work can go upstream) carries
+  its actual author's `Signed-off-by` (CONTRIBUTING.md, Sign-off); the other
+  repositories need none. Work you write for the person you work for: they are the author
   (global git config), sign off with `git commit -s`. Work based on someone
   else's code (a contributor's port, a fork such as Project Cascadia): they
   are the git author, as linux#6 did, with an `[Orchard: from …]` note on
