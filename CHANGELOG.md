@@ -26,6 +26,9 @@ is missing or empty.
 
 ### Devices
 
+- iPhone XS, XS Max: the touchscreen, on the iPhone X's touch driver.
+- iPad 8: the speakers, on the A12 speaker card. Neither has run on these
+  devices yet.
 - iPhone XS, XS Max and XS Max (China): Wi-Fi and Bluetooth, with their
   firmware from iOS 17.7, and the light sensor. Not tried on these phones yet.
 - iPhone XR: both speakers play, as on iOS: the left channel from the bottom
