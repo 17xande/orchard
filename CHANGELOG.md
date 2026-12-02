@@ -11,6 +11,13 @@ is missing or empty.
 
 ## Unreleased
 
+### Devices
+
+- iPad mini 2 (Wi-Fi): the gyroscope works. Its readings are already in the
+  accelerometer's frame, so it needs no matrix of its own. The accelerometer
+  readings match the expected orientations in a minimal RAM boot; the screen
+  turning on a desktop is not confirmed yet.
+
 ## [0.3.20] - 2026-12-02
 
 ### Devices
