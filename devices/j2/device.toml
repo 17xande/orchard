@@ -1,5 +1,8 @@
-# iPad 3 (CDMA) (J2): identity from public sources
-# (tools/catalog/generate). No Orchard bring-up yet; see docs/device-bring-up.md.
+# iPad 3 (CDMA) (J2): identity. The same board as J1 and
+# J2A (iPad3,1 and iPad3,3) but for the CDMA parts, which Linux leaves unclaimed: it shares
+# their kernel tree (s5l8945x-ipad3.dtsi, s5l8945x-j2.dtb, linux#103), and with it J2A's
+# read-only flash driver. Orchard builds for it once a firmware recipe pins its board files
+# (touch and Wi-Fi) from the 13G37 IPSW; no J2 has booted Orchard yet.
 schema = 1
 kind = "hardware.device"
 
@@ -7,6 +10,7 @@ kind = "hardware.device"
 profile = "j2"
 name = "iPad 3 (CDMA)"
 apple_products = ["iPad3,2"]
+dt_compatible = ["apple,j2ap"]
 
 [match.dfu]
 chip = 0x8945
@@ -15,3 +19,4 @@ board = 0x02
 [boot]
 methods = ["ibss-m1n1"]
 entries = ["pico-checkm8", "kdfu"]
+
