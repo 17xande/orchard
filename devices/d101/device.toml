@@ -35,18 +35,18 @@ status = "supported"
 
 # States: working, untested, missing, none (features.toml).
 [features]
-display = "untested"
+display = "working" # Installed Omarchy A's lock screen (reported on X by @el_polaco1977, 2026-12-02)
 screen_off = "untested"
 backlight = "untested"
 gpu_desktop = "untested"
-touch = "untested" # Shared iPhone 7 touchscreen node; D10.mtprops profile C1F5D,2
+touch = "working" # Shared iPhone 7 touchscreen node; D10.mtprops profile C1F5D,2. PIN typed on the installed Omarchy A's lock screen after `sudo modprobe apple_z2` (reported on X by @el_polaco1977, 2026-12-02); needs that manual modprobe until orchard takes the kernel with OrchardLinux/linux#43, which fixes the autoload
 buttons = "untested"
 accelerometer = "untested" # AOP with aopfw-t8010aop; mount-matrix not measured
 gyroscope = "untested" # Same AOP firmware as the accelerometer
 light_sensor = "untested"
 touch_id = "missing"
-storage_read = "untested"
-storage_write = "untested"
+storage_read = "working" # The installed Omarchy A booted from internal storage to its lock screen (reported on X by @el_polaco1977, 2026-12-02)
+storage_write = "working" # Omarchy A installed to completion, lock screen shown (reported on X by @el_polaco1977, 2026-12-02)
 wifi = "untested"
 bluetooth_input = "untested" # Patchram follows the Wi-Fi module vendor (MUR/USI)
 bluetooth_audio = "untested"
