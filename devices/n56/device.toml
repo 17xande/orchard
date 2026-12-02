@@ -31,7 +31,7 @@ tested_by = ["treynaer"] # #409: display, touch, Wi-Fi, USB serial and network, 
 # States: working, untested, missing, none (features.toml). "untested" means a driver
 # binds in its device tree (tools/catalog/drivers.json), plus the display's boot console.
 [features]
-display = "working" # Confirmed on hardware by treynaer (#409); the desktop on the 1080x1920 panel needs the 32 MiB CMA region of OrchardLinux/linux#78 (treynaer, 2026-12-01)
+display = "working" # Confirmed on hardware by treynaer (#409); needs the 32 MiB CMA region of linux#78
 screen_off = "untested" # Display pipe enabled on every A8 board, as on the N61
 backlight = "untested"
 gpu_desktop = "untested"
