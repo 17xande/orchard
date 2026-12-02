@@ -47,6 +47,24 @@
         }
       },
       "sha256": "d173a651d02329a02d2f23c2859e1e54308a5e94da86ba729777efeb3503da08"
+    },
+    "villardA.trx": {
+      "ipsw": {
+        "rootfs": "usr/share/firmware/wifi/4324b5/villardA.trx"
+      },
+      "sha256": "ad2cfafffe4b2a159d8679ed6245f8a80fd0b160c83862f5ced4f578f219cb5e"
+    },
+    "villarda-u-kk.txt": {
+      "ipsw": {
+        "rootfs": "usr/share/firmware/wifi/4324b5/villarda-u-kk.txt"
+      },
+      "sha256": "b4c0d55a62558442f7c7bf32aeec2b283b89714783aee8da69e67222b0ed481f"
+    },
+    "BlueTool": {
+      "ipsw": {
+        "rootfs": "usr/sbin/BlueTool"
+      },
+      "device": "/usr/sbin/BlueTool"
     }
   },
   "outputs": [
@@ -101,6 +119,28 @@
         {
           "step": "agx-g4p-border-from-kernelcache@1",
           "input": "kernelcache-j85ap-16H88"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac43241-j85m-usb.bin",
+      "sha256": "194690db2d2a0803fca4a588a9123ffd39b09440cf417daf17dc3ba04f18fa2c",
+      "steps": [
+        {
+          "step": "trx-add-nvram@1",
+          "input": "villardA.trx",
+          "nvram": "villarda-u-kk.txt",
+          "placeholder_mac": "02:00:00:00:00:00"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/BCM.apple,j85m.hcd",
+      "sha256": "7d9947c1f159d293e196ce131a83684572f40e8f6e6e0fc7cd59c9a4b9833739",
+      "steps": [
+        {
+          "step": "bluetool-hcd@1",
+          "input": "BlueTool"
         }
       ]
     }
