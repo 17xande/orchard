@@ -79,6 +79,12 @@
       "ipsw": {
         "kernelcache": true
       }
+    },
+    "aop.im4p": {
+      "ipsw": {
+        "zip": "Firmware/AOP/aopfw-iphone10baop.im4p"
+      },
+      "sha256": "321c4485c90724c8b03ff62023fc3e0ab9645f53b30bd1e3325a9f2014a5eb07"
     }
   },
   "outputs": [
@@ -224,6 +230,34 @@
           "bundle": "com.apple.driver.AppleT8015PMPFirmware",
           "segment": "__DATA",
           "section": "fwFirmwareImage"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/aop-t8015.bin",
+      "sha256": "29e8970d838306aaab7e49aa439466f7a23f740aba05dca8f13b18487b798d07",
+      "steps": [
+        {
+          "step": "im4p-payload@1",
+          "input": "aop.im4p"
+        },
+        {
+          "step": "aop-image@1",
+          "coprocessor": "AOP"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/aop-t8015-ext.bin",
+      "sha256": "d985c162bd0442cc4c003f324a7e30e1e0e71eddc061aa80cca849170192dd8b",
+      "steps": [
+        {
+          "step": "im4p-payload@1",
+          "input": "aop.im4p"
+        },
+        {
+          "step": "aop-image@1",
+          "coprocessor": "AOP_ext"
         }
       ]
     }

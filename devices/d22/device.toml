@@ -21,13 +21,13 @@ platform = "apple-16k"
 dtb = "t8015-d22" # arch/arm64/boot/dts/apple/<dtb>.dtb
 
 [firmware]
-recipe = "firmware.json" # Public recipe, not firmware bytes: Wi-Fi, touch and the PMP firmware (AppleT8015PMPFirmware in the kernelcache).
+recipe = "firmware.json" # Public recipe, not firmware bytes: Wi-Fi, touch, the AOP and the PMP firmware (AppleT8015PMPFirmware in the kernelcache).
 
 [support]
 status = "supported"
 
 # States: working, untested, missing, none (features.toml). Nothing here has run on
-# this board with Orchard: "untested" means a driver binds in its device tree
+# this board with Orchard unless its note is dated: "untested" means a driver binds in its device tree
 # (tools/catalog/drivers.json), plus the display's boot console.
 [features]
 display = "untested"
@@ -35,9 +35,9 @@ screen_off = "untested" # apple_dsi_bl bl_power, as on the D221
 backlight = "untested" # apple_dsi_bl, as on the D221
 gpu_desktop = "missing"
 touch = "untested" # Shared iPhone X node; D22_Multitouch.im4p is byte-identical to the D221's
-buttons = "untested" # macsmc-input, as on the D221
-accelerometer = "missing"
-gyroscope = "missing"
+buttons = "working" # macsmc-input: volume up/down, mute switch and side button report key events; vleeuwenmenno, 2026-12-02
+accelerometer = "working" # AOP (aopfw-iphone10baop from the recipe), started from t8015-common.dtsi; reads about -9.7 m/s2 on z lying flat; no mount matrix measured yet (identity); vleeuwenmenno, 2026-12-02
+gyroscope = "working" # Same AOP firmware; reads near zero at rest; no mount matrix measured yet; vleeuwenmenno, 2026-12-02
 light_sensor = "missing"
 touch_id = "missing"
 storage_read = "untested"
