@@ -86,6 +86,13 @@
         "zip": "Firmware/AOP/aopfw-iphone10aop.im4p"
       },
       "sha256": "46e0a6b6ca0b6910e81989ed51c22cdbb8848d7682a53518dd5afdd02e3f2e22"
+    },
+    "BlueTool": {
+      "ipsw": {
+        "rootfs": "usr/sbin/BlueTool"
+      },
+      "device": "/usr/sbin/BlueTool",
+      "sha256": "5eec00a4a2a710688bc5ee453c1f3c875966374258b3d455f4347a7458cbff90"
     }
   },
   "outputs": [
@@ -229,6 +236,36 @@
         {
           "step": "aop-image@1",
           "coprocessor": "AOP_ext"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/BCM.apple,d20-MUR.hcd",
+      "sha256": "dff90cae10dd2c44f7f52f74c8a9305aadd5cd1279865ad78febe81baf445b5e",
+      "steps": [
+        {
+          "step": "bluetool-hcd@1",
+          "input": "BlueTool"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/BCM.apple,d20-USI.hcd",
+      "sha256": "1a0e7570c891e978ffc65200fe400230bcb51289fd91db383d5222161d100c2b",
+      "steps": [
+        {
+          "step": "bluetool-hcd@1",
+          "input": "BlueTool"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/BCM.apple,d20.hcd",
+      "sha256": "dff90cae10dd2c44f7f52f74c8a9305aadd5cd1279865ad78febe81baf445b5e",
+      "steps": [
+        {
+          "step": "bluetool-hcd@1",
+          "input": "BlueTool"
         }
       ]
     }

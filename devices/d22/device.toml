@@ -21,7 +21,7 @@ platform = "apple-16k"
 dtb = "t8015-d22" # arch/arm64/boot/dts/apple/<dtb>.dtb
 
 [firmware]
-recipe = "firmware.json" # Public recipe, not firmware bytes: Wi-Fi, touch, the AOP and the PMP firmware (AppleT8015PMPFirmware in the kernelcache).
+recipe = "firmware.json" # Public recipe, not firmware bytes: Wi-Fi, Bluetooth, touch, the AOP and the PMP firmware (AppleT8015PMPFirmware in the kernelcache).
 
 [support]
 status = "supported"
@@ -43,7 +43,7 @@ touch_id = "missing"
 storage_read = "untested"
 storage_write = "untested"
 wifi = "untested" # Shared A11 Wi-Fi port (t8015-common.dtsi); board-type apple,herculese from the ADT's uart4/wlan module-instance, in t8015-d22.dts and set by m1n1 from the ADT
-bluetooth_input = "missing"
+bluetooth_input = "untested" # BCM4357B1 on UART1, node shared in t8015-common.dtsi; the ADT matches the D21 (pins 211/213, power gP09, BT_WAKE GPIO 2); Patchram Hercules-E from BlueTool, Murata by default
 bluetooth_audio = "missing"
 cellular = "missing"
 battery = "untested"
