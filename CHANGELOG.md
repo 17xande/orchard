@@ -26,6 +26,9 @@ is missing or empty.
 
 ### Devices
 
+- iPad mini 3 (Wi-Fi): the accelerometer works, and the screen turns with
+  the iPad. Its motion coprocessor now gets the 32 kHz clock it needs to
+  start (en3r0).
 - iPhone XS, XS Max: the touchscreen, on the iPhone X's touch driver.
 - iPad 8: the speakers, on the A12 speaker card. Neither has run on these
   devices yet.
