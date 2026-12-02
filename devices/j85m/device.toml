@@ -14,7 +14,7 @@ chip = 0x8960
 board = 0x32
 
 [boot]
-methods = ["checkm8-pongo"] # checkra1n 0.1337.3, Orchard PongoOS, m1n1 and Linux from an Intel EHCI port; needs iBoot auto-boot=true, or iBoot stops in recovery before PongoOS starts (en3r0, 2026-12-01)
+methods = ["checkm8-pongo"] # checkra1n 0.1337.3, Orchard PongoOS, m1n1 and Linux from an Intel EHCI port; needs iBoot auto-boot=true, or iBoot stops in recovery before PongoOS starts (en3r0, 2026-12-01). The ibss route (gaster, patched iBSS/iBEC, m1n1) also works and needs no iPadOS: from a fresh DFU 5 of 8 attempts reached m1n1 (4 on the first try), only with usbcore old_scheme_first=Y and initial_descriptor_timeout=10000 on the host; a jailbroken iOS 12.5.5 boot (checkra1n 0.1337.3) panics with an AMC Error, see docs/bring-up/j85m.md (en3r0, 2026-12-02)
 entries = ["checkra1n"]
 
 [kernel]
@@ -44,7 +44,7 @@ gyroscope = "untested" # tried, not working yet: same M7, the apple-oscar gyro a
 light_sensor = "working" # CT819/tsl2583 with its LSCI v2 calibration: 25 lux in the room, 1 lux with the sensor covered (en3r0, 2026-12-01)
 touch_id = "missing" # the iPad mini 3 has Touch ID (Apple's device tree: biosensor,mesa on SPI3, read for the J85m); no driver
 storage_read = "working" # asp0n1 (16 GB) read with O_DIRECT, 64 MiB at 259 MB/s; its GPT and the APFS container read, no I/O error; nothing written (en3r0, 2026-12-01)
-storage_write = "untested" # same ANS and asp driver as the J72; not yet run on this board
+storage_write = "working" # the installer (ibss route) wrote a boot (1 GiB) and a root (9.1 GB, 3.1 GB used) partition into free space on asp0n1, and Omarchy A 0.4.6 then ran from asp0n1p3 for 12 minutes (df, SSH, clean poweroff); GPT and the new partitions read back correct; nothing else was checked, so no claim on long runs or power loss (en3r0, 2026-12-02)
 wifi = "missing" # the radio is described (EHCI1 port 1, ADT usb-ehci1/wlan) and the transport starts it, but iOS 12.5.8 ships no villarda TRX/NVRAM (only the kext names villardA/B/C), so there is no firmware recipe
 bluetooth_input = "untested" # same UART1 BCM4324B5 node as the J85 (s5l8960x-mini2), where a keyboard and A2DP headphones work; not run on a J85M; the Patchram recipe is not added yet (its BlueTool comes from the TouchID IPSW, whose output hash is not checked), so hci_bcm runs the ROM firmware
 bluetooth_audio = "untested" # same UART1 BCM4324B5 node as the J85 (s5l8960x-mini2), where a keyboard and A2DP headphones work; not run on a J85M; the Patchram recipe is not added yet (its BlueTool comes from the TouchID IPSW, whose output hash is not checked), so hci_bcm runs the ROM firmware
