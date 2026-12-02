@@ -16,6 +16,13 @@ is missing or empty.
 - [Removing iOS](docs/remove-ios.md): on a device too small to keep iOS next
   to Linux, delete iOS's partitions from a RAM session and install Linux on
   the whole disk. The hardware-check RAM system carries `sfdisk` again for it.
+- Every 32-bit iPhone and iPad (A5, A5X, A6, A6X) starts the same way as the
+  64-bit ones: from DFU mode a Pico entered, or from kDFU, through Apple's
+  patched iBSS and iBEC into m1n1, which starts Linux. The iPad 3, iPad 4,
+  iPhone 4s, iPhone 5 and 5c and the remaining iPad 2 and iPad mini models
+  get this route too, and the m1n1 it starts now boots the iPhone 5. An
+  iPhone 5 has booted Linux this way; the A5, A5X and A6X boards have not
+  run it yet. Cascadia's loader stays as the A5 fallback (`--boot autogo`).
 
 ## [0.3.20] - 2026-12-02
 

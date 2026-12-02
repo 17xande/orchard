@@ -89,7 +89,9 @@ disabled. See [the alignment check](../../docs/bring-up/p105-alignment.md).
   partition belongs to the iOS resize step, which does not exist yet. There
   is no boot partition: starting the installed system later needs the
   Cascadia bundle the install leaves on the host, placed for iOS's boot
-  chain. Starting any payload needs `orchard-launcher` (recovery-autogo).
+  chain. orchard starts a payload by the `ibss` route into the 32-bit m1n1
+  (`ibss-m1n1`), which has not run on a P105 yet; `--boot autogo` starts it
+  with Cascadia's loader (recovery-autogo).
 - USB: the cold-handoff topic (#90) awaits a device boot of its exact
   revision, and the iPad 3 (J1) a regression boot of the shared PHY code;
   see [USB handoff](../../docs/bring-up/p105-usb-handoff.md).
