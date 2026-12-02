@@ -14,7 +14,392 @@
         "zip": "Firmware/all_flash/DeviceTree.j99aap.im4p"
       },
       "sha256": "1c284d10098a2b76236275cdc09858b6bb7e621f16c037b66dfc995a933c456c"
+    },
+    "s-C2_whitezinb.trx": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/whitezinb.trx"
+      },
+      "device": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/whitezinb.trx",
+      "sha256": "fb1c8d1d73c6742226bd12a19d09630190f4cac053792a6bae96aab6bc1e59f8"
+    },
+    "s-C2_whitezinb.clmb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/whitezinb.clmb"
+      },
+      "device": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/whitezinb.clmb",
+      "sha256": "d12da8c62f8f503cd4f59af27020b76c3ba55bebdd656a41898955b479eeb7da"
+    },
+    "s-C2_whitezinb.txcb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/whitezinb.txcb"
+      },
+      "device": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/whitezinb.txcb",
+      "sha256": "abe869fefb0544f1b787c91a0869d68266e1b7b0ec73bc30b46ff77780093bf2"
+    },
+    "s-C2_P-whitezinb_M-STEL_V-m__m-4.0.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/P-whitezinb_M-STEL_V-m__m-4.0.txt"
+      },
+      "device": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/P-whitezinb_M-STEL_V-m__m-4.0.txt",
+      "sha256": "f534041dbbb726022004f62289748319c2857f4616f891d934aacc624c485ff0"
+    },
+    "s-C2_P-whitezinb_M-STEL_V-m__m-4.1.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/P-whitezinb_M-STEL_V-m__m-4.1.txt"
+      },
+      "device": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/P-whitezinb_M-STEL_V-m__m-4.1.txt",
+      "sha256": "f534041dbbb726022004f62289748319c2857f4616f891d934aacc624c485ff0"
+    },
+    "s-C2_P-whitezinb_M-STEL_V-m__m-4.13.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/P-whitezinb_M-STEL_V-m__m-4.13.txt"
+      },
+      "device": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/P-whitezinb_M-STEL_V-m__m-4.13.txt",
+      "sha256": "f534041dbbb726022004f62289748319c2857f4616f891d934aacc624c485ff0"
+    },
+    "s-C2_P-whitezinb_M-STEL_V-m__m-4.2.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/P-whitezinb_M-STEL_V-m__m-4.2.txt"
+      },
+      "device": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/P-whitezinb_M-STEL_V-m__m-4.2.txt",
+      "sha256": "f534041dbbb726022004f62289748319c2857f4616f891d934aacc624c485ff0"
+    },
+    "s-C2_P-whitezinb_M-STEL_V-m__m-4.3.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/P-whitezinb_M-STEL_V-m__m-4.3.txt"
+      },
+      "device": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/P-whitezinb_M-STEL_V-m__m-4.3.txt",
+      "sha256": "f534041dbbb726022004f62289748319c2857f4616f891d934aacc624c485ff0"
+    },
+    "s-C2_P-whitezinb_M-STEL_V-m__m-4.6.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/P-whitezinb_M-STEL_V-m__m-4.6.txt"
+      },
+      "device": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/P-whitezinb_M-STEL_V-m__m-4.6.txt",
+      "sha256": "f534041dbbb726022004f62289748319c2857f4616f891d934aacc624c485ff0"
+    },
+    "s-C2_P-whitezinb_M-STEL_V-m__m-4.7.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/P-whitezinb_M-STEL_V-m__m-4.7.txt"
+      },
+      "device": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/P-whitezinb_M-STEL_V-m__m-4.7.txt",
+      "sha256": "f534041dbbb726022004f62289748319c2857f4616f891d934aacc624c485ff0"
+    },
+    "s-C2_P-whitezinb_M-STEL_V-m__m-4.9.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/P-whitezinb_M-STEL_V-m__m-4.9.txt"
+      },
+      "device": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/P-whitezinb_M-STEL_V-m__m-4.9.txt",
+      "sha256": "f534041dbbb726022004f62289748319c2857f4616f891d934aacc624c485ff0"
+    },
+    "s-C2_P-whitezinb_M-STEL_V-u__m-3.0.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/P-whitezinb_M-STEL_V-u__m-3.0.txt"
+      },
+      "device": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/P-whitezinb_M-STEL_V-u__m-3.0.txt",
+      "sha256": "f1cf7d513015cf2c8506987ad89edb41f745e4ce36273ad051db8443b2377691"
+    },
+    "s-C2_P-whitezinb_M-STEL_V-u__m-3.1.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/P-whitezinb_M-STEL_V-u__m-3.1.txt"
+      },
+      "device": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/P-whitezinb_M-STEL_V-u__m-3.1.txt",
+      "sha256": "f1cf7d513015cf2c8506987ad89edb41f745e4ce36273ad051db8443b2377691"
+    },
+    "s-C2_P-whitezinb_M-STEL_V-u__m-3.4.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/P-whitezinb_M-STEL_V-u__m-3.4.txt"
+      },
+      "device": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/P-whitezinb_M-STEL_V-u__m-3.4.txt",
+      "sha256": "f1cf7d513015cf2c8506987ad89edb41f745e4ce36273ad051db8443b2377691"
+    },
+    "s-C2_P-whitezinb_M-STEL_V-u__m-3.5.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/P-whitezinb_M-STEL_V-u__m-3.5.txt"
+      },
+      "device": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/P-whitezinb_M-STEL_V-u__m-3.5.txt",
+      "sha256": "f1cf7d513015cf2c8506987ad89edb41f745e4ce36273ad051db8443b2377691"
+    },
+    "s-C2_P-whitezinb_M-STEL_V-u__m-3.9.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/P-whitezinb_M-STEL_V-u__m-3.9.txt"
+      },
+      "device": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C2/P-whitezinb_M-STEL_V-u__m-3.9.txt",
+      "sha256": "f1cf7d513015cf2c8506987ad89edb41f745e4ce36273ad051db8443b2377691"
+    },
+    "s-C5_whitezinb.trx": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C5/whitezinb.trx"
+      },
+      "device": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C5/whitezinb.trx",
+      "sha256": "7c87c5cb6f70bfc89b82a00c6ca7027552014514a778f930a3e8681b994117d9"
+    },
+    "s-C5_whitezinb.clmb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C5/whitezinb.clmb"
+      },
+      "device": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C5/whitezinb.clmb",
+      "sha256": "6f3493d5495e3714ba9477df6791b725ca867e2db5879434f586f283744d0a0f"
+    },
+    "s-C5_whitezinb.txcb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C5/whitezinb.txcb"
+      },
+      "device": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C5/whitezinb.txcb",
+      "sha256": "b563f10a30d749f7df5b22e35370003e2499abf930fd7e2f47bfd8722b1b8625"
+    },
+    "s-C5_P-whitezinb_M-STEL_V-m__m-4.15.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C5/P-whitezinb_M-STEL_V-m__m-4.15.txt"
+      },
+      "device": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C5/P-whitezinb_M-STEL_V-m__m-4.15.txt",
+      "sha256": "459310b45ea98ca070a2b18451c34ab830cc5109ec994586d89f9f35fb46d4d6"
+    },
+    "s-C5_P-whitezinb_M-STEL_V-u__m-3.11.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C5/P-whitezinb_M-STEL_V-u__m-3.11.txt"
+      },
+      "device": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4350__s-C5/P-whitezinb_M-STEL_V-u__m-3.11.txt",
+      "sha256": "9b4354f8c2635ffb3b7c892c966adfea154ce7b401cf9df9e10517df99d33e4f"
+    },
+    "BlueTool": {
+      "ipsw": {
+        "rootfs": "usr/sbin/BlueTool"
+      },
+      "device": "/usr/sbin/BlueTool",
+      "sha256": "5eec00a4a2a710688bc5ee453c1f3c875966374258b3d455f4347a7458cbff90"
     }
   },
-  "outputs": []
+  "outputs": [
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4350c2-pcie.apple,whitezinb.bin",
+      "sha256": "fb1c8d1d73c6742226bd12a19d09630190f4cac053792a6bae96aab6bc1e59f8",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "s-C2_whitezinb.trx"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4350c2-pcie.apple,whitezinb.clm_blob",
+      "sha256": "d12da8c62f8f503cd4f59af27020b76c3ba55bebdd656a41898955b479eeb7da",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "s-C2_whitezinb.clmb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4350c2-pcie.apple,whitezinb.txcap_blob",
+      "sha256": "abe869fefb0544f1b787c91a0869d68266e1b7b0ec73bc30b46ff77780093bf2",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "s-C2_whitezinb.txcb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4350c2-pcie.apple,whitezinb-STEL-m-4.0.txt",
+      "sha256": "f534041dbbb726022004f62289748319c2857f4616f891d934aacc624c485ff0",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "s-C2_P-whitezinb_M-STEL_V-m__m-4.0.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4350c2-pcie.apple,whitezinb-STEL-m-4.1.txt",
+      "sha256": "f534041dbbb726022004f62289748319c2857f4616f891d934aacc624c485ff0",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "s-C2_P-whitezinb_M-STEL_V-m__m-4.1.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4350c2-pcie.apple,whitezinb-STEL-m-4.13.txt",
+      "sha256": "f534041dbbb726022004f62289748319c2857f4616f891d934aacc624c485ff0",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "s-C2_P-whitezinb_M-STEL_V-m__m-4.13.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4350c2-pcie.apple,whitezinb-STEL-m-4.2.txt",
+      "sha256": "f534041dbbb726022004f62289748319c2857f4616f891d934aacc624c485ff0",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "s-C2_P-whitezinb_M-STEL_V-m__m-4.2.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4350c2-pcie.apple,whitezinb-STEL-m-4.3.txt",
+      "sha256": "f534041dbbb726022004f62289748319c2857f4616f891d934aacc624c485ff0",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "s-C2_P-whitezinb_M-STEL_V-m__m-4.3.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4350c2-pcie.apple,whitezinb-STEL-m-4.6.txt",
+      "sha256": "f534041dbbb726022004f62289748319c2857f4616f891d934aacc624c485ff0",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "s-C2_P-whitezinb_M-STEL_V-m__m-4.6.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4350c2-pcie.apple,whitezinb-STEL-m-4.7.txt",
+      "sha256": "f534041dbbb726022004f62289748319c2857f4616f891d934aacc624c485ff0",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "s-C2_P-whitezinb_M-STEL_V-m__m-4.7.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4350c2-pcie.apple,whitezinb-STEL-m-4.9.txt",
+      "sha256": "f534041dbbb726022004f62289748319c2857f4616f891d934aacc624c485ff0",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "s-C2_P-whitezinb_M-STEL_V-m__m-4.9.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4350c2-pcie.apple,whitezinb-STEL-u-3.0.txt",
+      "sha256": "f1cf7d513015cf2c8506987ad89edb41f745e4ce36273ad051db8443b2377691",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "s-C2_P-whitezinb_M-STEL_V-u__m-3.0.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4350c2-pcie.apple,whitezinb-STEL-u-3.1.txt",
+      "sha256": "f1cf7d513015cf2c8506987ad89edb41f745e4ce36273ad051db8443b2377691",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "s-C2_P-whitezinb_M-STEL_V-u__m-3.1.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4350c2-pcie.apple,whitezinb-STEL-u-3.4.txt",
+      "sha256": "f1cf7d513015cf2c8506987ad89edb41f745e4ce36273ad051db8443b2377691",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "s-C2_P-whitezinb_M-STEL_V-u__m-3.4.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4350c2-pcie.apple,whitezinb-STEL-u-3.5.txt",
+      "sha256": "f1cf7d513015cf2c8506987ad89edb41f745e4ce36273ad051db8443b2377691",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "s-C2_P-whitezinb_M-STEL_V-u__m-3.5.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4350c2-pcie.apple,whitezinb-STEL-u-3.9.txt",
+      "sha256": "f1cf7d513015cf2c8506987ad89edb41f745e4ce36273ad051db8443b2377691",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "s-C2_P-whitezinb_M-STEL_V-u__m-3.9.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4350-pcie.apple,whitezinb.bin",
+      "sha256": "7c87c5cb6f70bfc89b82a00c6ca7027552014514a778f930a3e8681b994117d9",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "s-C5_whitezinb.trx"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4350-pcie.apple,whitezinb.clm_blob",
+      "sha256": "6f3493d5495e3714ba9477df6791b725ca867e2db5879434f586f283744d0a0f",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "s-C5_whitezinb.clmb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4350-pcie.apple,whitezinb.txcap_blob",
+      "sha256": "b563f10a30d749f7df5b22e35370003e2499abf930fd7e2f47bfd8722b1b8625",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "s-C5_whitezinb.txcb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4350-pcie.apple,whitezinb-STEL-m-4.15.txt",
+      "sha256": "459310b45ea98ca070a2b18451c34ab830cc5109ec994586d89f9f35fb46d4d6",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "s-C5_P-whitezinb_M-STEL_V-m__m-4.15.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4350-pcie.apple,whitezinb-STEL-u-3.11.txt",
+      "sha256": "9b4354f8c2635ffb3b7c892c966adfea154ce7b401cf9df9e10517df99d33e4f",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "s-C5_P-whitezinb_M-STEL_V-u__m-3.11.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/BCM.apple,j99a-MUR.hcd",
+      "sha256": "c2dd6568a90fb413c42565ea38907a1d6f36014bd19652dd25fa3e332f048faf",
+      "steps": [
+        {
+          "step": "bluetool-hcd@1",
+          "input": "BlueTool"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/BCM.apple,j99a-USI.hcd",
+      "sha256": "3c3ef147a2c1a5bc1b6038ffc70476b161afb072063ba19a77e96c0b3f6e47b1",
+      "steps": [
+        {
+          "step": "bluetool-hcd@1",
+          "input": "BlueTool"
+        }
+      ]
+    }
+  ]
 }

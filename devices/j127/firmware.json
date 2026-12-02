@@ -14,7 +14,154 @@
         "zip": "Firmware/all_flash/DeviceTree.j127ap.im4p"
       },
       "sha256": "81ae7b8845fe5a4d43c86a7c963da1e67304d4c68e98c118eb21931b77cdddd6"
+    },
+    "simbaa.trx": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4355__s-B3/simbaa.trx"
+      },
+      "device": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4355__s-B3/simbaa.trx",
+      "sha256": "cdfbd5f3a3c6b496dee15819b193524cf1e3aadc2b15ddb0273de6e595334536"
+    },
+    "simbaa.clmb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4355__s-B3/simbaa.clmb"
+      },
+      "device": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4355__s-B3/simbaa.clmb",
+      "sha256": "0778890c333fd8eab8bda00748e7bd37f8591c90f62aa013f704abb387199089"
+    },
+    "simbaa.txcb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4355__s-B3/simbaa.txcb"
+      },
+      "device": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4355__s-B3/simbaa.txcb",
+      "sha256": "be701e7a2bd00a0c3618fb5ebd60f59c65c0d0975e8b8fa2202cba54b37136b8"
+    },
+    "P-simbaa_M-SBLC_V-m__m-6.4.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4355__s-B3/P-simbaa_M-SBLC_V-m__m-6.4.txt"
+      },
+      "device": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4355__s-B3/P-simbaa_M-SBLC_V-m__m-6.4.txt",
+      "sha256": "c56ece671fb7bd6762ca2475cdfec9cbfd0bb496035f25e9ea24f58dc2aae87a"
+    },
+    "P-simbaa_M-SBLC_V-m__m-6.5.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4355__s-B3/P-simbaa_M-SBLC_V-m__m-6.5.txt"
+      },
+      "device": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4355__s-B3/P-simbaa_M-SBLC_V-m__m-6.5.txt",
+      "sha256": "c56ece671fb7bd6762ca2475cdfec9cbfd0bb496035f25e9ea24f58dc2aae87a"
+    },
+    "P-simbaa_M-SBLC_V-u__m-6.4.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4355__s-B3/P-simbaa_M-SBLC_V-u__m-6.4.txt"
+      },
+      "device": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4355__s-B3/P-simbaa_M-SBLC_V-u__m-6.4.txt",
+      "sha256": "9a651ce60dd392a599f95f0249edca88dccdc2141be0fe3a943ab25b50099ebb"
+    },
+    "P-simbaa_M-SBLC_V-u__m-6.5.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4355__s-B3/P-simbaa_M-SBLC_V-u__m-6.5.txt"
+      },
+      "device": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4355__s-B3/P-simbaa_M-SBLC_V-u__m-6.5.txt",
+      "sha256": "9a651ce60dd392a599f95f0249edca88dccdc2141be0fe3a943ab25b50099ebb"
+    },
+    "BlueTool": {
+      "ipsw": {
+        "rootfs": "usr/sbin/BlueTool"
+      },
+      "device": "/usr/sbin/BlueTool",
+      "sha256": "5eec00a4a2a710688bc5ee453c1f3c875966374258b3d455f4347a7458cbff90"
     }
   },
-  "outputs": []
+  "outputs": [
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4355-pcie.apple,simbaa.bin",
+      "sha256": "cdfbd5f3a3c6b496dee15819b193524cf1e3aadc2b15ddb0273de6e595334536",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "simbaa.trx"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4355-pcie.apple,simbaa.clm_blob",
+      "sha256": "0778890c333fd8eab8bda00748e7bd37f8591c90f62aa013f704abb387199089",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "simbaa.clmb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4355-pcie.apple,simbaa.txcap_blob",
+      "sha256": "be701e7a2bd00a0c3618fb5ebd60f59c65c0d0975e8b8fa2202cba54b37136b8",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "simbaa.txcb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4355-pcie.apple,simbaa-SBLC-m-6.4.txt",
+      "sha256": "c56ece671fb7bd6762ca2475cdfec9cbfd0bb496035f25e9ea24f58dc2aae87a",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-simbaa_M-SBLC_V-m__m-6.4.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4355-pcie.apple,simbaa-SBLC-m-6.5.txt",
+      "sha256": "c56ece671fb7bd6762ca2475cdfec9cbfd0bb496035f25e9ea24f58dc2aae87a",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-simbaa_M-SBLC_V-m__m-6.5.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4355-pcie.apple,simbaa-SBLC-u-6.4.txt",
+      "sha256": "9a651ce60dd392a599f95f0249edca88dccdc2141be0fe3a943ab25b50099ebb",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-simbaa_M-SBLC_V-u__m-6.4.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4355-pcie.apple,simbaa-SBLC-u-6.5.txt",
+      "sha256": "9a651ce60dd392a599f95f0249edca88dccdc2141be0fe3a943ab25b50099ebb",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-simbaa_M-SBLC_V-u__m-6.5.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/BCM.apple,j127-MUR.hcd",
+      "sha256": "af78aac9ce477aa1075e7d8bced9461d8d768d8c6d36d644768cddff5907f2f1",
+      "steps": [
+        {
+          "step": "bluetool-hcd@1",
+          "input": "BlueTool"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/BCM.apple,j127-USI.hcd",
+      "sha256": "cce7cb52583d7bf3bbd3cbb22fc0500cda06394f529f0117dbbd79b731d745de",
+      "steps": [
+        {
+          "step": "bluetool-hcd@1",
+          "input": "BlueTool"
+        }
+      ]
+    }
+  ]
 }
