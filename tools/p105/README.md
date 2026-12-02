@@ -1,7 +1,10 @@
 # Capturing P105 flash
 
-A P105 device build stages the optional `p105_capture.ko` module in
-`lib/modules/<release>/extra/`. It has no device alias and must be loaded
+The `p105_capture` module is part of the kernel
+([OrchardLinux/linux](https://github.com/OrchardLinux/linux),
+`drivers/mtd/devices/p105_capture.c`, `CONFIG_MTD_APPLE_H2FMI_P105_CAPTURE`).
+The `apple-armv7` kernel builds it as a module, so a P105 build carries it in
+`lib/modules/<release>/kernel/drivers/mtd/devices/`. It has no device alias and must be loaded
 explicitly on a running matching kernel. It reads through the bound H2FMI
 provider on the 16 GB and 64 GB P105 packages and rejects other geometries.
 Each open of `/dev/p105-capture` starts a new scan.
