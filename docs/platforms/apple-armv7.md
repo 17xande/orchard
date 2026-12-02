@@ -92,12 +92,15 @@ boards have not run it yet. The Pico entry has not run with m1n1 yet.
 - **Scattered partitions.** iOS can spread a partition over several separate
   runs of flash. The kernel registers those partitions too, with their
   PARTUUID, so `root=PARTUUID=` works as on every board, with no workaround
-  in the initrd (OrchardLinux/linux#89, open).
+  in the initrd (OrchardLinux/linux#89). They sit on a second, read-only
+  disk, `applesftlNlwvm`, as `applesftlNlwvmP`. This has not been booted on
+  a device yet.
 - **Writable today:** the 64 GB iPad mini 1. Writes, garbage collection and
   later iOS boots were all checked on it
   ([qualification](../bring-up/p105-sftl-device-qualification.md)). The 16 GB
   iPad mini 1 is read-only, because SFTL does not model its writer yet. Its
-  reader is fixed for iOS 9's records (OrchardLinux/linux#87, merged).
+  reader accepts iOS 9's records, so it no longer refuses the disk after iOS
+  has written to it (OrchardLinux/linux#87; 6 of 6 cold boots read it).
   `devices/<board>/device.toml` (`storage_read`, `storage_write`) has the
   state of each board.
 
@@ -105,9 +108,8 @@ boards have not run it yet. The Pico entry has not run with m1n1 yet.
 
 The design: m1n1 can start the hardware watchdog and hand it, still running,
 to Linux. Linux keeps it armed (60 s; `apple_wdt_timeout=` changes it) and
-pets it until systemd takes over `/dev/watchdog`. This is turned on by chip
-family once that family's kernel takes the watchdog over: A6 and A6X first,
-A5 later. As a result:
+pets it until systemd takes over `/dev/watchdog`. The kernel does this on
+every 32-bit board (A5, A5X, A6, A6X; OrchardLinux/linux#88). As a result:
 
 - **A hang restarts the device** on its own within the timeout, with no
   button pressed.
@@ -115,9 +117,9 @@ A5 later. As a result:
   so power off and halt restart through the watchdog.
 
 **Works today:** on the iPhone 5 (OrchardLinux/m1n1#17). Linux took over the
-handed-off watchdog, armed for 60 s and petted by the kernel. The kernel side
-for every 32-bit board is OrchardLinux/linux#88 (open). m1n1's watchdog
-options are off by default.
+handed-off watchdog, armed for 60 s and petted by the kernel. The other
+boards have the same kernel but have not run it yet. m1n1's watchdog options
+are off by default.
 
 ## Cascadia's autogo route: a fallback only
 
@@ -144,7 +146,7 @@ Only what the data and the linked PRs record:
 | iPad 3 (`j1`) | A5X | kDFU (kloader from iOS 9.3.5), then Cascadia's staging loader | – | Linux from RAM with Cascadia's kit (`devices/j1/README.md`). No flash access. The m1n1 route has not run. |
 | iPad 2 (`k93`) | A5 | – | – | Boot data only (`boot.json`, autogo addresses). |
 | iPhone 5 (`n42`) | A6 | kDFU, then patched iBSS and iBEC into m1n1 | brkosebay | Linux from RAM through m1n1, and the watchdog handed over (OrchardLinux/m1n1#17). Board data is in orchard#395. |
-| iPad 4 (`p103`) | A6X | – | – | Identity and boot data. Kernel groundwork in OrchardLinux/linux#80, not run yet. |
+| iPad 4 (`p103`) | A6X | – | – | Identity and boot data. The kernel has the A6X's core (second-core timer, watchdog; OrchardLinux/linux#88); its device trees are in OrchardLinux/linux#80. Not run yet. |
 
 Supported status and every feature of each board are in its
 `devices/<board>/device.toml` and in the [compatibility

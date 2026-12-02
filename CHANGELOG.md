@@ -24,6 +24,20 @@ is missing or empty.
   iPhone 5 has booted Linux this way; the A5, A5X and A6X boards have not
   run it yet. Cascadia's loader stays as the A5 fallback (`--boot autogo`).
 
+### Devices
+
+- Every 32-bit iPhone and iPad (A5, A5X, A6, A6X): a hung system restarts
+  the device on its own within 60 s, and power off restarts into iOS
+  instead of sitting there. Linux takes over the watchdog m1n1 hands it.
+  A Linux partition that iOS scattered over the flash now gets its PARTUUID
+  (on a read-only disk), so the root is found the usual way. Booted with
+  the watchdog on the iPhone 5 only so far.
+- iPhone 5: the kernel Orchard builds runs both CPU cores, USB serial and
+  network, and restart.
+- iPad mini 1 (16 GB): Linux no longer refuses the flash after iOS has
+  written to it (6 of 6 cold boots read it). Its images carry the raw flash
+  capture module (`p105_capture`) again, now built from the kernel.
+
 ## [0.3.20] - 2026-12-02
 
 ### Devices
