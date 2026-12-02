@@ -55,6 +55,6 @@ usb_serial = "working"
 usb_network = "working"
 usb_host = "missing"
 audio_output = "working" # both speakers, as on iOS: left the bottom loudspeaker (CS35L27 run by the AOP), right the earpiece (CS35L27), through the CS42L75 codec with its speaker protection firmware from the IPSW (2026-12-03)
-audio_input = "missing"
+audio_input = "working" # the main microphone through the CS42L75 codec, as iOS records (2026-12-03); the other three microphones not yet
 camera = "missing"
 video_decode_hevc = "missing"
