@@ -26,6 +26,15 @@ is missing or empty.
 
 ### Devices
 
+- iPhone XS, XS Max: the touchscreen, on the iPhone X's touch driver.
+- iPad 8: the speakers, on the A12 speaker card. Neither has run on these
+  devices yet.
+- iPhone XS, XS Max and XS Max (China): Wi-Fi and Bluetooth, with their
+  firmware from iOS 17.7, and the light sensor. Not tried on these phones yet.
+- Every 32-bit iPhone and iPad shows its screen through simpledrm, as the
+  64-bit ones do. The iPad 3 and iPad 4 come up upright in portrait, console
+  and desktop alike; the iPad 2 keeps its landscape screen. The boot console
+  still shows on every board.
 - iPhone XR: both speakers play, as on iOS: the left channel from the bottom
   loudspeaker, the right from the earpiece. The audio codec's speaker
   protection firmware comes from the IPSW with the rest of the XR's
@@ -34,6 +43,12 @@ is missing or empty.
   "Microphone" input: mono is the main microphone at the bottom, stereo
   adds the rear one, and four channels add the front one and the one by
   the loudspeaker.
+- A11 iPhones: the always-on processor and Bluetooth start on every
+  iPhone 8, 8 Plus and X. On the iPhone X, Bluetooth headphones play,
+  the screen turns with the phone, and the accelerometer, gyroscope,
+  compass and barometer work. Orchard installs each phone's AOP and
+  Bluetooth firmware; it needs the kernel change in OrchardLinux/linux
+  that shares the AOP and Bluetooth across the A11 iPhones.
 - iPad mini 2 (Wi-Fi): the gyroscope works. Its readings are already in the
   accelerometer's frame, so it needs no matrix of its own. The accelerometer
   readings match the expected orientations in a minimal RAM boot; the screen

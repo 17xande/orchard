@@ -40,7 +40,7 @@ status = "supported"
 # GCC 11.4 and the J1 kit's config plus the J2A tree, but orchard's own clang build
 # has not booted on a J2A yet.
 [features]
-display = "working" # 2026-12-03: iBoot's scanout, portrait (simplefb with fbcon rotated; simpledrm with rotation = <90>).
+display = "working" # 2026-12-03: iBoot's scanout, portrait (simpledrm with rotation = <90>; earlier simplefb with fbcon rotated).
 screen_off = "missing"
 backlight = "untested" # PMU WLED on at 1669/2047.
 gpu_desktop = "missing"
