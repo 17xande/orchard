@@ -11,6 +11,11 @@ is missing or empty.
 
 ## Unreleased
 
+### Devices
+
+- iPad mini 2 (Wi-Fi): the accelerometer works. The installed desktop turns
+  the screen with the iPad.
+
 ## [0.3.22] - 2026-12-03
 
 ### Devices
