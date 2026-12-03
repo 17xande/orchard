@@ -11,6 +11,8 @@ is missing or empty.
 
 ## Unreleased
 
+## [0.3.21] - 2026-12-03
+
 ### Install & launch
 
 - [Removing iOS](docs/remove-ios.md): on a device too small to keep iOS next
