@@ -11,6 +11,12 @@ is missing or empty.
 
 ## Unreleased
 
+## [0.3.22] - 2026-12-03
+
+### Devices
+
+- iPhone XR: the desktop runs on the GPU, and the GPU keeps working after the iPhone wakes from sleep.
+
 ## [0.3.21] - 2026-12-03
 
 ### Install & launch
