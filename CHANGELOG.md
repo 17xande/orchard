@@ -37,6 +37,9 @@ is missing or empty.
 - iPad mini 3 (Wi-Fi): the accelerometer works, and the screen turns with
   the iPad. Its motion coprocessor now gets the 32 kHz clock it needs to
   start (en3r0).
+- iPhone 8 and 8 Plus: the touchscreen works on every unit. They come with
+  different touch controller variants, and each now gets the firmware for
+  its own (MasadaIV).
 - iPhone XS, XS Max: the touchscreen, on the iPhone X's touch driver.
 - iPad 8: the speakers, on the A12 speaker card. Neither has run on these
   devices yet.
