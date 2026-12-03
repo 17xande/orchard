@@ -24,7 +24,7 @@ platform = "apple-16k" # kernel/series/apple-16k, kernel/configs/apple-16k
 dtb = "t8015-d221"     # arch/arm64/boot/dts/apple/<dtb>.dtb
 
 [firmware]
-recipe = "firmware.json" # Relative to this device.toml; public recipe, not firmware bytes. Includes the AOP firmware and the PMP firmware (AppleT8015PMPFirmware in the kernelcache).
+recipe = "firmware.json" # Relative to this device.toml; public recipe, not firmware bytes. Includes the AOP firmware, the PMP firmware (AppleT8015PMPFirmware in the kernelcache) and the GPU firmware (AGXFirmwareKextG10PRTBuddy in the kernelcache).
 
 [support]
 status = "supported"

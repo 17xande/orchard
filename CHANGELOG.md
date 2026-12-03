@@ -11,6 +11,12 @@ is missing or empty.
 
 ## Unreleased
 
+### Devices
+
+- iPhone 8, 8 Plus and X: the GPU firmware (`apple/gfx-t8015.bin`) is
+  installed from the iPhone's own IPSW, ready for the A11 GPU driver
+  (linux#119).
+
 ## [0.3.22] - 2026-12-03
 
 ### Devices
