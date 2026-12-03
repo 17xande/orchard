@@ -102,6 +102,7 @@ recipe. Where a new device's firmware usually is:
 | Video encoder (A10) | AppleAVE2 in iOS 14's kernelcache (`ave2-firmware-from-kernelcache@1`). iOS 15 ships a later build in `Firmware/ave/`, which the driver doesn't speak |
 | SmartIO, video decoder | the kernelcache (`smartio-from-kernelcache@1`, `im4p-payload@1`) |
 | Camera ISP (A10) | `System/Library/PrivateFrameworks/H9ISPServices.framework/adc-<name>.bin.gz` (`gunzip@1`), `hephaestus` on the iPhone 7 |
+| Camera ISP (A9) | `System/Library/PrivateFrameworks/H6ISPServices.framework/adc-<name>.bin.gz` (`gunzip@1`), `poseidon` on the iPhone 6s (version 13.42.00, "h8isp") |
 
 Then:
 
