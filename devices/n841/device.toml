@@ -33,7 +33,7 @@ tested_by = ["henrikklee"]
 display = "working" # Boot loader's framebuffer (simpledrm), 828x1792
 screen_off = "working" # omarchy-powerd darkens the DWI backlight; over sleep the panel is switched off as on iOS
 backlight = "working" # DWI backlight, 2047 levels (confirmed 2026-11-28)
-gpu_desktop = "missing"
+gpu_desktop = "working" # desktop on the A12 GPU (labwc on gles2, Qt Quick on asahi): 15+ min with YouTube and sound, no GPU error (2026-12-03; Omarchy A main 5f45a78, Mesa main f61699f = v27.0.0.5, kernel linux main with #115, m1n1 2a5fe33e). After a system sleep the first GPU job hangs and the desktop freezes until a reboot; fix in linux#117
 touch = "working" # apple_hidspi_ts on its interrupt (AOP GPIO 19, group 6), every read acknowledged
 buttons = "working" # power and volume keys through the SMC; power wakes from sleep
 accelerometer = "working" # on the AOP; reads gravity with the measured mount matrix (2026-12-01)
