@@ -19,8 +19,10 @@ import tempfile
 
 
 def function(source, name):
-    start = source.rfind('\nstatic ', 0, source.index(name + '(')) + 1
-    brace = source.index('{', source.index(name + '('))
+    # The definition, not a comment that names the function.
+    at = re.search(r'^static [^;{}()]*\b' + name + r'\(', source, re.M)
+    start = at.start()
+    brace = source.index('{', at.end())
     depth, end = 1, brace + 1
     while depth:
         depth += (source[end] == '{') - (source[end] == '}')
@@ -74,6 +76,7 @@ struct regulator { unsigned references; int enable_error; };
 struct mutex { int held; };
 struct clk { unsigned long rate; int enabled; int fail; };
 struct phy { void *data; };
+struct clk_bulk_data { const char *id; struct clk *clk; };
 struct dwc2_hsotg { void *regs; struct device *dev; };
 #define PCGCTL 0xe00
 #define PCGCTL_GATEHCLK BIT(1)
@@ -202,7 +205,7 @@ int main(void) {
     ignored_write = NULL; CHECK(s5l_usbphy_exit(&otg) == 0);
     /* Legacy compatibles: the parents for every board, firmware's tuning kept
      * while the PHY is powered, and a parent other than OTG not fatal. */
-    setup(&p, &clock, &otg, &host); p.data = NULL;
+    setup(&p, &clock, &otg, &host); p.data = &s5l8940x_usbphy_data;
     phy_regs[OPHYPWR/4] = OPHYPWR_ACTIVE; phy_regs[OPHY_UOTGTUNE1/4] = 0x1234;
     blocked_gate = &pmgr_regs[PMGR_UPERF/4];
     CHECK(s5l_hostphy_init(&host) == 0); CHECK(writes == 0);
@@ -214,14 +217,14 @@ int main(void) {
     CHECK(s5l_usbphy_power_off(&otg) == 0); CHECK(writes == legacy_writes);
     CHECK(s5l_usbphy_exit(&otg) == 0); CHECK(s5l_hostphy_exit(&host) == 0);
     /* ... and a PHY the boot loader powered down gets the values a DFU boot leaves. */
-    setup(&p, &clock, &otg, &host); p.data = NULL;
+    setup(&p, &clock, &otg, &host); p.data = &s5l8940x_usbphy_data;
     CHECK(s5l_usbphy_init(&otg) == 0);
     CHECK(phy_regs[OPHYPWR/4] == OPHYPWR_ACTIVE); CHECK(phy_regs[OPHYCLK/4] == OPHYCLK_CLKSEL_24MHZ);
     CHECK(phy_regs[OPHYUNK1/4] == 6); CHECK(phy_regs[OPHY_UOTGTUNE1/4] == OPHY_UOTGTUNE1_DEVICE);
     CHECK(phy_regs[OPHY_UOTGTUNE2/4] == OPHY_UOTGTUNE2_DEVICE); CHECK(phy_regs[OPHYUNK4/4] == OPHYUNK4_START);
     CHECK(s5l_usbphy_exit(&otg) == 0);
     /* OTG's own gate stays fatal. */
-    setup(&p, &clock, &otg, &host); p.data = NULL; blocked_gate = &pmgr_regs[PMGR_USB_OTG/4];
+    setup(&p, &clock, &otg, &host); p.data = &s5l8940x_usbphy_data; blocked_gate = &pmgr_regs[PMGR_USB_OTG/4];
     CHECK(s5l_usbphy_init(&otg) == -ETIMEDOUT); CHECK(p.init_users == 0);
     for (unsigned fault = 0; fault < 6; fault++) {
         setup(&p, &clock, &otg, &host);
@@ -286,7 +289,7 @@ c = args.output / 'usb-callbacks.c'
 c.write_text(prelude + '\n' + types + '\n' + callbacks + '\n' + quirks + '\n' + tests)
 binary = args.output / 'usb-callbacks'
 compile_command = shlex.split(args.cc) + ['-std=gnu11', '-Wall', '-Wextra', '-Werror',
-                   '-Wno-unused-function', '-fsanitize=address,undefined', '-g',
+                   '-Wno-unused-function', '-Wno-unused-const-variable', '-fsanitize=address,undefined', '-g',
                    str(c), '-o', str(binary)]
 subprocess.run(compile_command, check=True)
 result = subprocess.run([str(binary)], capture_output=True, text=True)
