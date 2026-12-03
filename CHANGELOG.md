@@ -11,6 +11,11 @@ is missing or empty.
 
 ## Unreleased
 
+### Devices
+
+- iPhone 7 and 7 Plus: the desktop plays through both loudspeakers and
+  records from the built-in microphone. Not tried on a phone yet.
+
 ## [0.3.22] - 2026-12-03
 
 ### Devices
