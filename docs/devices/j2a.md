@@ -30,8 +30,8 @@ Driver: this board's device tree has not been read yet (`tools/catalog/generate 
 - ❌ **Bluetooth audio**
 - ❌ **Cellular**: baseband (n90) present in the ADT, left unclaimed.
 - ✅ **Battery status**: 2026-12-04: apple-hdq-battery on UART5 reports live capacity (92%), voltage (4.031-4.055 V), current (-63 to +242 mA), temp (31.3 C) and cycle count (632).
-- 🤔 **Charging**: 2026-12-04: charged at +242 mA (status=Charging) only after raising the PMU input limit by hand (0x3e 0x02 -> 0x4a); nothing in orchard does that yet.
-- ❌ **Charging control**
+- 🤔 **Charging**: Needs linux#139 (not in orchard's kernel yet). 2026-12-04: D1974 apple-pmu-charger auto-ramped 0x3e 0x02 -> 0x47 (1000 mA), charging at +389 mA (status=Charging).
+- ❌ **Charging control**: Needs linux#139 (not in orchard's kernel yet). 2026-12-04: D1974 apple-pmu-charger verified input_current_limit 500/1000/1500 mA (0x21/0x47/0x6e) and armed=0/1 on a 64 GB unit.
 - ❌ **Suspend**
 - ❌ **Resume**
 - ✅ **USB serial**: 2026-12-04: root shell on ttyGS0 over g_serial.
@@ -39,7 +39,7 @@ Driver: this board's device tree has not been read yet (`tools/catalog/generate 
 - 🤔 **USB host**: EHCI drives the internal Wi-Fi HSIC link (2026-12-04); devices on the dock port not tried.
 - ✅ **Speakers**: 2026-12-04: I2S0 + CS42L63 (i2c0 @ 0x4a, ID 42 a6 30 rev b0), 440/880 Hz sine playback at 48 kHz.
 - ✅ **Microphone**: 2026-12-04: CS42L63 internal mic captured 880 Hz speaker tone at 39.1x SNR (mean_abs 41.1 -> 1608.5, peak 2710).
-- ❌ **Cameras**
+- ❌ **Cameras**: Needs linux#140 and firmware recipe for H4ISPFIRMWARE (not in orchard's build yet). 2026-12-04: apple-h4isp captured YUYV frames on rear 5 MP (0x5651: 720p/960p/1080p/2592x1936) and front VGA (0x7739: 640x480), zero RX/IOMMU errors.
 - ❌ **Hardware H.265 video decoding**
 
 ## Boot
