@@ -24,6 +24,8 @@ is missing or empty.
   backlight, buttons, accelerometer (auto-rotate), gyroscope, ambient light
   sensors, Wi-Fi, battery status, speakers, headphones, microphones, USB serial
   and network, hardware HEVC decoding, and s2idle suspend/resume all work (grierj).
+- iPhone 7 and 7 Plus: a sound profile for their sound card, so the desktop
+  picks the loudspeakers and the built-in microphone by default.
 
 ### Simulator
 
