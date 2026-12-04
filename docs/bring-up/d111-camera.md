@@ -34,9 +34,9 @@ on 2026-12-03; anything not measured says so.
   for `d10` and `d101` (orchard#429), and for `d111` and `d11` from their
   shared 19H422 IPSW (orchard#548).
 - **Orchard:** orchard builds the kernel commit its lock names
-  (`kernel/upstream.lock`); the cameras reach users once a take step moves
-  the lock past linux#157. The catalog's `camera = "missing"` for `d11` and
-  `d111` moves with it.
+  (`kernel/upstream.lock`), which includes linux#157 since 2026-12-05. The
+  catalog lists the cameras as working on the `d111` and untested on the
+  `d11`.
 
 ## What the board says
 

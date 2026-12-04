@@ -35,8 +35,8 @@ status = "supported"
 
 # States: working, untested, missing, none (features.toml).
 [features]
-display = "untested"
-screen_off = "untested"
+display = "working" # A10 display pipe (adbe) in place of simpledrm: page flips at vblank, gamma and colour matrix over the factory calibration (linux#160; paulscalise1, RAM boot, 2026-12-04)
+screen_off = "working" # Blanking puts the LCD to sleep with its backlight off; unblanking restores the same brightness (linux#160; RAM boot, 2026-12-04)
 backlight = "untested"
 gpu_desktop = "untested"
 touch = "untested" # Shared iPhone 7 touchscreen node; D10.mtprops profile C1F5D,2

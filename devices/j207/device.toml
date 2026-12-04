@@ -49,14 +49,14 @@ bluetooth_input = "working" # BCM4355 C0 (AngerA USI/MUR Patchram and regulatory
 bluetooth_audio = "working" # Jaybird Vista 2 paired via Control Center: A2DP stereo playback (L/R/both) and HFP microphone capture/playback verified through PipeWire (2026-12-04)
 cellular = "none" # Wi-Fi model (iPad7,3); the cellular 10.5-inch iPad Pro (J208) is a separate board
 battery = "working" # BQ27540 on UART5 HDQ reports live status, capacity, voltage, current, temperature and cycle count (2026-12-03)
-charging = "untested" # D2355 Tristar charger (apple,d2355-tristar-charger): Apple MacBook Air brick via USB-A-to-Lightning identified as DCP (max 1.5 A), ramped input_current_limit 180 -> 980 mA (battery draw -1.90 A -> -1.00 A) before VBUS guard tripped at 4736 mV on cable sag and dropped to 80 mA; Anker Zolo 50 W via same USB-A cable stayed at 80 mA; positive net charge current not yet observed (2026-12-03)
+charging = "untested" # D2355 Tristar charger: a computer port gets 500 mA and wall chargers up to 1.5 A, backing off one step on cable sag instead of dropping to 80 mA (linux#164, #175); charging at +688 to +749 mA seen on this J207 with that kernel plus linux#136's cable ID retry, which is not merged yet
 charging_control = "missing"
 suspend = "working" # 4 consecutive s2idle sleeps on Omarchy A 0.4.8 (success=4, fail=0, longest 294.7 s, boot 311f56e9-03ee-4145-b47c-a88001b9bdba, CLOCK_BOOTTIME - CLOCK_MONOTONIC = 328.4 s, s2idle_usage=10049, no systemd watchdog kills; 2026-12-03)
 resume = "working" # woke via Home (IRQ 76) and Power (IRQ 75) with display, touch, NVMe, Wi-Fi, USB serial and USB network returning after 294.7 s sleep (2026-12-03)
 usb_serial = "working" # cdc_acm (/dev/ttyACM1, orchard exec; 2026-12-03)
 usb_network = "working" # cdc_ncm (172.16.42.1, SSH verified; 2026-12-03)
 usb_host = "missing"
-audio_output = "working" # four speakers (MAX98723 on MCA2 via omarchy.j120-speaker-routing) and 3.5 mm headphones (CS42L83 on MCA4) both confirmed audibly; SW_HEADPHONE_INSERT read 0 with headphones plugged in and PipeWire defaulted to Headphones (2026-12-03)
+audio_output = "working" # four speakers (MAX98723 on MCA2 via omarchy.j120-speaker-routing) and 3.5 mm headphones (CS42L83 on MCA4) both confirmed audibly; plugging and unplugging headphones is detected and the desktop switches between speakers and headphones (linux#168 with the UCM profile of orchard#556; grierj, 2026-12-04)
 audio_input = "working" # dual PDM microphones (t8010-pdm-dmic-hifi, 48 kHz stereo) captured 880 Hz speaker tone at 525x (L) / 433x (R) SNR (2026-12-03)
 camera = "missing"
 video_decode_hevc = "working" # apple-vxd (/dev/video0, S265 -> NV12) via libva-v4l2-request: 28/28 decoded 1080p HEVC frames bit-exact against software decode, ~530 fps (60 frames in 0.113 s; 2026-12-03)

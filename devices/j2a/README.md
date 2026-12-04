@@ -144,9 +144,9 @@ How (each tried live first, then built into the image):
 ## Unmerged code
 
 - **Kernel:** [linux#162](https://github.com/OrchardLinux/linux/pull/162) (L2) and
-  [linux#163](https://github.com/OrchardLinux/linux/pull/163) (simpledrm NEON copy, landscape and flip). The buttons
-  ([59cc455a](https://github.com/Developerr86/linux/commit/59cc455a1)) are the same pins as
-  [linux#152](https://github.com/OrchardLinux/linux/pull/152). Still only in his fork: debugfs counters for the
+  [linux#163](https://github.com/OrchardLinux/linux/pull/163) (simpledrm NEON copy, landscape and flip). His buttons
+  ([59cc455a](https://github.com/Developerr86/linux/commit/59cc455a1)) are in orchard's kernel as
+  [linux#152](https://github.com/OrchardLinux/linux/pull/152), the same pins. Still only in his fork: debugfs counters for the
   copy, touch and the SFTL ([ccf9eeb2](https://github.com/Developerr86/linux/commit/ccf9eeb2b),
   [75f5d946](https://github.com/Developerr86/linux/commit/75f5d9468),
   [96aa8bee](https://github.com/Developerr86/linux/commit/96aa8bee4)), and an `apple-sgx` upright presentation that
@@ -169,4 +169,5 @@ The iPad 3 is usable for light work now. Still to do:
 - **Writing the flash:** the NAND driver and SFTL only read; the root is written from iOS and runs read-only under a
   RAM overlay, so nothing persists across boots. A writer for 8 KiB pages is proposed in linux#167 (not merged).
 - **Performance and battery:** Firefox is still slow (software WebRender, about 40 s of CPU to start); GPU idle power,
-  the SoC's die sensor, the USB charge grant, suspend.
+  the SoC's die sensor. The USB charge grant (linux#139), sleep and wake (linux#161) and 64 GB flash (linux#155) are
+  in orchard's kernel.
