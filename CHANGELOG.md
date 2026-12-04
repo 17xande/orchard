@@ -13,6 +13,9 @@ is missing or empty.
 
 ### Devices
 
+- iPad Pro 2 (J120, J121, J207, J208): sound profile matches the headphone jack
+  control on I2C bus 2 so the desktop defaults to the built-in speakers when
+  headphones are unplugged and switches automatically on plug/unplug (grierj).
 - iPhone 8, 8 Plus and X: the GPU starts and runs compute work. Orchard
   installs its firmware from the iPhone's own IPSW.
 - iPad mini 2 (Wi-Fi): the accelerometer works. The installed desktop turns
