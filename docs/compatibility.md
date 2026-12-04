@@ -21,10 +21,10 @@ Every device Orchard installs on. ✅ works · ❌ doesn't work yet · – no su
 | [iPad Air (Wi-Fi)](devices/j71.md) | A7 | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [ricktav](https://github.com/ricktav) |
 | [iPad mini 2 (Cellular)](devices/j86.md) | A7 | ✅ | ❌ | ✅ | ✅ | 🤔 | ✅ | ✅ | ✅ | 🤔 | [perryraskin](https://github.com/perryraskin) |
 | [iPad mini 2 (China)](devices/j87.md) | A7 | 🤔 | ❌ | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | – |
-| [iPad mini 2 (Wi-Fi)](devices/j85.md) | A7 | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🤔 | [ricktav](https://github.com/ricktav) |
+| [iPad mini 2 (Wi-Fi)](devices/j85.md) | A7 | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [ricktav](https://github.com/ricktav), [Etienne-T](https://github.com/Etienne-T) |
 | [iPad mini 3 (Cellular)](devices/j86m.md) | A7 | 🤔 | ❌ | 🤔 | ❌ | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | – |
 | [iPad mini 3 (China)](devices/j87m.md) | A7 | 🤔 | ❌ | 🤔 | ❌ | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | – |
-| [iPad mini 3 (Wi-Fi)](devices/j85m.md) | A7 | ✅ | ❌ | ✅ | ✅ | 🤔 | ✅ | 🤔 | ✅ | ✅ | [en3r0](https://github.com/en3r0) |
+| [iPad mini 3 (Wi-Fi)](devices/j85m.md) | A7 | ✅ | ❌ | ✅ | ✅ | 🤔 | ✅ | ✅ | ✅ | ✅ | [en3r0](https://github.com/en3r0) |
 | [iPhone 5s (GSM)](devices/n51.md) | A7 | 🤔 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🤔 | ❌ | – |
 | [iPhone 5s (Global)](devices/n53.md) | A7 | 🤔 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🤔 | ❌ | – |
 | [iPad mini 4 (Cellular)](devices/j97.md) | A8 | ✅ | 🤔 | ✅ | ✅ | ❌ | ❌ | ✅ | 🤔 | ❌ | [kiteeiichi074](https://github.com/kiteeiichi074) |
@@ -48,12 +48,12 @@ Every device Orchard installs on. ✅ works · ❌ doesn't work yet · – no su
 | [iPad 6 (Wi-Fi)](devices/j71b.md) | A10 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [henrikklee](https://github.com/henrikklee), [stuart902](https://github.com/stuart902), [dl-alexandre](https://github.com/dl-alexandre), [tiktop101](https://github.com/tiktop101) |
 | [iPad 7 (Cellular)](devices/j172.md) | A10 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | – |
 | [iPad 7 (Wi-Fi)](devices/j171.md) | A10 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [jerricky26](https://github.com/jerricky26) |
-| [iPhone 7 (Intel)](devices/d101.md) | A10 | ✅ | ✅ | ✅ | ✅ | 🤔 | ❌ | ✅ | ✅ | 🤔 | [n0rpan](https://github.com/n0rpan), [damianopals22-maker](https://github.com/damianopals22-maker), [Quibus7](https://github.com/Quibus7), [Hamburger19](https://github.com/Hamburger19) |
-| [iPhone 7 (Qualcomm)](devices/d10.md) | A10 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | ❌ | 🤔 | 🤔 | 🤔 | – |
-| [iPhone 7 Plus (Intel)](devices/d111.md) | A10 | 🤔 | 🤔 | ✅ | ✅ | 🤔 | ❌ | 🤔 | 🤔 | ✅ | [tisDDM](https://github.com/tisDDM) |
-| [iPhone 7 Plus (Qualcomm)](devices/d11.md) | A10 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | ❌ | 🤔 | 🤔 | 🤔 | – |
+| [iPhone 7 (Intel)](devices/d101.md) | A10 | ✅ | ✅ | ✅ | ✅ | 🤔 | 🤔 | ✅ | ✅ | 🤔 | [n0rpan](https://github.com/n0rpan), [damianopals22-maker](https://github.com/damianopals22-maker), [Quibus7](https://github.com/Quibus7), [Hamburger19](https://github.com/Hamburger19) |
+| [iPhone 7 (Qualcomm)](devices/d10.md) | A10 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | – |
+| [iPhone 7 Plus (Intel)](devices/d111.md) | A10 | 🤔 | 🤔 | ✅ | ✅ | 🤔 | 🤔 | 🤔 | 🤔 | ✅ | [tisDDM](https://github.com/tisDDM) |
+| [iPhone 7 Plus (Qualcomm)](devices/d11.md) | A10 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | – |
 | [iPad Pro (10.5-inch, Cellular)](devices/j208.md) | A10X | ✅ | ❌ | ✅ | 🤔 | ❌ | 🤔 | 🤔 | 🤔 | 🤔 | – |
-| [iPad Pro (10.5-inch, Wi-Fi)](devices/j207.md) | A10X | ✅ | ❌ | ✅ | 🤔 | ❌ | 🤔 | 🤔 | 🤔 | 🤔 | – |
+| [iPad Pro (10.5-inch, Wi-Fi)](devices/j207.md) | A10X | ✅ | ❌ | ✅ | ✅ | ❌ | ✅ | 🤔 | ✅ | ✅ | [grierj](https://github.com/grierj) |
 | [iPad Pro 2 (12.9-inch, Cellular)](devices/j121.md) | A10X | 🤔 | ❌ | 🤔 | 🤔 | ❌ | 🤔 | 🤔 | 🤔 | 🤔 | – |
 | [iPad Pro 2 (12.9-inch, Wi-Fi)](devices/j120.md) | A10X | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [tompta1](https://github.com/tompta1) |
 | [iPhone 8 (GSM)](devices/d201.md) | A11 | ✅ | ❌ | ✅ | 🤔 | 🤔 | ❌ | ❌ | 🤔 | 🤔 | [MakrSas](https://github.com/MakrSas) |
