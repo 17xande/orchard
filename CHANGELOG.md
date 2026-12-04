@@ -13,6 +13,10 @@ is missing or empty.
 
 ### Devices
 
+- Every A7 device (iPad Air, iPad mini 2 and 3, iPhone 5s): the GPU driver
+  starts with the clocks and voltages of the device's own chip, read at each
+  boot, and stays at one steady clock until clock changes work on the A7
+  (Christopher M. Smith; tested by ricktav, Etienne-T and cDurham).
 - iPhone 8, 8 Plus and X: the GPU starts and runs compute work. Orchard
   installs its firmware from the iPhone's own IPSW.
 - iPad mini 2 (Wi-Fi): the accelerometer works. The installed desktop turns
