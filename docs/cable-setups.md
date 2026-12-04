@@ -63,9 +63,9 @@ Outcomes, in boot-chain order:
 | 2026-12-04 | iPad Air 2 | Apple silicon Mac | macOS | older USB hub | non-Apple USB-A–Lightning | works, no replug | ricktav, Discord |
 | 2026-12-04 | iPad Air 2 | Apple silicon Mac | macOS | older USB hub | non-Apple USB-A–Lightning | works, 1 replug ("same for me", answering henrikklee's one-replug report) | thinktwo, Discord |
 | 2026-12-04 | iPad Air 2 | not stated | not stated | not stated | USB-C–Lightning (maker not stated) | fails | thinktwo, Discord |
-| 2026-12-04 | iPad 6 (j71b) | Apple silicon Mac | macOS | USB-C direct | Apple USB-C–Lightning | fails: no DFU | henrikklee, Discord |
-| 2026-12-04 | iPad 6 (j71b) | Apple silicon Mac | macOS | USB-C direct | non-Apple USB-C–Lightning | works, every route | henrikklee, Discord |
-| 2026-12-04 | iPad 6 (j71b) | Apple silicon Mac | macOS | USB-A hub → USB-C | non-Apple USB-A–Lightning | works, 1 replug (to reach download mode before PongoOS) | henrikklee, Discord |
+| 2026-12-04 | iPad 6 (j71b) | Apple silicon Mac (M4) | macOS | USB-C direct | Apple USB-C–Lightning | fails: no DFU | henrikklee, Discord |
+| 2026-12-04 | iPad 6 (j71b) | Apple silicon Mac (M4) | macOS | USB-C direct, no hub | non-Apple USB-C–Lightning | works, every route, every run | henrikklee, Discord |
+| 2026-12-04 | iPad 6 (j71b) | Apple silicon Mac (M4) | macOS | CableConnection USB-C dock (VIA VL817 hub, USB 2.0 side `2109:2817`, 480 Mb/s) | non-Apple USB-A–Lightning | works, every run (hundreds, no exception), 1 replug (to reach download mode before PongoOS) | henrikklee, Discord |
 | 2026-12-04 | iPad 6 | not stated | not stated | USB-C direct | Apple USB-C–Lightning | fails: no DFU | ricktav, Discord |
 | 2026-12-04 | iPad mini 2, iPhone 6s Plus, iPad Air, iPad Air 2 | Apple silicon Mac | macOS and Omarchy (Asahi) | USB-C direct | Apple USB-C–Lightning | fails | ricktav, Discord |
 | 2026-12-04 | not stated | Apple silicon Mac | macOS | older USB hub | non-Apple USB-A–Lightning | works, every time | ricktav, Discord |
