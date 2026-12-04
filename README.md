@@ -137,6 +137,34 @@ The repository contains recipes and code, not private Apple firmware, calibratio
 device trees captured from hardware, or session credentials. Device-specific inputs
 are prepared on the user's host.
 
+## Credits
+
+Orchard builds on the work of many people. Thank you:
+
+- [HoolockLinux](https://github.com/HoolockLinux) (Nick Chan): the A7 to A11
+  kernel work our kernel is based on, and remote_boot (gaster and a patched
+  iBSS, with the chip manifests).
+- [Project Cascadia](https://github.com/rzxvx/Project-Cascadia) (rzxvx, with
+  dr1408): the 32-bit A5 work, the A12 boot route and drivers, and the
+  iPhone 11.
+- Yuriy Havrylyuk ([yhavry/Hoolock-linux](https://github.com/yhavry/Hoolock-linux)):
+  the A13 kernel work, with help from Nick Chan.
+- Paul Praschl ([Pauli1Go](https://github.com/Pauli1Go/HoolockLinux)): the A10
+  work and many drivers (touch clocks, PMIC supplies, Wi-Fi power).
+- [badapple](https://forgejo.toe.quest/kiki/badapple) (kieroid): the A12 work
+  on the iPhone XS and XR.
+- [Asahi Linux](https://asahilinux.org): m1n1 and the Apple drivers in
+  upstream Linux.
+- [Corellium](https://github.com/corellium/projectsandcastle) Project
+  Sandcastle: the first Linux on the A10.
+- [palera1n](https://palera.in) and [checkra1n](https://checkra.in): our
+  first way in, palera1n with PongoOS, and checkm8 boots since.
+- [Dopamine](https://github.com/opa334/Dopamine) (opa334) and
+  [Amethyst](https://github.com/staturnzz/amethyst) (staturnzz): getting our
+  app onto iOS.
+
+The details, with licenses, are in [NOTICE](NOTICE).
+
 ## License
 
 See [LICENSE](LICENSE), [NOTICE](NOTICE), `LICENSES/`, and per-file SPDX identifiers for component licenses and upstream credits.

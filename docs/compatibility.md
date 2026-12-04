@@ -72,6 +72,10 @@ Every device Orchard installs on. ✅ works · ❌ doesn't work yet · – no su
 | [iPhone XS](devices/d321.md) | A12 | 🤔 | ❌ | 🤔 | 🤔 | 🤔 | ❌ | ❌ | 🤔 | ❌ | – |
 | [iPhone XS Max](devices/d331p.md) | A12 | 🤔 | ❌ | 🤔 | 🤔 | 🤔 | ❌ | ❌ | 🤔 | ❌ | – |
 | [iPhone XS Max (China)](devices/d331.md) | A12 | 🤔 | ❌ | 🤔 | 🤔 | 🤔 | ❌ | ❌ | 🤔 | ❌ | – |
+| [iPhone 11](devices/n104.md) | A13 | 🤔 | ❌ | 🤔 | 🤔 | 🤔 | ❌ | ❌ | 🤔 | ❌ | – |
+| [iPhone 11 Pro](devices/d421.md) | A13 | 🤔 | ❌ | 🤔 | 🤔 | 🤔 | ❌ | ❌ | 🤔 | ❌ | – |
+| [iPhone 11 Pro Max](devices/d431.md) | A13 | 🤔 | ❌ | 🤔 | 🤔 | 🤔 | ❌ | ❌ | 🤔 | ❌ | – |
+| [iPhone SE (2020)](devices/d79.md) | A13 | 🤔 | ❌ | ❌ | 🤔 | 🤔 | ❌ | ❌ | 🤔 | ❌ | – |
 
 Not working on any device yet: Touch ID, cellular, cameras.
 
@@ -99,7 +103,7 @@ Which A9 do I have? iOS doesn't show it. In DFU mode, `orchard install` names th
 | A11 | T8015 | `0x8015` | monsoon | 16384 | apple-16k | iBSS | – | 6 | 6 | 6 |
 | A12 | T8020 | `0x8020` | vortex | 16384 | apple-16k | iBSS | – | 10 | 10 | 10 |
 | A12X | T8027 | `0x8027` | vortex | 16384 | – | iBSS | – | 12 | 0 | 0 |
-| A13 | T8030 | `0x8030` | lightning | 16384 | – | – | – | 6 | 0 | 0 |
+| A13 | T8030 | `0x8030` | lightning | 16384 | apple-16k | iBSS | – | 6 | 4 | 4 |
 
 ## Boards
 
@@ -195,9 +199,9 @@ Which A9 do I have? iOS doesn't show it. In DFU mode, `orchard install` names th
 | A12X | iPad Pro 4 (11-inch, Cellular) | `j418` | iPad8,10 | known | – | – | – | – | 22G100 |
 | A12X | iPad Pro 4 (12.9-inch, Wi-Fi) | `j420` | iPad8,11 | known | – | – | – | – | 22G100 |
 | A12X | iPad Pro 4 (12.9-inch, Cellular) | `j421` | iPad8,12 | known | – | – | – | – | 22G100 |
-| A13 | iPhone 11 Pro | `d421` | iPhone12,3 | known | – | – | – | – | 20E247 |
-| A13 | iPhone 11 Pro Max | `d431` | iPhone12,5 | known | – | – | – | – | 20E247 |
-| A13 | iPhone SE (2020) | `d79` | iPhone12,8 | known | – | – | – | – | 20E247 |
+| A13 | iPhone 11 Pro | `d421` | iPhone12,3 | supported | yes | custom-dfu-recovery | yes | yes | 22G100 |
+| A13 | iPhone 11 Pro Max | `d431` | iPhone12,5 | supported | yes | custom-dfu-recovery | yes | yes | 22G100 |
+| A13 | iPhone SE (2020) | `d79` | iPhone12,8 | supported | yes | custom-dfu-recovery | yes | yes | 22G100 |
 | A13 | iPad (Wi-Fi, 9th generation) | `j181` | iPad12,1 | known | – | – | – | – | 20E246 |
 | A13 | iPad (Cellular, 9th generation) | `j182` | iPad12,2 | known | – | – | – | – | 20E246 |
-| A13 | iPhone 11 | `n104` | iPhone12,1 | known | – | custom-dfu-recovery | – | – | 20E247 |
+| A13 | iPhone 11 | `n104` | iPhone12,1 | supported | yes | custom-dfu-recovery | yes | yes | 22G100 |
