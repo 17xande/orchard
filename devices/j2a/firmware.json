@@ -2,11 +2,11 @@
   "schema": 2,
   "device": "iPad3,3",
   "ipsw": {
-    "version": "9.3.6",
-    "build": "13G37",
-    "url": "https://updates.cdn-apple.com/2019/ios/041-80044-20190722-6C65AD27-69D8-499C-BC15-DE7AC74DE2BD/iPad3,3_9.3.6_13G37_Restore.ipsw",
-    "bytes": 1706016662,
-    "sha256": "841920e97927a2b85e8af6947185d6688c2d50c4d32918b21f45a1b98a1eddc7"
+    "version": "8.4.1",
+    "build": "12H321",
+    "url": "https://secure-appldnld.apple.com/ios8.4.1/031-31372-20150812-767B933A-3C90-11E5-9E13-FF1C3A53DB92/iPad3,3_8.4.1_12H321_Restore.ipsw",
+    "bytes": 1817108312,
+    "sha256": "52e91721a10b4c3f02b624b8c688ebccb8c689489fd18024132da3e7640ccc14"
   },
   "inputs": {
     "J2a.mtprops": {
@@ -29,7 +29,65 @@
       },
       "device": "/usr/share/firmware/wifi/4330b2/mike.txt",
       "sha256": "7ba79a7cfd270c653552d256fc3224f82b779ff8d13085fb696f2a508f822c27"
+    },
+    "BlueTool": {
+      "ipsw": {
+        "rootfs": "usr/sbin/BlueTool"
+      },
+      "device": "/usr/sbin/BlueTool"
+    },
+    "kernelcache": {
+      "ipsw": {
+        "kernelcache": true
+      },
+      "device": {
+        "kernelcache": "active"
+      }
     }
   },
-  "outputs": []
+  "outputs": [
+    {
+      "destination": "lib/firmware/J2a.mtprops",
+      "sha256": "2d3c60af96fe72f30b8be5ebe0400a9379fb9825eb2bfca4beaee1536aec2e1f",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "J2a.mtprops"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4330.bin",
+      "sha256": "b04446e99c500ef8d095b0e9a8c7a8d7766df321060fd71b66529eb44a3d8c3d",
+      "steps": [
+        {
+          "step": "trx-add-nvram@1",
+          "input": "mike.trx",
+          "nvram": "mike.txt",
+          "placeholder_mac": "02:00:00:00:00:00"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/BCM4330B1.hcd",
+      "sha256": "a88eee64768c22de10a2a6644dbb2ebedd9b6a268f202be99fcbe7978118aaf4",
+      "steps": [
+        {
+          "step": "bluetool-hcd@1",
+          "input": "BlueTool"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/sgx543.fw",
+      "sha256": "ede4fb4db56c27e2dfad64a038e179b0849fb1ff96b69f39f2e1b4ba96d11542",
+      "steps": [
+        {
+          "step": "sgx543-from-kernelcache@1",
+          "input": "kernelcache",
+          "build": "12H321"
+        }
+      ]
+    }
+  ]
 }

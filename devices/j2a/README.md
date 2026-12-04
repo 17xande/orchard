@@ -65,10 +65,18 @@ stalls EP0 on the composite `g_cdc` gadget):
   internal mic loopback capture at 39.1× SNR (`mean_abs` 41.1 quiet → 1608.5 tone, peak 2710).
 - **Battery & charging:** `apple-hdq-battery` on UART5 reports live capacity, voltage, current, temp and cycle count;
   with `charge-up` (`0x3e: 0x02 → 0x4a`) and backlight at `200/2047`, status switched to `Charging` at `+242 mA`.
-- **Bluetooth (`BCM4330B1` on `UART3`):** Carving `BCM4330B1 37.4 MHz Class 1.5 Olympic Mike Module` (`67030` bytes,
-  sha256 `a88eee64768c22de10a2a6644dbb2ebedd9b6a268f202be99fcbe7978118aaf4`) from `12H321`'s `/usr/sbin/BlueTool` as
-  `lib/firmware/brcm/BCM4330B1.hcd` loads build `1367`, brings `hci0` UP RUNNING, and discovers nearby BLE devices
-  via `hcitool lescan`.
+- **Bluetooth (`BCM4330B1` on `UART3`):** `BCM4330B1 37.4 MHz Class 1.5 Olympic Mike Module` (`67030` bytes,
+  sha256 `a88eee64768c22de10a2a6644dbb2ebedd9b6a268f202be99fcbe7978118aaf4`) is byte-identical in both `12H321` and
+  `13G37` `usr/sbin/BlueTool` (`bluetool-hcd@1`). Loading `lib/firmware/brcm/BCM4330B1.hcd` brings `hci0` UP RUNNING
+  (build `1367`), discovers nearby BLE devices, and pairs/bonds a BLE HID remote (`UUID 0x1812`) via BlueZ 5.86 +
+  `/dev/uhid`, binding live mouse (`REL_X`/`REL_WHEEL`) and keyboard (typing live on the console) input devices.
+- **Firmware recipe (`12H321` IPSW):** All five inputs (`J2a.mtprops`, `mike.trx`, `mike.txt`, `usr/sbin/BlueTool`,
+  and `kernelcache.release.j2a`) were verified against the recipe's four outputs (`lib/firmware/J2a.mtprops`,
+  `lib/firmware/brcm/brcmfmac4330.bin` via `trx-add-nvram@1` with placeholder MAC `02:00:00:00:00:00`,
+  `lib/firmware/brcm/BCM4330B1.hcd` via `bluetool-hcd@1`, and `lib/firmware/apple/sgx543.fw` via
+  `sgx543-from-kernelcache@1` with `build = "12H321"`, sha256
+  `ede4fb4db56c27e2dfad64a038e179b0849fb1ff96b69f39f2e1b4ba96d11542`). `J2a.mtprops`, `mike.trx`, `mike.txt`, and the
+  extracted `BCM4330B1.hcd` are byte-identical between `12H321` and `13G37`.
 - **64 GB NAND (read-only `/dev/h2fmi-ro` probe):** All four packages (`bus 0/1`, `ce 0/1`, `ce-bitmap = 0x303`)
   answer `"PPN" 01 00 03` (PPN 1.3): 4 CAUs (`cau_bits = 2`, 16 lanes total), 2064 blocks/CAU (`12` bits), 256
   pages/block (128 SLC, `8` bits), 8224 B raw page (8 KiB data + 32 B OOB, 2 chunks).
