@@ -13,8 +13,24 @@ is missing or empty.
 
 ### Devices
 
-- iPhone 7 and 7 Plus: the desktop plays through both loudspeakers and
-  records from the built-in microphone. Not tried on a phone yet.
+- iPad mini 2 (Wi-Fi): the accelerometer works. The installed desktop turns
+  the screen with the iPad.
+- iPads whose backlight is driven by the PMIC: the screen goes dark when the
+  iPad powers off. On A9, A10 and A11 devices the AOP sensors keep working in
+  long sessions.
+- iPad mini 3 (Wi-Fi): the gyroscope and compass work, and it charges, from a
+  computer's USB port and from an Apple wall charger (en3r0).
+- iPad Pro (10.5-inch, Wi-Fi) (J207): verified on installed Omarchy A 0.4.8 —
+  backlight, buttons, accelerometer (auto-rotate), gyroscope, ambient light
+  sensors, Wi-Fi, battery status, speakers, headphones, microphones, USB serial
+  and network, hardware HEVC decoding, and s2idle suspend/resume all work (grierj).
+- iPhone 7 and 7 Plus: a sound profile for their sound card, so the desktop
+  picks the loudspeakers and the built-in microphone by default.
+
+### Simulator
+
+- `simulator/setup` makes the simulator's disk from a local `orchard build` of
+  Omarchy A (`simulator/setup --replace DIR`), without downloading a release.
 
 ## [0.3.22] - 2026-12-03
 

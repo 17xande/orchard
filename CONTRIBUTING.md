@@ -17,6 +17,10 @@ hardware is absent, or there is evidence that it breaks that board.
 **"Untested" is never a reason.** Neither is "I only have one device". The
 catalog marks the other boards `untested`, and their owners find out.
 
+This is about the shared, standard part, not about size: a new feature may
+start in one driver, through the standard interface, so other drivers can add
+it later. It never means every driver in one pull request.
+
 ## What belongs here
 
 This repository holds device descriptions, kernel configuration, firmware
@@ -100,6 +104,14 @@ branch `main` for the arm64 boards, `armv7` for the 32-bit ones. Kernel work is
 a pull request there, against the source; orchard holds no kernel patches. Its
 checks compile every platform of the branch and run orchard's tests of the
 kernel source.
+
+Kernel work follows upstream Linux and Asahi practice: standard kernel
+interfaces and frameworks, upstream commit style, and hardware described in
+the shared chip or model device-tree files. A feature may start in one driver:
+through the standard interface, other drivers can add it later and userspace
+works with all of them. A kernel pull request is reviewed by kernel practice,
+and is not asked for work that belongs in another repository, such as desktop
+UI.
 
 - Keep driver changes and device trees in separate commits: a device tree
   commit that also changes a driver hides that it changes behaviour on other

@@ -24,6 +24,10 @@ hardware is absent, or there is evidence that it breaks that board.
 **"Untested" is never a reason.** Neither is "I only have one device". The
 catalog marks the other boards `untested`, and their owners find out.
 
+This is about the shared, standard part, not about size: a new feature may
+start in one driver, through the standard interface, so other drivers can add
+it later. It never means every driver in one pull request.
+
 ## Short timeouts, checked results
 
 Nobody waits for something that has long failed.
@@ -89,6 +93,14 @@ is yours to fix. Don't compare against main.
   source, and open the pull request there. Never add kernel patch files to
   orchard. Build a tree with `orchard build … --kernel-tree DIR`; its build
   output stays inside the tree, in `.orchard-out/` (git ignores it there).
+- Kernel work follows upstream Linux and Asahi practice: standard kernel
+  interfaces and frameworks, upstream commit style, hardware described in the
+  shared chip or model device-tree files. A feature may start in one driver;
+  through the standard interface, other drivers add it later and userspace
+  works with all of them.
+- Review a pull request by its own layer's upstream practice. Never ask it for
+  work that belongs in another repository (no desktop UI from a kernel pull
+  request).
 - Commits in upstream style, one topic each, with `Assisted-by: LLM`.
 - Every commit to linux, mesa and m1n1 (whose work can go upstream) carries
   its actual author's `Signed-off-by` (CONTRIBUTING.md, Sign-off); the other
