@@ -16,27 +16,25 @@ simulator/run                 # opens the simulator
 ```
 
 Sign in with PIN **123456**. `simulator/setup` downloads about 700 MB once and
-builds a 12 GB sparse disk (about 4 GB used). The account is the installer's:
-user `tablet`, PIN 123456, a random password in `out/simulator/vm/credentials`
-(sudo needs none), and your `~/.ssh/id_*.pub` keys for SSH.
+builds a 12 GB sparse disk (about 4 GB used). The account is the one the
+release declares, set as the installer sets it: user `tablet`, PIN 123456, a
+random password in `out/simulator/vm/credentials` (admin actions ask for it, as
+on a tablet), and your `~/.ssh/id_*.pub` keys for SSH.
 
 ## What it runs, and what it does not
 
-- **Real:** everything above the kernel, as an install puts it on a tablet: the
-  release's root image, the installer's account and PIN setup, and the boot
-  options of an installed system (`quiet fbcon=map:9 vt.global_cursor_default=0`).
-- **Two desktops, as on the tablets:** **Orchard Simulator → GPU Desktop**
-  (the default) is the iPad 6's: Labwc on GLES2 and the shell and apps on
-  OpenGL, with their animations, here on Mesa's software OpenGL instead of the
-  GPU. **Software Desktop** is that of a board without a GPU driver: Labwc on
-  pixman, Qt's software renderer, no animations. Switching restarts the session
-  (`simulator/vm desktop gpu|software` does the same).
-- **Not real:** the kernel is the Podman machine's Fedora kernel, not orchard's;
-  the Apple drivers cannot run in a VM. So there is no GPU (the GPU desktop
-  draws in software, slower than on the tablet), no Apple touch controller
-  (QEMU's virtual multitouch stands in), no sleep (suspend is masked: a VM has
-  no wake source), and a VM-only backlight stands in for the panel's (see How
-  it works). Hardware behaviour still needs the tablet.
+- **Real:** everything above the kernel is the release, unchanged, as an
+  install puts it on a tablet: the release's root image, the account it
+  declares, and the boot options of an installed system
+  (`quiet fbcon=map:9 vt.global_cursor_default=0`). The simulator adds no
+  setting, session change or service of its own.
+- **Not real:** the hardware. The kernel is the Podman machine's Fedora
+  kernel, not orchard's; the Apple drivers cannot run in a VM. So there is no
+  GPU, and Omarchy A starts the desktop it starts on a tablet without a GPU
+  driver (no animations); QEMU's virtual multitouch stands in for the Apple
+  touch controller, and two VM-only drivers stand in for the panel's
+  backlight and the accelerometer (see How it works). Hardware behaviour still
+  needs the tablet.
 
 `simulator/run` prints which release the disk holds and says when a newer
 nightly is out. Nothing updates on its own; to move to it:
@@ -76,7 +74,8 @@ simulator/vm stop && simulator/setup --replace ~/projects/OrchardLinux/omarchy-a
 - `simulator/qmp key 1`, `simulator/qmp type TEXT`, `simulator/qmp tap X Y`:
   input, in the screen's points (768 × 1024; the screen is the iPad 6's
   1536 × 2048 at 2×, as on the tablet).
-- `simulator/vm status|start|stop|kill`: the VM without the window.
+- `simulator/vm status|start|stop`: the VM without the window; `stop` powers it
+  off at once, as nothing of the simulator's runs inside to ask for a shutdown.
 
 A change to a package can be tried by copying the built files in over SSH and
 restarting the session; the disk is disposable, `setup --replace` restores it.
@@ -87,16 +86,14 @@ QEMU runs the VM (HVF on macOS; KVM on Linux). The window gets the screen
 from QEMU's D-Bus display, peer to peer over a private socket (no D-Bus daemon):
 each frame is in memory shared with QEMU, drawn as soon as the guest draws it
 (`display/qemu-display.c`, plain GLib, so a Linux viewer can use the same
-code). Touch, keys and the hardware buttons go in through QMP. A small guest
-service (`vm-support/orchard-vm-bridge.py`) takes shutdown requests and
-reports the backlight. QMP sockets: `qmp.sock` (the window's input),
+code). Touch, keys and the hardware buttons go in through QMP. QMP sockets: `qmp.sock` (the window's input),
 `viewer.sock` (the window's display), `agent.sock` (scripts).
 
-`simulator/setup` also builds a VM-only backlight driver for the disk's kernel
-(`simulator/build-vm-backlight`, in the Podman machine) and installs it with
-`vm-support/install-linux.sh`, so the Power button's screen blanking dims the
-window as it would the panel. If that build fails, setup says so and the
-window stays lit.
+`simulator/setup` also builds the VM-only backlight and accelerometer drivers
+for the disk's kernel (`simulator/build-vm-backlight`, in the Podman machine)
+and installs them with `vm-support/install-linux.sh`: the system then finds a
+backlight to dim and an accelerometer, as on a tablet. If that build fails,
+setup says so.
 
 Orchard Simulator is not made or endorsed by Apple. iPad is a trademark of
 Apple Inc.; the frame only shows which device the display size and buttons

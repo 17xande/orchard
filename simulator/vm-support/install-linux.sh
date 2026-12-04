@@ -1,9 +1,9 @@
 #!/bin/sh
-# Install only VM support into an existing, stopped simulator disk.
+# Install the VM's stand-ins for the tablet's backlight and accelerometer (drivers for the VM's
+# kernel) into an existing, stopped simulator disk. Nothing else of the system changes.
 set -eu
 BASE=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
 D="$BASE/out/simulator/vm"
-SUPPORT="$BASE/simulator/vm-support"
 MOUNT="$D/mount"
 KVER=$(cat "$D/kernel-version")
 [ "$(id -u)" = 0 ] || { echo 'Run as root in the Podman Linux VM' >&2; exit 1; }
@@ -15,25 +15,10 @@ mount -o loop "$D/root.raw" "$MOUNT"
 install -D -m 0644 "$D/orchard-vm-backlight.ko" "$MOUNT/usr/lib/modules/$KVER/extra/orchard-vm-backlight.ko"
 install -D -m 0644 "$D/orchard-vm-accel.ko" "$MOUNT/usr/lib/modules/$KVER/extra/orchard-vm-accel.ko"
 depmod -b "$MOUNT" "$KVER"
-install -D -m 0755 "$SUPPORT/orchard-vm-bridge.py" "$MOUNT/usr/local/libexec/orchard-vm-bridge"
 printf '%s\n' orchard-vm-backlight > "$MOUNT/etc/modules-load.d/orchard-vm-backlight.conf"
 printf '%s\n' industrialio orchard-vm-accel > "$MOUNT/etc/modules-load.d/orchard-vm-accel.conf"
-cat > "$MOUNT/etc/systemd/system/orchard-vm-bridge.service" <<'UNIT'
-[Unit]
-Description=Orchard simulator virtual hardware bridge
-After=systemd-modules-load.service systemd-udevd.service
-
-[Service]
-ExecStart=/usr/local/libexec/orchard-vm-bridge
-Restart=always
-RestartSec=1
-
-[Install]
-WantedBy=multi-user.target
-UNIT
-ln -sfn ../orchard-vm-bridge.service "$MOUNT/etc/systemd/system/multi-user.target.wants/orchard-vm-bridge.service"
 sync
 umount "$MOUNT"
 rmdir "$MOUNT"
 trap - EXIT INT TERM
-printf 'Installed VM-only backlight, accelerometer and bridge for %s\n' "$KVER"
+printf 'Installed VM-only backlight and accelerometer drivers for %s\n' "$KVER"

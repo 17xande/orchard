@@ -1,15 +1,14 @@
 import AppKit
 import Darwin
 
-// Host side of the VM-only hardware: QMP injects real key events, while the
-// virtio-serial display channel reports the guest's actual backlight value.
+// Host side of the VM's hardware: QMP injects touches and real key events
+// (the tablet's buttons). Nothing runs inside the guest for the simulator.
 final class VMHardware {
     private let directory: String
     // QEMU's socket chardev accepts one QMP client at a time. Touch and
     // hardware keys must share this ordered connection, not compete for it.
     private let touchQueue = DispatchQueue(label: "org.orchard.simulator.input")
     private var touchFD: Int32 = -1 // accessed only on touchQueue
-    var onBrightness: ((CGFloat) -> Void)?
 
     init(directory: String) { self.directory = directory }
     private func connect(_ name: String) -> Int32 {
@@ -30,34 +29,6 @@ final class VMHardware {
         }
         if result != 0 { close(fd); return -1 }
         return fd
-    }
-    func start() {
-        DispatchQueue.global(qos: .utility).async { [weak self] in
-            guard let self else { return }
-            while true {
-                let fd = self.connect("display.sock")
-                if fd < 0 { Thread.sleep(forTimeInterval: 1); continue }
-                var pending = ""
-                var buffer = [UInt8](repeating: 0, count: 512)
-                while true {
-                    let count = recv(fd, &buffer, buffer.count, 0)
-                    if count <= 0 { break }
-                    pending += String(decoding: buffer.prefix(count), as: UTF8.self)
-                    if pending.count > 4096 { pending = "" }
-                    while let newline = pending.firstIndex(of: "\n") {
-                        let line = pending[..<newline]
-                        pending.removeSubrange(...newline)
-                        let values = line.split(separator: " ").compactMap { Double($0) }
-                        if values.count == 2 && values[1] > 0 {
-                            let brightness = CGFloat(max(0, min(1, values[0] / values[1])))
-                            DispatchQueue.main.async { [weak self] in self?.onBrightness?(brightness) }
-                        }
-                    }
-                }
-                close(fd)
-                Thread.sleep(forTimeInterval: 1)
-            }
-        }
     }
     func resetTouchConnection() {
         touchQueue.async { [weak self] in
@@ -163,6 +134,12 @@ final class VMHardware {
     func key(_ name: String, down: Bool) {
         touchQueue.async { [weak self] in
             guard let self, self.ensureInputConnection() else { return }
+            // The Power button is the machine's GPIO Power key, as on a tablet
+            // the one key that wakes the system: QEMU presses and releases it.
+            if name == "power" {
+                if down, !self.inputCommand(["execute": "system_powerdown"]) { close(self.touchFD); self.touchFD = -1 }
+                return
+            }
             let event: [String: Any] = ["type": "key", "data": ["down": down, "key": ["type": "qcode", "data": name]]]
             if !self.inputCommand(["execute": "input-send-event", "arguments": ["events": [event]]]) {
                 close(self.touchFD); self.touchFD = -1
