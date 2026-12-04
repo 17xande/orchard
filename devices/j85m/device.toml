@@ -32,11 +32,12 @@ tested_by = ["en3r0"]
 # (iOS 12.5.5) running Omarchy A 0.4.5 from a disk file (orchard launch --disk),
 # 2026-12-01; "untested" means a driver binds in its device tree
 # (tools/catalog/drivers.json) and nobody has tried it here.
+# Power off: the D2089 PMIC cuts the power as iOS does (linux#149, shared PMIC node); tested on the J71, not on this model yet.
 [features]
 display = "working" # Omarchy A lock screen and desktop on simpledrm, 1536x2048 (en3r0, 2026-12-01)
 screen_off = "working" # bl_power 4 turned the screen black and 0 brought it back; omarchy-powerd then locked and suspended (en3r0, 2026-12-01)
 backlight = "working" # apple_pmic_bl 2047 to 250 visibly dimmed the screen and back (en3r0, 2026-12-01)
-gpu_desktop = "missing"
+gpu_desktop = "untested" # the GPU driver binds on every A7 with the unit's own performance rows from m1n1, held in state 1 (OrchardLinux/linux#38), as on the J85; not yet run on this board
 touch = "working" # N1 with J85m.mtprops (#385): taps, swipes and the on-screen keyboard on the installed Omarchy A (en3r0, 2026-12-01)
 buttons = "working" # gpio-keys reported Home, Volume Up, Volume Down and the mute switch both ways; Home woke the device from s2idle; Power not pressed (en3r0, 2026-12-01)
 accelerometer = "working" # with the PMIC 32 kHz clock output switched on (OrchardLinux/linux#108) the M7 firmware boots (AppleOscar1-41.200.1~942) and in_accel read z = 66588 at scale 0.000149637, about 1 g, lying flat; RAM boot by the ibss route, no module option or register write (en3r0, 2026-12-02). Earlier, with the clock written by a debug module, the installed desktop turned to landscape with the iPad. Before that change the M7 halted with "PMU 32kclk is not working" and every read timed out

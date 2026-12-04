@@ -32,7 +32,7 @@ status = "supported"
 # this board with Orchard: "untested" means a driver binds through the shared A12
 # device tree, as it does on the iPhone XR.
 [features]
-display = "untested" # Boot loader's framebuffer, shared A12 file
+display = "working" # The panel shows the boot console and the desktop instead of turning red: the A12's disp0_hilo display domain stays powered (linux#159; 17xande, RAM boot and installed Omarchy A, 2026-12-04)
 screen_off = "missing"
 backlight = "missing"
 gpu_desktop = "missing"

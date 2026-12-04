@@ -31,11 +31,12 @@ tested_by = ["perryraskin"] # #66
 # States: working, untested, missing, none (features.toml). "working" was seen on this
 # board (perryraskin); "untested" means a driver binds in its device tree
 # (tools/catalog/drivers.json) but it has not been shown to work here.
+# Power off: the D2089 PMIC cuts the power as iOS does (linux#149, shared PMIC node); tested on the J71, not on this model yet.
 [features]
 display = "working" # Omarchy A desktop on the panel; installed Omarchy A, perryraskin, J86 iOS 12.5.8 2026-11-26 (#66)
 screen_off = "untested" # backlight off through apple_pmic_bl (PMIC 0x600, mini2.dtsi), as on the J72 (#232)
 backlight = "untested"
-gpu_desktop = "missing"
+gpu_desktop = "untested" # the GPU driver binds on every A7 with the unit's own performance rows from m1n1, held in state 1 (OrchardLinux/linux#38), as on the J85; not yet run on this board
 touch = "working" # N1 touch works in Omarchy A; installed Omarchy A, perryraskin, J86 iOS 12.5.8 2026-11-26 (#66)
 buttons = "untested"
 accelerometer = "untested" # apple-oscar on the M7 (UART4), as on the J71 where it works; same ADT wiring

@@ -31,6 +31,7 @@ tested_by = ["ricktav"] # #230
 # States: working, untested, missing, none (features.toml). "working" was seen on this
 # board (ricktav, 2026-11-24); "untested" means a driver binds in its device tree
 # (tools/catalog/drivers.json) but it has not been shown to work here.
+# Power off: the D2089 PMIC cuts the power as iOS does; on a charger the iPad restarts into iBoot's power-off screen (linux#149; nyg, J71, 2026-12-04).
 [features]
 display = "working" # simple framebuffer 1536x2048, console and the Omarchy desktop; installed Omarchy A, kernel main eab974c plus test patches, J71 2026-11-24
 screen_off = "working" # bl_power 4 sets apple_pmic_bl (PMIC 0x600) to 0: Power darkens and Home lights it, 60 s without touch darkens and a touch wakes it without acting; brightness 819 or 2047 restored per day/night look; J71 2026-11-26, floor-plan panel RAM boot on main d54bb4ca

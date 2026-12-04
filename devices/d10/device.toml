@@ -35,8 +35,8 @@ status = "supported"
 
 # States: working, untested, missing, none (features.toml).
 [features]
-display = "untested"
-screen_off = "untested"
+display = "working" # A10 display pipe (adbe) in place of simpledrm: page flips at vblank, gamma and colour matrix over the factory calibration (linux#160; paulscalise1, RAM boot, 2026-12-04)
+screen_off = "working" # Blanking puts the LCD to sleep with its backlight off; unblanking restores the same brightness (linux#160; RAM boot, 2026-12-04)
 backlight = "untested"
 gpu_desktop = "untested"
 touch = "untested" # Shared iPhone 7 touchscreen node; D10.mtprops profile C1F5D,2
@@ -53,7 +53,7 @@ bluetooth_audio = "untested"
 cellular = "missing"
 battery = "untested"
 charging = "untested" # SN2400 charger: follows the USB host's grant and the battery temperature, as measured on the iPhone 6s Plus (N66)
-charging_control = "missing" # The SN2400 driver has no writable limit yet
+charging_control = "untested" # SN2400 (linux#130, #112): charge end/start thresholds, charge_behaviour and constant_charge_current; seen working on the iPhone 6s and 6s Plus
 suspend = "untested"
 resume = "untested"
 usb_serial = "untested"

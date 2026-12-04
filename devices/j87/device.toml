@@ -30,11 +30,12 @@ status = "supported"
 # States: working, untested, missing, none (features.toml). Nothing here has run on
 # this board with Orchard: "untested" means a driver binds in its device tree
 # (tools/catalog/drivers.json), plus the display's boot console.
+# Power off: the D2089 PMIC cuts the power as iOS does (linux#149, shared PMIC node); tested on the J71, not on this model yet.
 [features]
 display = "untested"
 screen_off = "untested" # backlight off through apple_pmic_bl (PMIC 0x600, mini2.dtsi), as on the J72 (#232)
 backlight = "untested"
-gpu_desktop = "missing"
+gpu_desktop = "untested" # the GPU driver binds on every A7 with the unit's own performance rows from m1n1, held in state 1 (OrchardLinux/linux#38), as on the J85; not yet run on this board
 touch = "untested" # N1 on SPI1 as on the J85 (ADT spi1/multi-touch, multi-touch,j85), J85.mtprops firmware; not yet run on this board
 buttons = "untested"
 accelerometer = "untested" # apple-oscar on the M7 (UART4), as on the J71 where it works; same ADT wiring

@@ -30,6 +30,7 @@ status = "supported"
 # States: working, untested, missing, none (features.toml). Nothing here has run on
 # this board with Orchard: "untested" means a driver binds in its device tree
 # (tools/catalog/drivers.json), plus the display's boot console.
+# Power off: the D2089 PMIC cuts the power as iOS does (linux#149, shared PMIC node); tested on the J71, not on this model yet.
 [features]
 display = "untested"
 screen_off = "untested" # backlight off through apple_pmic_bl (PMIC 0x600, air1.dtsi), as on the J72 (#232)

@@ -30,14 +30,14 @@ status = "supported"
 
 # States: working, untested, missing, none (features.toml).
 [features]
-display = "untested"
+display = "untested" # Display pipe (adbe) as on the J81, from the shared t7001-air2.dtsi (linux#166)
 screen_off = "untested"
 backlight = "untested"
 gpu_desktop = "missing"
 touch = "untested"
 buttons = "untested"
-accelerometer = "missing"
-gyroscope = "missing"
+accelerometer = "untested" # the J81's M8 setup (apple-oscar, OrchardLinux/linux#32, firmware lib/firmware/apple/t7001-oscar.bin from the IPSW recipe) works on that board; the J82 shares its device tree and firmware image, but has not run it
+gyroscope = "untested" # behind the M8, as on the J81, where it reads; not run on this board
 light_sensor = "untested" # two CT819s on i2c2 (ADT als1 at 0x49, als2 at 0x29, as on the J81) with tsl2583, each calibrated by its record of the LSCI set m1n1 copies; not yet run on this board
 touch_id = "missing"
 storage_read = "untested" # ANS1 and asp as on the J81, whose storage reads and writes; its device tree enables them; not yet run on this board

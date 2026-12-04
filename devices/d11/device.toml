@@ -32,7 +32,7 @@ status = "supported"
 
 # States: working, untested, missing, none (features.toml).
 [features]
-display = "untested"
+display = "untested" # A10 display pipe (adbe) as on the D10 (linux#160), not tried on a 7 Plus yet
 screen_off = "untested"
 backlight = "untested"
 gpu_desktop = "untested"
@@ -50,7 +50,7 @@ bluetooth_audio = "untested"
 cellular = "missing"
 battery = "untested"
 charging = "untested" # SN2400 charger: follows the USB host's grant and the battery temperature, as measured on the iPhone 6s Plus (N66)
-charging_control = "missing" # The SN2400 driver has no writable limit yet
+charging_control = "untested" # SN2400 (linux#130, #112): charge end/start thresholds, charge_behaviour and constant_charge_current; seen working on the iPhone 6s and 6s Plus
 suspend = "untested"
 resume = "untested"
 usb_serial = "untested"
@@ -58,5 +58,5 @@ usb_network = "untested"
 usb_host = "missing" # Needs the Tristar (cbtl1610) VBUS path on the D2333 PMU; only the iPad's D2365 one exists
 audio_output = "untested" # The iPhone 7's loudspeakers, from the shared t8010-7.dtsi (Maggie FPGA, maggie-t8010.bin from the recipe; UCM Orchard/iphone7); not tried on a 7 Plus yet
 audio_input = "untested" # The iPhone 7's four microphones on the CS42L71 codec, from the shared t8010-7.dtsi; not tried on a 7 Plus yet
-camera = "missing" # No camera node: the ISP driver doesn't handle the 7 Plus's third (telephoto) camera yet (linux#86)
+camera = "untested" # The three cameras as on the D111 (linux#157), firmware from the recipe; the Qualcomm model's own ADT sensor-type is not read yet, it uses the D111's platform id
 video_decode_hevc = "untested" # VXD on for every A10; vxd-deva.bin from the recipe

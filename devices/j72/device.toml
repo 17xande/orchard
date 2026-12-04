@@ -33,6 +33,7 @@ status = "supported"
 tested_by = ["thisiscamk"]
 
 # States: working, untested, missing, none (features.toml).
+# Power off: the D2089 PMIC cuts the power as iOS does (linux#149, shared PMIC node); tested on the J71, not on this model yet.
 [features]
 display = "working" # README.md, J72-PROGRESS.md: portrait desktop on the boot framebuffer
 screen_off = "working" # screen off and wake on the installed Omarchy A 0.3.6 (thisiscamk, 2026-11-25, #232)

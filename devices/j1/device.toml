@@ -35,31 +35,31 @@ status = "supported"
 # build has not booted on a J1 yet.
 [features]
 display = "untested" # simpledrm on iBoot's scanout, turned upright (rotation = <90>), as on the J2A; earlier a userspace dashboard drew to fb0 on the LCD.
-screen_off = "missing"
+screen_off = "untested" # Power darkens the panel through the PMU WLED with the buttons of linux#152, as on J2A
 backlight = "untested" # PMU WLED, from Cascadia PR #35; not run on orchard's build.
 gpu_desktop = "missing"
 touch = "untested" # Z2 bootload from userspace, then multitouch contacts on event0.
-buttons = "missing"
-accelerometer = "missing" # Needs linux#137 (not in orchard's kernel yet); seen working on J2A with it.
-gyroscope = "missing" # Needs linux#137 (not in orchard's kernel yet); seen working on J2A with it.
-light_sensor = "missing" # Needs linux#137 (not in orchard's kernel yet); seen working on J2A with it.
+buttons = "untested" # gpio-keys for Home, Hold, volume and the side switch from the shared iPad 3 tree (linux#152); seen working on J2A
+accelerometer = "untested" # linux#137, the shared iPad 3 tree; seen working on J2A.
+gyroscope = "untested" # linux#137, the shared iPad 3 tree; seen working on J2A.
+light_sensor = "untested" # linux#137, the shared iPad 3 tree; seen working on J2A.
 touch_id = "none"
-storage_read = "untested" # same SoC and NAND controller as J2A (linux#103, 2026-12-03): its read-only driver reads 32 GB units, the geometry measured on J2A.
+storage_read = "untested" # same SoC and NAND controller as J2A (linux#103, 2026-12-03): its read-only driver reads 32 GB units, the geometry measured on J2A.; 64 GB PPN 1.3 units read too (linux#155, measured on J2A)
 storage_write = "missing"
 wifi = "untested" # Joined WPA2 on 5 GHz and held a DHCP lease past 5 min; second USB complex brought up from userspace.
 bluetooth_input = "untested" # BCM4330 on UART3, from Cascadia PR #35.
 bluetooth_audio = "missing"
 cellular = "none"
 battery = "untested" # bq27xxx over HDQ (UART5 powered), from Cascadia PR #35.
-charging = "missing"
-charging_control = "missing" # Needs linux#139 (not in orchard's kernel yet); seen working on J2A with it.
-suspend = "missing"
-resume = "missing"
+charging = "untested" # D1974 adaptive charger from the shared iPad 3 tree (linux#139); seen working on J2A
+charging_control = "untested" # D1974 input current limit and arming (linux#139); seen working on J2A
+suspend = "untested" # s2idle for the 32-bit Apple SoCs (linux#161); seen working on J2A
+resume = "untested" # Home and Power wake it (linux#161, #152); seen working on J2A
 # The legacy PHY path now enables UPERF/USBREG too (not fatal if they do not answer); needs a J1 regression boot.
 usb_serial = "untested" # Root shell on ttyGS0.
 usb_network = "untested" # CDC Ethernet, pinged both ways.
 usb_host = "missing"
 audio_output = "untested" # I2S0 + CS42L63 speaker, from Cascadia PR #36.
 audio_input = "untested" # built-in and headset microphones on the CS42L63, from Cascadia PR #47.
-camera = "missing" # Needs linux#140 and firmware recipe for H4ISPFIRMWARE; seen working on J2A with it.
+camera = "missing" # The driver is in the kernel (linux#140); needs a firmware recipe for H4ISPFIRMWARE. Seen working on J2A with the firmware installed by hand.
 video_decode_hevc = "missing"
