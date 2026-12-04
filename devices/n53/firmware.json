@@ -35,9 +35,33 @@
         }
       },
       "sha256": "d173a651d02329a02d2f23c2859e1e54308a5e94da86ba729777efeb3503da08"
+    },
+    "N53.mtprops": {
+      "ipsw": {
+        "rootfs": "usr/share/firmware/multitouch/N53.mtprops"
+      },
+      "device": "/usr/share/firmware/multitouch/N53.mtprops",
+      "sha256": "3a2cb40865a52cd552508db374794480112dbb00d1e1fe6a94332be24597cd73"
     }
   },
   "outputs": [
+    {
+      "destination": "lib/firmware/apple/n51-fwstart.z2fw",
+      "sha256": "bfd7ad02e4a8c06e0181cb7ba655a2801a6d8bc574a27e78845dace49eb6cf6a",
+      "steps": [
+        {
+          "step": "z2fw-from-mtprops@3",
+          "input": "N53.mtprops",
+          "profile": "C1F57,3",
+          "packet": "Z2",
+          "touch_maximum": 1024,
+          "prox_maximum": 128,
+          "fll_mval": 6099,
+          "ref_clk_div": 2,
+          "clk32_clock_enable": 1
+        }
+      ]
+    },
     {
       "destination": "lib/firmware/apple/s5l8960x-smartio.bin",
       "sha256": "af3d61851d4a2dd53d7301d945d7ff3f0d94eef2e15947f1de2c9a8982708e33",
