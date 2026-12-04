@@ -13,6 +13,8 @@ is missing or empty.
 
 ### Devices
 
+- iPhone 8, 8 Plus and X: the GPU starts and runs compute work. Orchard
+  installs its firmware from the iPhone's own IPSW.
 - iPad mini 2 (Wi-Fi): the accelerometer works. The installed desktop turns
   the screen with the iPad.
 - iPads whose backlight is driven by the PMIC: the screen goes dark when the

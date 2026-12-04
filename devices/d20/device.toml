@@ -21,7 +21,7 @@ platform = "apple-16k"
 dtb = "t8015-d20" # arch/arm64/boot/dts/apple/<dtb>.dtb
 
 [firmware]
-recipe = "firmware.json" # Public recipe, not firmware bytes: the touch firmware (D20.mtprops C1F5D,3 and C1F5D,4), the AOP firmware and the PMP firmware (AppleT8015PMPFirmware in the kernelcache).
+recipe = "firmware.json" # Public recipe, not firmware bytes: the touch firmware (D20.mtprops C1F5D,3 and C1F5D,4), the AOP firmware, the PMP firmware (AppleT8015PMPFirmware in the kernelcache) and the GPU firmware (AGXFirmwareKextG10PRTBuddy in the kernelcache).
 
 [support]
 status = "supported"
@@ -33,7 +33,7 @@ tested_by = ["0xthe13"] # orchard#384: installed Orchard (2026-12-01)
 display = "working" # Installed system shown (0xthe13, orchard#384, 2026-12-01)
 screen_off = "untested" # Backlight off through apple_dwi_bl
 backlight = "untested"
-gpu_desktop = "missing"
+gpu_desktop = "missing" # The GPU firmware (from the recipe) boots and compute jobs run with the T8015 GPU driver (linux#119), seen on the D21; not run on this board yet. Drawing (geometry and fragment jobs) is not in the driver yet.
 touch = "untested" # apple_z2 on the D21 backend, D20 variant; the firmware of the unit's ADT personality (C1F5D,3 or C1F5D,4, both from D20.mtprops in the recipe; C1F5D,3 when the personality has no file). The D201 (same ADT touch node) works. 0xthe13's install had no touch with Orchard's stack; it worked only with his own unmerged changes (orchard#384, 2026-12-01)
 buttons = "untested" # macsmc-input (t8015 SMC): side button, volume, ring switch; the Home button is untraced
 accelerometer = "untested" # AOP with its firmware from the recipe, as on the D21 (same aopfw-iphone10aop image)

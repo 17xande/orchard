@@ -291,6 +291,16 @@
           "input": "BlueTool"
         }
       ]
+    },
+    {
+      "destination": "lib/firmware/apple/gfx-t8015.bin",
+      "sha256": "bd7b98e2833142d834bf3ac08dfc4a1d1f00d25a06ce04a67731a808a92bcc5c",
+      "steps": [
+        {
+          "step": "agx-g10p-firmware-from-kernelcache@1",
+          "input": "kernelcache"
+        }
+      ]
     }
   ]
 }
