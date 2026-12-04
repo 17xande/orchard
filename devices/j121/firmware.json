@@ -21,6 +21,13 @@
       },
       "sha256": "853be8f95f14740231c605cec954af5dd6d1994a66cfeb9513eb6dfcf706d90b"
     },
+    "BlueTool": {
+      "ipsw": {
+        "rootfs": "usr/sbin/BlueTool"
+      },
+      "device": "/usr/sbin/BlueTool",
+      "sha256": "1dd532b7f9fb25a5348011bad7041ce029b6bd990b68cfe9e5f076a073d1f5bf"
+    },
     "kernelcache": {
       "ipsw": {
         "kernelcache": true
@@ -303,6 +310,50 @@
         {
           "step": "copy@1",
           "input": "P-joyb_M-YSBU_V-u__m-4.1.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/BCM.apple,j121-USI.hcd",
+      "sha256": "d5b0ac90364bfc3ae9a5e0e7fd898e1ae4a253b0f82b09f61be8cb73094c109a",
+      "steps": [
+        {
+          "step": "bluetool-hcd@1",
+          "input": "BlueTool"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/BCM.apple,j121-MUR.hcd",
+      "sha256": "bafeb7cd4d42900d39f06df56b92aacc773b49728be22418a69c65876c8fa50f",
+      "steps": [
+        {
+          "step": "bluetool-hcd@1",
+          "input": "BlueTool"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/BCM.apple,j121-USI.regulatory",
+      "sha256": "b8a12b76d0d4b4b62a053bf905063beff647b35234328477dd40a6b42f7a431b",
+      "steps": [
+        {
+          "step": "bluetool-regulatory@1",
+          "input": "BlueTool",
+          "address": 4304523573,
+          "size": 210
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/BCM.apple,j121-MUR.regulatory",
+      "sha256": "b8a12b76d0d4b4b62a053bf905063beff647b35234328477dd40a6b42f7a431b",
+      "steps": [
+        {
+          "step": "bluetool-regulatory@1",
+          "input": "BlueTool",
+          "address": 4304523783,
+          "size": 210
         }
       ]
     },

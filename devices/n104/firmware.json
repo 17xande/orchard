@@ -1,0 +1,389 @@
+{
+  "schema": 2,
+  "device": "iPhone12,1",
+  "ipsw": {
+    "version": "17.7",
+    "build": "21H16",
+    "url": "https://updates.cdn-apple.com/2024FallFCS/fullrestores/062-78994/7B1C92E8-587E-4F7E-BB51-1DCADA45517B/iPhone12,1_17.7_21H16_Restore.ipsw",
+    "bytes": 7500812531,
+    "sha256": "8a68c431f2f5cce0c53d20a42930b898bcef7236cbd3efa307bcdc487375c82a"
+  },
+  "inputs": {
+    "P-moana-R_M-GODF_V-m__m-4.3.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/P-moana-R_M-GODF_V-m__m-4.3.txt"
+      },
+      "sha256": "cd434d71c92a174caea944630ba80c8825c8bc3a0d4e511e948ef61d97dd94bd"
+    },
+    "P-moana-R_M-GODF_V-m__m-4.5.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/P-moana-R_M-GODF_V-m__m-4.5.txt"
+      },
+      "sha256": "cd434d71c92a174caea944630ba80c8825c8bc3a0d4e511e948ef61d97dd94bd"
+    },
+    "P-moana-R_M-GODF_V-u__m-4.3.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/P-moana-R_M-GODF_V-u__m-4.3.txt"
+      },
+      "sha256": "1e6926a563d2babac63cbfe2f08143ed032fda62d7f339b1b112d970754440f4"
+    },
+    "P-moana-R_M-GODF_V-u__m-4.5.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/P-moana-R_M-GODF_V-u__m-4.5.txt"
+      },
+      "sha256": "1e6926a563d2babac63cbfe2f08143ed032fda62d7f339b1b112d970754440f4"
+    },
+    "P-moana-US_M-GODF_V-m__m-4.3.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/P-moana-US_M-GODF_V-m__m-4.3.txt"
+      },
+      "sha256": "cd434d71c92a174caea944630ba80c8825c8bc3a0d4e511e948ef61d97dd94bd"
+    },
+    "P-moana-US_M-GODF_V-m__m-4.5.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/P-moana-US_M-GODF_V-m__m-4.5.txt"
+      },
+      "sha256": "cd434d71c92a174caea944630ba80c8825c8bc3a0d4e511e948ef61d97dd94bd"
+    },
+    "P-moana-US_M-GODF_V-u__m-4.3.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/P-moana-US_M-GODF_V-u__m-4.3.txt"
+      },
+      "sha256": "1e6926a563d2babac63cbfe2f08143ed032fda62d7f339b1b112d970754440f4"
+    },
+    "P-moana-US_M-GODF_V-u__m-4.5.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/P-moana-US_M-GODF_V-u__m-4.5.txt"
+      },
+      "sha256": "1e6926a563d2babac63cbfe2f08143ed032fda62d7f339b1b112d970754440f4"
+    },
+    "P-moana_M-GODF_V-m__m-4.3.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/P-moana_M-GODF_V-m__m-4.3.txt"
+      },
+      "sha256": "cd434d71c92a174caea944630ba80c8825c8bc3a0d4e511e948ef61d97dd94bd"
+    },
+    "P-moana_M-GODF_V-u__m-4.3.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/P-moana_M-GODF_V-u__m-4.3.txt"
+      },
+      "sha256": "1e6926a563d2babac63cbfe2f08143ed032fda62d7f339b1b112d970754440f4"
+    },
+    "moana-R.clmb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/moana-R.clmb"
+      },
+      "sha256": "b15705d745215f4aacd912130df0824c36a1b48d7ec7904cc900f77d89a11414"
+    },
+    "moana-R.txcb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/moana-R.txcb"
+      },
+      "sha256": "7a888059d811585aa25c62cc92cff61030066bac746d8b9d4abe86b9c3138c01"
+    },
+    "moana-US.clmb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/moana-US.clmb"
+      },
+      "sha256": "880419660fedcbc8d571b4f7ddc9fa379b2540fe08fdfe4eeac161073ba85326"
+    },
+    "moana-US.txcb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/moana-US.txcb"
+      },
+      "sha256": "bce31f8126ac4be9f46b51a0aa28941d99fab359c86a6b504b8ba468a09617b5"
+    },
+    "moana.clmb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/moana.clmb"
+      },
+      "sha256": "ff539a3fb0d44495d0ccb101cca34272d5bd942df1df9e14f0341f52e6adb8f9"
+    },
+    "moana.trx": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/moana.trx"
+      },
+      "sha256": "7cee57e3faf82b7e518b34e637e538907e3e4fce1ce59cfa2692b33d4e40d320"
+    },
+    "moana.txcb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/moana.txcb"
+      },
+      "sha256": "777e826fb683c94541d3f9c1984bc52bcbd19175b2ef63eae79ce86bd6bcd098"
+    },
+    "BCM4378B1_21.5.529.3741_PCIE_Moana_OS_MUR_20231113.bin": {
+      "ipsw": {
+        "rootfs": "usr/share/firmware/bluetooth/BCM4378B1_21.5.529.3741_PCIE_Moana_OS_MUR_20231113.bin"
+      },
+      "sha256": "12c2537f0c578847b3e8d2f38964d1e54b6e707dbb42c86cc943caeb408dc5d5"
+    },
+    "BCM4378B1_21.5.529.3742_PCIE_Moana_OS_USI_20231113.bin": {
+      "ipsw": {
+        "rootfs": "usr/share/firmware/bluetooth/BCM4378B1_21.5.529.3742_PCIE_Moana_OS_USI_20231113.bin"
+      },
+      "sha256": "e993c33b7a61648de90299671760e393de582a4563e7b46cc90801c2f4cf5a18"
+    },
+    "BCM4378B1_CRBv3_Moana_OS_MUR_K_R_20190725.ptb": {
+      "ipsw": {
+        "rootfs": "usr/share/firmware/bluetooth/BCM4378B1_CRBv3_Moana_OS_MUR_K_R_20190725.ptb"
+      },
+      "sha256": "40c7685a3fc3f55ec345ace647e3785ec3cd1f324d286b900d848ffea965c013"
+    },
+    "BCM4378B1_CRBv3_Moana_OS_USI_K_R_20190725.ptb": {
+      "ipsw": {
+        "rootfs": "usr/share/firmware/bluetooth/BCM4378B1_CRBv3_Moana_OS_USI_K_R_20190725.ptb"
+      },
+      "sha256": "40c7685a3fc3f55ec345ace647e3785ec3cd1f324d286b900d848ffea965c013"
+    },
+    "N104_Multitouch.im4p": {
+      "ipsw": {
+        "zip": "Firmware/N104_Multitouch.im4p"
+      },
+      "sha256": "c0e09a061970a19dc827ad19d769c2847073df81ed293c297bc75e6569fe8e68"
+    }
+  },
+  "outputs": [
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,moana-GODF-m-4.3-R.txt",
+      "sha256": "cd434d71c92a174caea944630ba80c8825c8bc3a0d4e511e948ef61d97dd94bd",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-moana-R_M-GODF_V-m__m-4.3.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,moana-GODF-m-4.5-R.txt",
+      "sha256": "cd434d71c92a174caea944630ba80c8825c8bc3a0d4e511e948ef61d97dd94bd",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-moana-R_M-GODF_V-m__m-4.5.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,moana-GODF-u-4.3-R.txt",
+      "sha256": "1e6926a563d2babac63cbfe2f08143ed032fda62d7f339b1b112d970754440f4",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-moana-R_M-GODF_V-u__m-4.3.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,moana-GODF-u-4.5-R.txt",
+      "sha256": "1e6926a563d2babac63cbfe2f08143ed032fda62d7f339b1b112d970754440f4",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-moana-R_M-GODF_V-u__m-4.5.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,moana-GODF-m-4.3-US.txt",
+      "sha256": "cd434d71c92a174caea944630ba80c8825c8bc3a0d4e511e948ef61d97dd94bd",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-moana-US_M-GODF_V-m__m-4.3.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,moana-GODF-m-4.5-US.txt",
+      "sha256": "cd434d71c92a174caea944630ba80c8825c8bc3a0d4e511e948ef61d97dd94bd",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-moana-US_M-GODF_V-m__m-4.5.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,moana-GODF-u-4.3-US.txt",
+      "sha256": "1e6926a563d2babac63cbfe2f08143ed032fda62d7f339b1b112d970754440f4",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-moana-US_M-GODF_V-u__m-4.3.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,moana-GODF-u-4.5-US.txt",
+      "sha256": "1e6926a563d2babac63cbfe2f08143ed032fda62d7f339b1b112d970754440f4",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-moana-US_M-GODF_V-u__m-4.5.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,moana-GODF-m-4.3.txt",
+      "sha256": "cd434d71c92a174caea944630ba80c8825c8bc3a0d4e511e948ef61d97dd94bd",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-moana_M-GODF_V-m__m-4.3.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,moana-GODF-u-4.3.txt",
+      "sha256": "1e6926a563d2babac63cbfe2f08143ed032fda62d7f339b1b112d970754440f4",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-moana_M-GODF_V-u__m-4.3.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,moana-R.clm_blob",
+      "sha256": "b15705d745215f4aacd912130df0824c36a1b48d7ec7904cc900f77d89a11414",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "moana-R.clmb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,moana-R.txcap_blob",
+      "sha256": "7a888059d811585aa25c62cc92cff61030066bac746d8b9d4abe86b9c3138c01",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "moana-R.txcb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,moana-US.clm_blob",
+      "sha256": "880419660fedcbc8d571b4f7ddc9fa379b2540fe08fdfe4eeac161073ba85326",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "moana-US.clmb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,moana-US.txcap_blob",
+      "sha256": "bce31f8126ac4be9f46b51a0aa28941d99fab359c86a6b504b8ba468a09617b5",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "moana-US.txcb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,moana.clm_blob",
+      "sha256": "ff539a3fb0d44495d0ccb101cca34272d5bd942df1df9e14f0341f52e6adb8f9",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "moana.clmb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,moana.bin",
+      "sha256": "7cee57e3faf82b7e518b34e637e538907e3e4fce1ce59cfa2692b33d4e40d320",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "moana.trx"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,moana.txcap_blob",
+      "sha256": "777e826fb683c94541d3f9c1984bc52bcbd19175b2ef63eae79ce86bd6bcd098",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "moana.txcb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmbt4378b1-apple,moana-m.bin",
+      "sha256": "12c2537f0c578847b3e8d2f38964d1e54b6e707dbb42c86cc943caeb408dc5d5",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "BCM4378B1_21.5.529.3741_PCIE_Moana_OS_MUR_20231113.bin"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmbt4378b1-apple,moana-u.bin",
+      "sha256": "e993c33b7a61648de90299671760e393de582a4563e7b46cc90801c2f4cf5a18",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "BCM4378B1_21.5.529.3742_PCIE_Moana_OS_USI_20231113.bin"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmbt4378b1-apple,moana-m.ptb",
+      "sha256": "40c7685a3fc3f55ec345ace647e3785ec3cd1f324d286b900d848ffea965c013",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "BCM4378B1_CRBv3_Moana_OS_MUR_K_R_20190725.ptb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmbt4378b1-apple,moana-u.ptb",
+      "sha256": "40c7685a3fc3f55ec345ace647e3785ec3cd1f324d286b900d848ffea965c013",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "BCM4378B1_CRBv3_Moana_OS_USI_K_R_20190725.ptb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/n104-touch-C1FC2,2.bin",
+      "steps": [
+        {
+          "step": "im4p-payload@1",
+          "input": "N104_Multitouch.im4p"
+        },
+        {
+          "step": "hidspi-from-mtfw@2",
+          "profile": "C1FC2,2",
+          "hbpp_version": 259,
+          "blob_size": 1008
+        }
+      ],
+      "sha256": "a07f5ea8b6ceb0e7bb9c243930dda8d9b28bb86944723cc428a510ce4c9199b3"
+    },
+    {
+      "destination": "lib/firmware/apple/n104-touch-C1FC2,3.bin",
+      "steps": [
+        {
+          "step": "im4p-payload@1",
+          "input": "N104_Multitouch.im4p"
+        },
+        {
+          "step": "hidspi-from-mtfw@2",
+          "profile": "C1FC2,3",
+          "hbpp_version": 259,
+          "blob_size": 1008
+        }
+      ],
+      "sha256": "1b8df3386f33281bf67fc883c8caa44d6b3224c60d314e9f38536aaf614ae4d7"
+    }
+  ]
+}

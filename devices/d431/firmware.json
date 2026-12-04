@@ -1,0 +1,373 @@
+{
+  "schema": 2,
+  "device": "iPhone12,5",
+  "ipsw": {
+    "version": "17.7",
+    "build": "21H16",
+    "url": "https://updates.cdn-apple.com/2024FallFCS/fullrestores/062-79021/D1C2EDBF-4F40-407A-B2C5-C0D92E0FA251/iPhone12,3,iPhone12,5_17.7_21H16_Restore.ipsw",
+    "bytes": 7649269724,
+    "sha256": "a7aecccd1f8ebbd146d2e4f31b272549e5414139188a52fc2db82182ac9cdaaa"
+  },
+  "inputs": {
+    "P-tala-R_M-GODF_V-m__m-4.3.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/P-tala-R_M-GODF_V-m__m-4.3.txt"
+      },
+      "sha256": "7777d4cf23d098d298d47750922d83f901c7f67f2c38d463a331aa0b57378f23"
+    },
+    "P-tala-R_M-GODF_V-m__m-4.5.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/P-tala-R_M-GODF_V-m__m-4.5.txt"
+      },
+      "sha256": "7777d4cf23d098d298d47750922d83f901c7f67f2c38d463a331aa0b57378f23"
+    },
+    "P-tala-R_M-GODF_V-u__m-4.3.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/P-tala-R_M-GODF_V-u__m-4.3.txt"
+      },
+      "sha256": "dd4c4594eb09be2bd0b57d67680c683bd68358a540bae47b1365a0c25672e4c9"
+    },
+    "P-tala-R_M-GODF_V-u__m-4.5.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/P-tala-R_M-GODF_V-u__m-4.5.txt"
+      },
+      "sha256": "dd4c4594eb09be2bd0b57d67680c683bd68358a540bae47b1365a0c25672e4c9"
+    },
+    "P-tala-US_M-GODF_V-m__m-4.3.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/P-tala-US_M-GODF_V-m__m-4.3.txt"
+      },
+      "sha256": "7777d4cf23d098d298d47750922d83f901c7f67f2c38d463a331aa0b57378f23"
+    },
+    "P-tala-US_M-GODF_V-m__m-4.5.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/P-tala-US_M-GODF_V-m__m-4.5.txt"
+      },
+      "sha256": "7777d4cf23d098d298d47750922d83f901c7f67f2c38d463a331aa0b57378f23"
+    },
+    "P-tala-US_M-GODF_V-u__m-4.3.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/P-tala-US_M-GODF_V-u__m-4.3.txt"
+      },
+      "sha256": "dd4c4594eb09be2bd0b57d67680c683bd68358a540bae47b1365a0c25672e4c9"
+    },
+    "P-tala-US_M-GODF_V-u__m-4.5.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/P-tala-US_M-GODF_V-u__m-4.5.txt"
+      },
+      "sha256": "dd4c4594eb09be2bd0b57d67680c683bd68358a540bae47b1365a0c25672e4c9"
+    },
+    "P-tala_M-GODF_V-m__m-4.3.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/P-tala_M-GODF_V-m__m-4.3.txt"
+      },
+      "sha256": "7777d4cf23d098d298d47750922d83f901c7f67f2c38d463a331aa0b57378f23"
+    },
+    "P-tala_M-GODF_V-u__m-4.3.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/P-tala_M-GODF_V-u__m-4.3.txt"
+      },
+      "sha256": "dd4c4594eb09be2bd0b57d67680c683bd68358a540bae47b1365a0c25672e4c9"
+    },
+    "tala-R.clmb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/tala-R.clmb"
+      },
+      "sha256": "13b229772e833aebcdddb9c77e743d632354cdb410d8feeedc1e97f8f9cbd8cc"
+    },
+    "tala-R.txcb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/tala-R.txcb"
+      },
+      "sha256": "4c86d3ea1d2f8ae16c725d611e698a38f35e9300f9180e9ae05de8e41c482a6b"
+    },
+    "tala-US.clmb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/tala-US.clmb"
+      },
+      "sha256": "623d08c9f7db9f4c0763023d6077a73b69281a7c3fc3bfe5f442c64dd0ffb61b"
+    },
+    "tala-US.txcb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/tala-US.txcb"
+      },
+      "sha256": "67b58fefbfa356bfc5822c1d79d3c51d6abced33cc5b5837a9a6ce521c2ab886"
+    },
+    "tala.clmb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/tala.clmb"
+      },
+      "sha256": "9ad2c0dd513e3b9e99da2247de68cf34eed5e8984991a06e1e1c43daaa587db8"
+    },
+    "tala.trx": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/tala.trx"
+      },
+      "sha256": "fba42830be9905c1c8e1bfb742da3fed0428da791ae8211a8abb88fec7b052ab"
+    },
+    "tala.txcb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/tala.txcb"
+      },
+      "sha256": "0da45c5cfade0b01646bb58e8083de3efe18bc732f62b3b0f0a60ac3360f5671"
+    },
+    "BCM4378B1_21.5.529.3743_PCIE_Tala_OS_MUR_20231113.bin": {
+      "ipsw": {
+        "rootfs": "usr/share/firmware/bluetooth/BCM4378B1_21.5.529.3743_PCIE_Tala_OS_MUR_20231113.bin"
+      },
+      "sha256": "ad3c32509bd263b7b654fc436f2ccd423e41ef5c961e1915fc7dee2661af46bd"
+    },
+    "BCM4378B1_21.5.529.3744_PCIE_Tala_OS_USI_20231113.bin": {
+      "ipsw": {
+        "rootfs": "usr/share/firmware/bluetooth/BCM4378B1_21.5.529.3744_PCIE_Tala_OS_USI_20231113.bin"
+      },
+      "sha256": "ed3035960751b89f577312e6e8b78be2ce5cd6e6edcd8b359824b3bb247922b7"
+    },
+    "BCM4378B1_CRBv2_Tala_OS_MUR_K_R_20190725.ptb": {
+      "ipsw": {
+        "rootfs": "usr/share/firmware/bluetooth/BCM4378B1_CRBv2_Tala_OS_MUR_K_R_20190725.ptb"
+      },
+      "sha256": "610c6291e6b50a752d68387a341033f161850731e09d2550325e1aa4fb0efdd2"
+    },
+    "BCM4378B1_CRBv2_Tala_OS_USI_K_R_20190725.ptb": {
+      "ipsw": {
+        "rootfs": "usr/share/firmware/bluetooth/BCM4378B1_CRBv2_Tala_OS_USI_K_R_20190725.ptb"
+      },
+      "sha256": "610c6291e6b50a752d68387a341033f161850731e09d2550325e1aa4fb0efdd2"
+    },
+    "D431_Multitouch.im4p": {
+      "ipsw": {
+        "zip": "Firmware/D431_Multitouch.im4p"
+      },
+      "sha256": "4cb756c3b9141b1cd525d4155cdba0a6102295669730a91d2a8aea551f211da4"
+    }
+  },
+  "outputs": [
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,tala-GODF-m-4.3-R.txt",
+      "sha256": "7777d4cf23d098d298d47750922d83f901c7f67f2c38d463a331aa0b57378f23",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-tala-R_M-GODF_V-m__m-4.3.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,tala-GODF-m-4.5-R.txt",
+      "sha256": "7777d4cf23d098d298d47750922d83f901c7f67f2c38d463a331aa0b57378f23",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-tala-R_M-GODF_V-m__m-4.5.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,tala-GODF-u-4.3-R.txt",
+      "sha256": "dd4c4594eb09be2bd0b57d67680c683bd68358a540bae47b1365a0c25672e4c9",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-tala-R_M-GODF_V-u__m-4.3.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,tala-GODF-u-4.5-R.txt",
+      "sha256": "dd4c4594eb09be2bd0b57d67680c683bd68358a540bae47b1365a0c25672e4c9",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-tala-R_M-GODF_V-u__m-4.5.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,tala-GODF-m-4.3-US.txt",
+      "sha256": "7777d4cf23d098d298d47750922d83f901c7f67f2c38d463a331aa0b57378f23",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-tala-US_M-GODF_V-m__m-4.3.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,tala-GODF-m-4.5-US.txt",
+      "sha256": "7777d4cf23d098d298d47750922d83f901c7f67f2c38d463a331aa0b57378f23",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-tala-US_M-GODF_V-m__m-4.5.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,tala-GODF-u-4.3-US.txt",
+      "sha256": "dd4c4594eb09be2bd0b57d67680c683bd68358a540bae47b1365a0c25672e4c9",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-tala-US_M-GODF_V-u__m-4.3.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,tala-GODF-u-4.5-US.txt",
+      "sha256": "dd4c4594eb09be2bd0b57d67680c683bd68358a540bae47b1365a0c25672e4c9",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-tala-US_M-GODF_V-u__m-4.5.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,tala-GODF-m-4.3.txt",
+      "sha256": "7777d4cf23d098d298d47750922d83f901c7f67f2c38d463a331aa0b57378f23",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-tala_M-GODF_V-m__m-4.3.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,tala-GODF-u-4.3.txt",
+      "sha256": "dd4c4594eb09be2bd0b57d67680c683bd68358a540bae47b1365a0c25672e4c9",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-tala_M-GODF_V-u__m-4.3.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,tala-R.clm_blob",
+      "sha256": "13b229772e833aebcdddb9c77e743d632354cdb410d8feeedc1e97f8f9cbd8cc",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "tala-R.clmb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,tala-R.txcap_blob",
+      "sha256": "4c86d3ea1d2f8ae16c725d611e698a38f35e9300f9180e9ae05de8e41c482a6b",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "tala-R.txcb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,tala-US.clm_blob",
+      "sha256": "623d08c9f7db9f4c0763023d6077a73b69281a7c3fc3bfe5f442c64dd0ffb61b",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "tala-US.clmb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,tala-US.txcap_blob",
+      "sha256": "67b58fefbfa356bfc5822c1d79d3c51d6abced33cc5b5837a9a6ce521c2ab886",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "tala-US.txcb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,tala.clm_blob",
+      "sha256": "9ad2c0dd513e3b9e99da2247de68cf34eed5e8984991a06e1e1c43daaa587db8",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "tala.clmb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,tala.bin",
+      "sha256": "fba42830be9905c1c8e1bfb742da3fed0428da791ae8211a8abb88fec7b052ab",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "tala.trx"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,tala.txcap_blob",
+      "sha256": "0da45c5cfade0b01646bb58e8083de3efe18bc732f62b3b0f0a60ac3360f5671",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "tala.txcb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmbt4378b1-apple,tala-m.bin",
+      "sha256": "ad3c32509bd263b7b654fc436f2ccd423e41ef5c961e1915fc7dee2661af46bd",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "BCM4378B1_21.5.529.3743_PCIE_Tala_OS_MUR_20231113.bin"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmbt4378b1-apple,tala-u.bin",
+      "sha256": "ed3035960751b89f577312e6e8b78be2ce5cd6e6edcd8b359824b3bb247922b7",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "BCM4378B1_21.5.529.3744_PCIE_Tala_OS_USI_20231113.bin"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmbt4378b1-apple,tala-m.ptb",
+      "sha256": "610c6291e6b50a752d68387a341033f161850731e09d2550325e1aa4fb0efdd2",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "BCM4378B1_CRBv2_Tala_OS_MUR_K_R_20190725.ptb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmbt4378b1-apple,tala-u.ptb",
+      "sha256": "610c6291e6b50a752d68387a341033f161850731e09d2550325e1aa4fb0efdd2",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "BCM4378B1_CRBv2_Tala_OS_USI_K_R_20190725.ptb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/d431-touch-C1FC1,1.bin",
+      "steps": [
+        {
+          "step": "im4p-payload@1",
+          "input": "D431_Multitouch.im4p"
+        },
+        {
+          "step": "hidspi-from-mtfw@2",
+          "profile": "C1FC1,1",
+          "hbpp_version": 259,
+          "blob_size": 1008
+        }
+      ],
+      "sha256": "09c19ed48a6c355587bb7d076ad12e9b2b1fd90ba01c1188ea996ec302ed2517"
+    }
+  ]
+}

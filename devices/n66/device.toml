@@ -50,7 +50,7 @@ bluetooth_audio = "working" # Bose QC45 pairs in Omarchy A as an A2DP audio sink
 cellular = "missing"
 battery = "working" # bq27540 over HDQ through the SN2400 switch: capacity, voltage, current, temperature, charge (RAM boot 2026-11-23)
 charging = "working" # SN2400, awake: Mac port at its 500 mA grant, about +0.25 A; Apple wall adapter at a 1.42 A input limit, +0.8-0.9 A. Input follows the battery temperature (2026-11-24). Asleep it is held at 300 mA
-charging_control = "missing" # The SN2400 driver has no writable limit yet
+charging_control = "working" # SN2400 (linux#130, #112): charge end/start thresholds, charge_behaviour (inhibit-charge, force-discharge) and constant_charge_current. #112 tested on an iPhone 6s Plus by ricktav (RAM boot, Mac port); not yet tested: the current cap at a wall adapter, the hold across suspend
 suspend = "working" # s2idle from idle and from Power, 6 of 6 (3 s to 9 min), wakes on Home and Power; cable plugged in asleep (Omarchy A from storage, 2026-11-23). With the AOP running it needs the AOP GPIO domain kept on (t8010/0048): pm_test=platform and a Power wake, the AOP still answering after (RAM boot, 2026-11-24)
 resume = "working" # every one of the 6 sleeps woke on Home or Power with the screen back in 1-15 ms and the USB network back (Omarchy A from storage, 2026-11-23)
 usb_serial = "working" # the CDC ACM gadget comes up at every RAM boot as the Mac's /dev/cu.usbmodem port (orchard run waits for it), many boots 2026-11-22 to 2026-11-26
