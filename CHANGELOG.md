@@ -20,8 +20,19 @@ is missing or empty.
   long sessions.
 - iPad mini 3 (Wi-Fi): the gyroscope and compass work, and it charges, from a
   computer's USB port and from an Apple wall charger (en3r0).
+- iPad Pro (10.5-inch, Wi-Fi) (J207): verified on installed Omarchy A 0.4.8 —
+  backlight, buttons, accelerometer (auto-rotate), gyroscope, ambient light
+  sensors, Wi-Fi, battery status, speakers, headphones, microphones, USB serial
+  and network, hardware HEVC decoding, and s2idle suspend/resume all work (grierj).
+- iPhone 7 and 7 Plus: a sound profile for their sound card, so the desktop
+  picks the loudspeakers and the built-in microphone by default.
 - iPad 3 (GSM): backlight, battery status, speakers, microphone and USB serial
   work (alistairreay).
+
+### Simulator
+
+- `simulator/setup` makes the simulator's disk from a local `orchard build` of
+  Omarchy A (`simulator/setup --replace DIR`), without downloading a release.
 
 ## [0.3.22] - 2026-12-03
 

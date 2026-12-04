@@ -19,24 +19,24 @@ Driver: this board's device tree has not been read yet (`tools/catalog/generate 
 - ❌ **GPU desktop**: 2026-12-04: SGX543MP4 rev 1.2.2 (4 cores) + 12H321 sgx543.fw microkernel booted and passed 20/20 2D fills (341 us each); Mesa desktop not yet run.
 - ✅ **Touchscreen**: 2026-12-03: drove the Omarchy A desktop; touchscreen-inverted-y, lost-frame lift (apple-z2).
 - ❌ **Buttons**
-- ✅ **Accelerometer**: 2026-12-04: ST LIS331DLH (i2c2 @ 0x19, WHO_AM_I 0x32), live ~9.52 m/s^2 vector (linux#137).
-- ✅ **Gyroscope**: 2026-12-04: ST L3G4200D (i2c2 @ 0x68, WHO_AM_I 0xd3), live 3-axis angular velocity; 0x6a absent (linux#137).
-- ✅ **Light sensor**: 2026-12-04: TAOS TSL2581 (i2c2 @ 0x39, ID 0x93), proportional raw counts across gain 1/16/111 (linux#137).
+- ❌ **Accelerometer**: Needs linux#137 (not in orchard's kernel yet). 2026-12-04: ST LIS331DLH (i2c2 @ 0x19) read live values on a 64 GB unit with that change.
+- ❌ **Gyroscope**: Needs linux#137 (not in orchard's kernel yet). 2026-12-04: ST L3G4200D (i2c2 @ 0x68) read live values on a 64 GB unit with that change.
+- ❌ **Light sensor**: Needs linux#137 (not in orchard's kernel yet). 2026-12-04: TAOS TSL2581 (i2c2 @ 0x39) read live values on a 64 GB unit with that change.
 - – **Touch ID**
 - ✅ **Internal storage read**: 2026-12-03: Omarchy A ran from LwVM partition 3 through the read-only NAND driver and SFTL on 8 KiB pages (32 GB PPN 1.6); 64 GB PPN 1.3 geometry also probed read-only.
 - ❌ **Internal storage write**: the NAND driver is read-only: no program or erase path; the root is written from iOS.
 - 🤔 **Wi-Fi**: 2026-12-04: BCM4330 firmware loaded, wlan0 up and scanned 2.4 GHz + 5 GHz SSIDs; WPA2 association not tried.
-- 🤔 **Bluetooth input devices**: 2026-12-04: BCM4330B1 on UART3 loaded Mike Module patchram (build 1367 from 12H321 BlueTool) and completed live BLE scans; HID pairing not tried yet.
+- ❌ **Bluetooth input devices**: 2026-12-04: BLE scans worked with BCM4330B1 patchram carved from iOS by hand; the firmware recipe does not install it yet.
 - ❌ **Bluetooth audio**
 - ❌ **Cellular**: baseband (n90) present in the ADT, left unclaimed.
 - ✅ **Battery status**: 2026-12-04: apple-hdq-battery on UART5 reports live capacity (92%), voltage (4.031-4.055 V), current (-63 to +242 mA), temp (31.3 C) and cycle count (632).
-- ✅ **Charging**: 2026-12-04: PMU 0x3e raised 0x02 -> 0x4a (~1000 mA); net positive charging (+242 mA, status=Charging) confirmed with backlight at 200/2047.
+- 🤔 **Charging**: 2026-12-04: charged at +242 mA (status=Charging) only after raising the PMU input limit by hand (0x3e 0x02 -> 0x4a); nothing in orchard does that yet.
 - ❌ **Charging control**
 - ❌ **Suspend**
 - ❌ **Resume**
 - ✅ **USB serial**: 2026-12-04: root shell on ttyGS0 over g_serial.
 - 🤔 **USB network**: CDC ECM, link-local; bulk NAND dumps at up to 5.9 MB/s (note: macOS 27 AppleUserECM can stall EP0 on g_cdc).
-- ✅ **USB host**: 2026-12-04: EHCI for the Wi-Fi HSIC (BCM4330).
+- 🤔 **USB host**: EHCI drives the internal Wi-Fi HSIC link (2026-12-04); devices on the dock port not tried.
 - ✅ **Speakers**: 2026-12-04: I2S0 + CS42L63 (i2c0 @ 0x4a, ID 42 a6 30 rev b0), 440/880 Hz sine playback at 48 kHz.
 - ✅ **Microphone**: 2026-12-04: CS42L63 internal mic captured 880 Hz speaker tone at 39.1x SNR (mean_abs 41.1 -> 1608.5, peak 2710).
 - ❌ **Cameras**
