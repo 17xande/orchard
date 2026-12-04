@@ -657,6 +657,7 @@
       "buttons",
       "storage_read",
       "storage_write",
+      "touch",
       "usb_network",
       "usb_serial"
     ],
@@ -666,6 +667,7 @@
       "buttons",
       "storage_read",
       "storage_write",
+      "touch",
       "usb_network",
       "usb_serial"
     ],
