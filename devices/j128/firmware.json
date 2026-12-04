@@ -83,6 +83,15 @@
         "zip": "Firmware/AOP/aopfw-ipad6baop.im4p"
       },
       "sha256": "596bb6f4d1da6388f7e77a2a5345dccc1fcbde8f75ceae9fefab43037e9a309a"
+    },
+    "kernelcache": {
+      "ipsw": {
+        "kernelcache": true
+      },
+      "device": {
+        "kernelcache": "active"
+      },
+      "sha256": "d644b284f324ad6d16d2d564608bf3443838fd8cea122472270dabb834a0004e"
     }
   },
   "outputs": [
@@ -215,6 +224,27 @@
         {
           "step": "aop-image@1",
           "coprocessor": "AOP_ext"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/s8001-smartio.bin",
+      "pending": "requires AppleS8001SmartIO in smartio-from-kernelcache@2 in OrchardLinux/tools",
+      "steps": [
+        {
+          "step": "smartio-from-kernelcache@2",
+          "input": "kernelcache",
+          "kext": "com.apple.driver.AppleS8001SmartIO"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/vxd-deva.bin",
+      "sha256": "bf5167652e81540471aaca141943fd33d71c3990c137f145471305f5f5ade83b",
+      "steps": [
+        {
+          "step": "vxd-firmware-from-kernelcache@1",
+          "input": "kernelcache"
         }
       ]
     }
