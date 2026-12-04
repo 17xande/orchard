@@ -13,6 +13,10 @@ is missing or empty.
 
 ### Devices
 
+- iPhone 5s (GSM): the touchscreen and Wi-Fi work, verified on installed
+  Omarchy A 0.4.8. Orchard builds their firmware from the iPhone's own IPSW.
+  The iPhone 5s (Global) gets the same support, with the Wi-Fi firmware
+  for its own module.
 - iPad Pro 2 (12.9-inch Cellular, 10.5-inch Wi-Fi and Cellular) (J121, J207,
   J208): Bluetooth Patchram and regulatory firmware are extracted from iPadOS
   (USI and MUR modules); Bluetooth audio (A2DP playback and HFP mic) and input
