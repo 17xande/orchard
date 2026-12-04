@@ -44,6 +44,7 @@ is missing or empty.
   forced GPU desktop, sleep and no service of the simulator's inside. Power
   puts it to sleep and wakes it again, as a tablet's button does. The GPU and
   Software Desktop menu and turning the frame are gone with the service.
+- The simulator's screen comes back after sleep (it stayed dark after waking).
 
 ## [0.3.22] - 2026-12-03
 
