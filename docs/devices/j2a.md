@@ -25,7 +25,7 @@ Driver: this board's device tree has not been read yet (`tools/catalog/generate 
 - – **Touch ID**
 - ✅ **Internal storage read**: 2026-12-03: Omarchy A ran from LwVM partition 3 through the read-only NAND driver and SFTL on 8 KiB pages (32 GB PPN 1.6); 64 GB PPN 1.3 geometry also probed read-only.
 - ❌ **Internal storage write**: the NAND driver is read-only: no program or erase path; the root is written from iOS.
-- 🤔 **Wi-Fi**: 2026-12-04: BCM4330 firmware loaded, wlan0 up and scanned 2.4 GHz + 5 GHz SSIDs; WPA2 association not tried.
+- ✅ **Wi-Fi**: 2026-12-04: BCM4330 wlan0 associated via WPA2-PSK (CCMP, -48 dBm, 65 MBit/s), obtained DHCP lease, and passed 4/4 gateway + internet ping (0% loss).
 - ❌ **Bluetooth input devices**: 2026-12-04: BLE scans worked with BCM4330B1 patchram carved from iOS by hand; the firmware recipe does not install it yet.
 - ❌ **Bluetooth audio**
 - ❌ **Cellular**: baseband (n90) present in the ADT, left unclaimed.
