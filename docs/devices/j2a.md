@@ -16,7 +16,7 @@ Driver: this board's device tree has not been read yet (`tools/catalog/generate 
 - ✅ **Display**: 2026-12-03: iBoot's scanout, portrait (simpledrm with rotation = <90>; earlier simplefb with fbcon rotated).
 - ❌ **Screen on/off**
 - ✅ **Backlight**: 2026-12-04: PMU WLED cycled 1658 -> 400 -> 200 -> 1658 / 2047 on 64 GB unit.
-- ❌ **GPU desktop**: 2026-12-04: SGX543MP4 rev 1.2.2 (4 cores) + 12H321 sgx543.fw microkernel booted and passed 20/20 2D fills (341 us each); Mesa desktop not yet run.
+- ❌ **GPU desktop**: Needs linux#153 + ARMv7 SGX Mesa package. 2026-12-04: SGX543MP4 rev 1.2.2 (4 cores) + 12H321 sgx543.fw + gl-event.pds passed Cascadia Mesa 26.1.8 GLES2 suite and 2048x1536 KMS/GBM zero-copy CLCD scanout (glkms 40.3 FPS, tux-gpudemo 31.6 FPS).
 - ✅ **Touchscreen**: 2026-12-03: drove the Omarchy A desktop; touchscreen-inverted-y, lost-frame lift (apple-z2).
 - ❌ **Buttons**
 - ❌ **Accelerometer**: Needs linux#137 (not in orchard's kernel yet). 2026-12-04: ST LIS331DLH (i2c2 @ 0x19) read live values on a 64 GB unit with that change.

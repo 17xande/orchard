@@ -70,17 +70,22 @@ stalls EP0 on the composite `g_cdc` gadget):
   `13G37` `usr/sbin/BlueTool` (`bluetool-hcd@1`). Loading `lib/firmware/brcm/BCM4330B1.hcd` brings `hci0` UP RUNNING
   (build `1367`), discovers nearby BLE devices, and pairs/bonds a BLE HID remote (`UUID 0x1812`) via BlueZ 5.86 +
   `/dev/uhid`, binding live mouse (`REL_X`/`REL_WHEEL`) and keyboard (typing live on the console) input devices.
-- **Firmware recipe (`12H321` IPSW):** All five inputs (`J2a.mtprops`, `mike.trx`, `mike.txt`, `usr/sbin/BlueTool`,
-  and `kernelcache.release.j2a`) were verified against the recipe's four outputs (`lib/firmware/J2a.mtprops`,
-  `lib/firmware/brcm/brcmfmac4330.bin` via `trx-add-nvram@1` with placeholder MAC `02:00:00:00:00:00`,
-  `lib/firmware/brcm/BCM4330B1.hcd` via `bluetool-hcd@1`, and `lib/firmware/apple/sgx543.fw` via
+- **Firmware recipe (`12H321` IPSW):** All six inputs (`J2a.mtprops`, `mike.trx`, `mike.txt`, `usr/sbin/BlueTool`,
+  `kernelcache.release.j2a`, and `gl-event.pds` at byte range `[4647896, 168]` of
+  `System/Library/Caches/com.apple.dyld/dyld_shared_cache_armv7`) were verified against the recipe's five outputs
+  (`lib/firmware/J2a.mtprops`, `lib/firmware/brcm/brcmfmac4330.bin` via `trx-add-nvram@1` with placeholder MAC
+  `02:00:00:00:00:00`, `lib/firmware/brcm/BCM4330B1.hcd` via `bluetool-hcd@1`, `lib/firmware/apple/sgx543.fw` via
   `sgx543-from-kernelcache@1` with `build = "12H321"`, sha256
-  `ede4fb4db56c27e2dfad64a038e179b0849fb1ff96b69f39f2e1b4ba96d11542`). `J2a.mtprops`, `mike.trx`, `mike.txt`, and the
-  extracted `BCM4330B1.hcd` are byte-identical between `12H321` and `13G37`.
+  `ede4fb4db56c27e2dfad64a038e179b0849fb1ff96b69f39f2e1b4ba96d11542`, and `lib/firmware/apple/sgx543-j2a/gl-event.pds`,
+  sha256 `a1b855d41993968b40005e886f7ac11c8c3abb42aa0987e005eec4e6cb2a2285`). `J2a.mtprops`, `mike.trx`, `mike.txt`,
+  and the extracted `BCM4330B1.hcd` are byte-identical between `12H321` and `13G37`.
 - **64 GB NAND (read-only `/dev/h2fmi-ro` probe):** All four packages (`bus 0/1`, `ce 0/1`, `ce-bitmap = 0x303`)
   answer `"PPN" 01 00 03` (PPN 1.3): 4 CAUs (`cau_bits = 2`, 16 lanes total), 2064 blocks/CAU (`12` bits), 256
   pages/block (128 SLC, `8` bits), 8224 B raw page (8 KiB data + 32 B OOB, 2 chunks).
 - **GPU (`SGX543MP4`):** With `sgx543.fw` extracted from `iPad3,3`'s `12H321` `kernelcache.release.j2a` (`IMGSGX543`
-  `__data = 0x16094`, `__const = 0x730`), `apple-sgx` powered on all 4 cores (`SGX543MP4 rev 1.2.2`,
-  `MASTER_CORE_ID = 0x01194401`), booted the microkernel (`host[0] 0x00000001`), and passed `bench 20` (20/20 2D fills
-  in 6822 µs, 341 µs/fill, zero `BIF_FAULT`).
+  `__data = 0x16094`, `__const = 0x730`) and `gl-event.pds`, `apple-sgx` powered on all 4 cores (`SGX543MP4 rev 1.2.2`,
+  `MASTER_CORE_ID = 0x01194401`), booted the microkernel (`host[0] 0x00000001`), passed `bench 20` (20/20 2D fills in
+  6822 µs, 341 µs/fill), and passed Cascadia's ARMv7 Gallium SGX Mesa 26.1.8 OpenGL ES 2.0 suite (`glclear` 10/10,
+  `gltri` 11/11, `glfs` 40/40, `gltex` 14/14, `glblend` 29/29, `gldepth` 12/12, `glsize` 15/15, `glspeed` 23,713
+  draws/s) plus onscreen `2048×1536` KMS/GBM direct scanout (`glkms` 40.3 FPS, `tux-gpudemo` 31.6 FPS with bloom /
+  37.9 FPS without, 572/572 zero-copy CLCD layer flips, zero `BIF_FAULT`, zero microkernel lockups).
