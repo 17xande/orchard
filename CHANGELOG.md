@@ -13,6 +13,10 @@ is missing or empty.
 
 ### Devices
 
+- iPad Pro 2 (12.9-inch Cellular, 10.5-inch Wi-Fi and Cellular) (J121, J207,
+  J208): Bluetooth Patchram and regulatory firmware are extracted from iPadOS
+  (USI and MUR modules); Bluetooth audio (A2DP playback and HFP mic) and input
+  (HID keyboard) verified on J207 (grierj).
 - iPhone 8, 8 Plus and X: the GPU starts and runs compute work. Orchard
   installs its firmware from the iPhone's own IPSW.
 - iPad mini 2 (Wi-Fi): the accelerometer works. The installed desktop turns
