@@ -35,6 +35,12 @@ is missing or empty.
   Wi-Fi model gets the same support. Touch needs the next tools release to
   build its firmware.
 
+### Install & launch
+
+- Devices on iOS 12.2 to 13.7, the iPhone 5s, iPad Air and iPad mini 2 and 3
+  included, can make room for Linux without DFU mode and from any computer:
+  the Amethyst route comes first for them (`orchard resize --amethyst`).
+
 ### Simulator
 
 - `simulator/setup` makes the simulator's disk from a local `orchard build` of
