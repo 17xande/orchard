@@ -65,5 +65,3 @@ What still needs a J120 is tracked in
 5. The PMGR reset read-back on the other SoCs (J71b first).
 6. Boot from internal storage: an m1n1 NVMe backend for `apcie,t8011`.
 7. The storage write limits and the charging window, once qualified.
-8. Firmware recipes for J121, J207 and J208 (Wi-Fi joyb/angera/angerb,
-   touch J121/J207/J208.mtprops, Bluetooth).

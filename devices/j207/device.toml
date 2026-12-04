@@ -21,7 +21,7 @@ platform = "apple-16k"
 dtb = "t8011-j207" # arch/arm64/boot/dts/apple/<dtb>.dtb
 
 [firmware]
-recipe = "firmware.json" # Touch, BCM4355 C0 Wi-Fi, AOP, SmartIO, VXD and G9G GPU firmware, as on the J120.
+recipe = "firmware.json" # Touch, BCM4355 C0 Wi-Fi and Bluetooth, AOP, SmartIO, VXD and G9G GPU firmware, as on the J120.
 
 [support]
 status = "supported"
@@ -45,8 +45,8 @@ touch_id = "missing"
 storage_read = "working" # installed system boots from internal NVMe flash (confirmed on J207 Omarchy A 0.4.8, 2026-12-03)
 storage_write = "working" # Omarchy A 0.4.8 installed to internal NVMe flash (confirmed on J207, 2026-12-03)
 wifi = "working" # BCM4355 C0 (rev 10, PCIe port 2, brcmfmac on wld0): WPA2/WPA3 association, DHCP, ping 1.1.1.1 (~23 ms, 0% loss), survives s2idle suspend/resume (2026-12-03)
-bluetooth_input = "missing" # BCM4355 C0 as on the J120; its Patchram for this board is not in the recipe yet
-bluetooth_audio = "missing" # see bluetooth_input
+bluetooth_input = "working" # BCM4355 C0 (AngerA USI/MUR Patchram and regulatory table in recipe): hci0 up with BCM.apple,j207-MUR.hcd + regulatory, factory MAC; Logitech K480 Bluetooth keyboard paired and typed into terminal (2026-12-04)
+bluetooth_audio = "working" # Jaybird Vista 2 paired via Control Center: A2DP stereo playback (L/R/both) and HFP microphone capture/playback verified through PipeWire (2026-12-04)
 cellular = "none" # Wi-Fi model (iPad7,3); the cellular 10.5-inch iPad Pro (J208) is a separate board
 battery = "working" # BQ27540 on UART5 HDQ reports live status, capacity, voltage, current, temperature and cycle count (2026-12-03)
 charging = "untested" # D2355 Tristar charger (apple,d2355-tristar-charger): Apple MacBook Air brick via USB-A-to-Lightning identified as DCP (max 1.5 A), ramped input_current_limit 180 -> 980 mA (battery draw -1.90 A -> -1.00 A) before VBUS guard tripped at 4736 mV on cable sag and dropped to 80 mA; Anker Zolo 50 W via same USB-A cable stayed at 80 mA; positive net charge current not yet observed (2026-12-03)

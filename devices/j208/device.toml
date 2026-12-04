@@ -21,7 +21,7 @@ platform = "apple-16k"
 dtb = "t8011-j208" # arch/arm64/boot/dts/apple/<dtb>.dtb
 
 [firmware]
-recipe = "firmware.json" # Touch, BCM4355 C0 Wi-Fi, AOP, SmartIO, VXD and G9G GPU firmware, as on the J120.
+recipe = "firmware.json" # Touch, BCM4355 C0 Wi-Fi and Bluetooth, AOP, SmartIO, VXD and G9G GPU firmware, as on the J120.
 
 [support]
 status = "supported"
@@ -44,8 +44,8 @@ touch_id = "missing"
 storage_read = "working" # the installed system boots from the flash (reported on X by @jbuildverse, 2026-12-02: Omarchy A installed and running on the 10.5-inch iPad Pro; Wi-Fi or Cellular not stated, the two share this hardware)
 storage_write = "working" # installed to the flash (reported on X by @jbuildverse, 2026-12-02: Omarchy A installed and running on the 10.5-inch iPad Pro; Wi-Fi or Cellular not stated, the two share this hardware)
 wifi = "untested" # BCM4355 C0 on PCIe port 2, as on the J120
-bluetooth_input = "missing" # BCM4355 C0 as on the J120; its Patchram for this board is not in the recipe yet
-bluetooth_audio = "missing" # see bluetooth_input
+bluetooth_input = "untested" # BCM4355 C0 (AngerB USI/MUR Patchram and regulatory table in recipe), as on the J120
+bluetooth_audio = "untested" # see bluetooth_input
 cellular = "missing"
 battery = "untested" # BQ27540 on UART5 HDQ, as on the J120 and seen in the J208 RAM sessions
 charging = "untested" # D2355 Tristar charger, as on the J120

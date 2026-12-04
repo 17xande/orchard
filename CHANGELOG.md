@@ -13,6 +13,10 @@ is missing or empty.
 
 ### Devices
 
+- iPad Pro 2 (12.9-inch Cellular, 10.5-inch Wi-Fi and Cellular) (J121, J207,
+  J208): Bluetooth Patchram and regulatory firmware are extracted from iPadOS
+  (USI and MUR modules); Bluetooth audio (A2DP playback and HFP mic) and input
+  (HID keyboard) verified on J207 (grierj).
 - iPhone 11, 11 Pro, 11 Pro Max and SE (2nd generation), the A13: Orchard
   builds for them and boots them through usbliter8, as the A12. Not started
   on one yet. They get USB, storage (the system's area only; iOS's
