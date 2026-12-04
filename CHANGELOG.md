@@ -11,6 +11,12 @@ is missing or empty.
 
 ## Unreleased
 
+### Devices
+
+- iPads whose backlight is driven by the PMIC: the screen goes dark when the
+  iPad powers off. On A9, A10 and A11 devices the AOP sensors keep working in
+  long sessions.
+
 ## [0.3.22] - 2026-12-03
 
 ### Devices
