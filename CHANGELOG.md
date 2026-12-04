@@ -20,6 +20,12 @@ is missing or empty.
   long sessions.
 - iPad mini 3 (Wi-Fi): the gyroscope and compass work, and it charges, from a
   computer's USB port and from an Apple wall charger (en3r0).
+- iPad 3 (GSM): backlight dimming, battery telemetry, net positive charging,
+  speaker and internal microphone audio, Bluetooth BLE scanning (with
+  `BCM4330B1` Mike Module patchram), and I2C1/I2C2 sensors (accelerometer,
+  gyroscope, ambient light sensor, compass) verified on a 64 GB unit, along
+  with 64 GB PPN 1.3 NAND geometry and SGX543MP4 4-core microkernel boot
+  (alistairreay).
 
 ## [0.3.22] - 2026-12-03
 
