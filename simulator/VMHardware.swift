@@ -30,6 +30,56 @@ final class VMHardware {
         if result != 0 { close(fd); return -1 }
         return fd
     }
+    // The panel's brightness: the VM backlight driver writes it into the page
+    // of RAM the machine reserves for it (simulator/vm), as brightness,
+    // maximum and a counter; QEMU reads it out over its own socket, as a real
+    // panel shows it by going dark.
+    var onBrightness: ((CGFloat) -> Void)?
+    func start() {
+        DispatchQueue.global(qos: .utility).async { [weak self] in
+            var last: CGFloat = -1
+            while let self {
+                let fd = self.connect("panel.sock")
+                if fd < 0 { Thread.sleep(forTimeInterval: 1); continue }
+                func line() -> [String: Any]? {
+                    var data = Data(); var c: UInt8 = 0
+                    while data.count < 65536 {
+                        guard recv(fd, &c, 1, 0) == 1 else { return nil }
+                        if c == 10 { break }
+                        data.append(c)
+                    }
+                    return (try? JSONSerialization.jsonObject(with: data)) as? [String: Any]
+                }
+                func ask(_ object: [String: Any]) -> [String: Any]? {
+                    guard var data = try? JSONSerialization.data(withJSONObject: object) else { return nil }
+                    data.append(10)
+                    let sent = data.withUnsafeBytes { Darwin.send(fd, $0.baseAddress, $0.count, MSG_NOSIGNAL) }
+                    guard sent == data.count else { return nil }
+                    while let reply = line() { if reply["event"] == nil { return reply } }
+                    return nil
+                }
+                if line() != nil, ask(["execute": "qmp_capabilities"]) != nil {
+                    while true {
+                        guard let reply = ask(["execute": "human-monitor-command",
+                                               "arguments": ["command-line": "xp /2wx 0x13ffff000"]]),
+                              let text = reply["return"] as? String else { break }
+                        let words = text.split(whereSeparator: { $0.isWhitespace })
+                            .filter { $0.hasPrefix("0x") }.compactMap { UInt32($0.dropFirst(2), radix: 16) }
+                        if words.count == 2, words[1] > 0 {
+                            let value = CGFloat(min(words[0], words[1])) / CGFloat(words[1])
+                            if value != last {
+                                last = value
+                                DispatchQueue.main.async { [weak self] in self?.onBrightness?(value) }
+                            }
+                        }
+                        Thread.sleep(forTimeInterval: 0.03)
+                    }
+                }
+                close(fd)
+                Thread.sleep(forTimeInterval: 1)
+            }
+        }
+    }
     func resetTouchConnection() {
         touchQueue.async { [weak self] in
             guard let self, self.touchFD >= 0 else { return }

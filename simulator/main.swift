@@ -202,7 +202,14 @@ final class SimulatorView: NSView {
             self.display = display
             display.start()
             do {
-                hardware = VMHardware(directory: directory)
+                let bridge = VMHardware(directory: directory)
+                bridge.onBrightness = { [weak self] value in
+                    guard let self, self.brightness != value else { return }
+                    self.brightness = value
+                    self.needsDisplay = true
+                }
+                hardware = bridge
+                bridge.start()
             }
         }
     }
