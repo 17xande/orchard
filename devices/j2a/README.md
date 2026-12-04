@@ -65,14 +65,37 @@ stalls EP0 on the composite `g_cdc` gadget):
   internal mic loopback capture at 39.1× SNR (`mean_abs` 41.1 quiet → 1608.5 tone, peak 2710).
 - **Battery & charging:** `apple-hdq-battery` on UART5 reports live capacity, voltage, current, temp and cycle count;
   with `charge-up` (`0x3e: 0x02 → 0x4a`) and backlight at `200/2047`, status switched to `Charging` at `+242 mA`.
-- **Bluetooth (`BCM4330B1` on `UART3`):** Carving `BCM4330B1 37.4 MHz Class 1.5 Olympic Mike Module` (`67030` bytes,
-  sha256 `a88eee64768c22de10a2a6644dbb2ebedd9b6a268f202be99fcbe7978118aaf4`) from `12H321`'s `/usr/sbin/BlueTool` as
-  `lib/firmware/brcm/BCM4330B1.hcd` loads build `1367`, brings `hci0` UP RUNNING, and discovers nearby BLE devices
-  via `hcitool lescan`.
+- **Bluetooth (`BCM4330B1` on `UART3`):** `BCM4330B1 37.4 MHz Class 1.5 Olympic Mike Module` (`67030` bytes,
+  sha256 `a88eee64768c22de10a2a6644dbb2ebedd9b6a268f202be99fcbe7978118aaf4`) is byte-identical in both `12H321` and
+  `13G37` `usr/sbin/BlueTool` (`bluetool-hcd@1`). Loading `lib/firmware/brcm/BCM4330B1.hcd` brings `hci0` UP RUNNING
+  (build `1367`), discovers nearby BLE devices, and pairs/bonds a BLE HID remote (`UUID 0x1812`) via BlueZ 5.86 +
+  `/dev/uhid`, binding live mouse (`REL_X`/`REL_WHEEL`) and keyboard (typing live on the console) input devices.
+- **Firmware recipe (`12H321` IPSW):** All six inputs (`J2a.mtprops`, `mike.trx`, `mike.txt`, `usr/sbin/BlueTool`,
+  `kernelcache.release.j2a`, and `gl-event.pds` at byte range `[4647896, 168]` of
+  `System/Library/Caches/com.apple.dyld/dyld_shared_cache_armv7`) were verified against the recipe's five outputs
+  (`lib/firmware/J2a.mtprops`, `lib/firmware/brcm/brcmfmac4330.bin` via `trx-add-nvram@1` with placeholder MAC
+  `02:00:00:00:00:00`, `lib/firmware/brcm/BCM4330B1.hcd` via `bluetool-hcd@1`, `lib/firmware/apple/sgx543.fw` via
+  `sgx543-from-kernelcache@1` with `build = "12H321"`, sha256
+  `ede4fb4db56c27e2dfad64a038e179b0849fb1ff96b69f39f2e1b4ba96d11542`, and `lib/firmware/apple/sgx543-j2a/gl-event.pds`,
+  sha256 `a1b855d41993968b40005e886f7ac11c8c3abb42aa0987e005eec4e6cb2a2285`). `J2a.mtprops`, `mike.trx`, `mike.txt`,
+  and the extracted `BCM4330B1.hcd` are byte-identical between `12H321` and `13G37`.
 - **64 GB NAND (read-only `/dev/h2fmi-ro` probe):** All four packages (`bus 0/1`, `ce 0/1`, `ce-bitmap = 0x303`)
   answer `"PPN" 01 00 03` (PPN 1.3): 4 CAUs (`cau_bits = 2`, 16 lanes total), 2064 blocks/CAU (`12` bits), 256
   pages/block (128 SLC, `8` bits), 8224 B raw page (8 KiB data + 32 B OOB, 2 chunks).
 - **GPU (`SGX543MP4`):** With `sgx543.fw` extracted from `iPad3,3`'s `12H321` `kernelcache.release.j2a` (`IMGSGX543`
+  `__data = 0x16094`, `__const = 0x730`) and `gl-event.pds`, `apple-sgx` powered on all 4 cores (`SGX543MP4 rev 1.2.2`,
+  `MASTER_CORE_ID = 0x01194401`), booted the microkernel (`host[0] 0x00000001`), passed `bench 20` (20/20 2D fills in
+  6822 µs, 341 µs/fill), and passed Cascadia's ARMv7 Gallium SGX Mesa 26.1.8 OpenGL ES 2.0 suite (`glclear` 10/10,
+  `gltri` 11/11, `glfs` 40/40, `gltex` 14/14, `glblend` 29/29, `gldepth` 12/12, `glsize` 15/15, `glspeed` 23,713
+  draws/s) plus onscreen `2048×1536` KMS/GBM direct scanout (`glkms` 40.3 FPS, `tux-gpudemo` 31.6 FPS with bloom /
+  37.9 FPS without, 572/572 zero-copy CLCD layer flips, zero `BIF_FAULT`, zero microkernel lockups).
+- **Screen off & `s2idle` sleep/wake:** `apple-pmu-wled` `bl_power` `4 → 0` blanks and restores the panel cleanly (and
+  auto-blanks via `BL_CORE_SUSPENDRESUME`). With `linux#161` (`apple_s5l_cpuidle`, 64-bit `apple-aic1-time` nonstop
+  clocksource, AIC1/GPIO wake IRQs, `apple-wdt` suspend pause) and `linux#152` (`wakeup-source` on Home/Hold), a
+  `294.4 s` dual-core `s2idle` sleep froze `CLOCK_MONOTONIC` (`0.20 s` delta), advanced `CLOCK_BOOTTIME` accurately
+  (`39.91 → 359.76 s`), incremented `state1/s2idle/usage` on both cores, and woke cleanly on both Home (IRQ 57) and
+  Hold/Power (IRQ 58) with the same `boot_id` and USB (`2400 mA`), Wi-Fi (`brcmfmac`), backlight, battery, and NAND
+  returning cleanly.
   `__data = 0x16094`, `__const = 0x730`), `apple-sgx` powered on all 4 cores (`SGX543MP4 rev 1.2.2`,
   `MASTER_CORE_ID = 0x01194401`), booted the microkernel (`host[0] 0x00000001`), and passed `bench 20` (20/20 2D fills
   in 6822 µs, 341 µs/fill, zero `BIF_FAULT`).
@@ -137,12 +160,13 @@ How (each tried live first, then built into the image):
 
 The iPad 3 is usable for light work now. Still to do:
 - **GPU:** the most important. The kernel side runs (power, Apple's microkernel, 2D fills, a render node), but there
-  is no userspace driver for the SGX543 (Series5XT): GLES2 through Mesa has to be written. It would speed up the
+  is no userspace driver in Omarchy A yet. Project Cascadia's SGX Mesa ran the GLES2 suite on a J2A with linux#153
+  (above); shipping it needs mesa#32 (licence and rework open) and an ARMv7 Mesa package. It would speed up the
   shell (Qt Quick) and video, not Firefox (WebRender needs GLES 3).
 - **Sound:** the CS42L63 plays and records (above); the desktop has no audio session on this image yet.
 - **Camera:** [linux#140](https://github.com/OrchardLinux/linux/pull/140) and a firmware recipe for the H4ISP.
 - **Bluetooth:** the BCM4330B1 patchram scans BLE (above); it needs the recipe and the image path.
 - **Writing the flash:** the NAND driver and SFTL only read; the root is written from iOS and runs read-only under a
-  RAM overlay, so nothing persists across boots. A writer for 8 KiB pages is not started.
+  RAM overlay, so nothing persists across boots. A writer for 8 KiB pages is proposed in linux#167 (not merged).
 - **Performance and battery:** Firefox is still slow (software WebRender, about 40 s of CPU to start); GPU idle power,
   the SoC's die sensor, the USB charge grant, suspend.
