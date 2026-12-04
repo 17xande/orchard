@@ -13,6 +13,11 @@ is missing or empty.
 
 ### Devices
 
+- iPad mini 2 (Wi-Fi): the accelerometer works. The installed desktop turns
+  the screen with the iPad.
+- iPads whose backlight is driven by the PMIC: the screen goes dark when the
+  iPad powers off. On A9, A10 and A11 devices the AOP sensors keep working in
+  long sessions.
 - iPad mini 3 (Wi-Fi): the gyroscope and compass work, and it charges, from a
   computer's USB port and from an Apple wall charger (en3r0).
 
