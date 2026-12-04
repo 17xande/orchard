@@ -11,6 +11,14 @@ is missing or empty.
 
 ## Unreleased
 
+## [0.3.22] - 2026-12-03
+
+### Devices
+
+- iPhone XR: the desktop runs on the GPU, and the GPU keeps working after the iPhone wakes from sleep.
+
+## [0.3.21] - 2026-12-03
+
 ### Install & launch
 
 - [Removing iOS](docs/remove-ios.md): on a device too small to keep iOS next
@@ -29,6 +37,9 @@ is missing or empty.
 - iPad mini 3 (Wi-Fi): the accelerometer works, and the screen turns with
   the iPad. Its motion coprocessor now gets the 32 kHz clock it needs to
   start (en3r0).
+- iPhone 8 and 8 Plus: the touchscreen works on every unit. They come with
+  different touch controller variants, and each now gets the firmware for
+  its own (MasadaIV).
 - iPhone XS, XS Max: the touchscreen, on the iPhone X's touch driver.
 - iPad 8: the speakers, on the A12 speaker card. Neither has run on these
   devices yet.
