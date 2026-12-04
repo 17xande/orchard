@@ -63,9 +63,10 @@ case "${1:-status}" in
   stop|kill)
     # Power off at once, like holding a tablet's buttons until it goes dark: the
     # simulator runs the release unchanged, with no service of its own inside
-    # to ask for a shutdown.
+    # to ask for a shutdown. Over the scripts' socket: the window holds
+    # qmp.sock, and quitting it runs this.
     if ! running; then echo 'VM is not running'; exit 0; fi
-    python3 - "$D/qmp.sock" <<'PY'
+    python3 - "$D/agent.sock" <<'PY'
 import socket, sys
 s = socket.socket(socket.AF_UNIX)
 s.settimeout(4)
