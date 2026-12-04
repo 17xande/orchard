@@ -13,6 +13,10 @@ is missing or empty.
 
 ### Devices
 
+- iPhone 5s (GSM): the touchscreen and Wi-Fi work, verified on installed
+  Omarchy A 0.4.8. Orchard builds their firmware from the iPhone's own IPSW.
+  The iPhone 5s (Global) gets the touch firmware; its Wi-Fi module is
+  another and is not supported yet.
 - iPhone 8, 8 Plus and X: the GPU starts and runs compute work. Orchard
   installs its firmware from the iPhone's own IPSW.
 - iPad mini 2 (Wi-Fi): the accelerometer works. The installed desktop turns
