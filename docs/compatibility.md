@@ -32,8 +32,8 @@ Every device Orchard installs on. ✅ works · ❌ doesn't work yet · – no su
 | [iPhone 6](devices/n61.md) | A8 | 🤔 | 🤔 | ✅ | ✅ | 🤔 | ❌ | ✅ | 🤔 | ❌ | [amethyst-oak](https://github.com/amethyst-oak), [jeroentrappers](https://github.com/jeroentrappers), [tcballard](https://github.com/tcballard) |
 | [iPhone 6 Plus](devices/n56.md) | A8 | ✅ | 🤔 | ✅ | ✅ | 🤔 | ❌ | ✅ | 🤔 | ❌ | [treynaer](https://github.com/treynaer) |
 | [iPod touch 6](devices/n102.md) | A8 | ✅ | ✅ | ✅ | ✅ | 🤔 | ❌ | ✅ | ✅ | ❌ | [brkosebay](https://github.com/brkosebay) |
-| [iPad Air 2 (Cellular)](devices/j82.md) | A8X | 🤔 | ❌ | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | ❌ | – |
-| [iPad Air 2 (Wi-Fi)](devices/j81.md) | A8X | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | [ricktav](https://github.com/ricktav), [mattonik](https://github.com/mattonik) |
+| [iPad Air 2 (Cellular)](devices/j82.md) | A8X | 🤔 | ❌ | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | – |
+| [iPad Air 2 (Wi-Fi)](devices/j81.md) | A8X | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [ricktav](https://github.com/ricktav), [mattonik](https://github.com/mattonik) |
 | [iPad 5 (Cellular)](devices/j72s.md) | A9, Samsung | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | – |
 | [iPad 5 (Cellular)](devices/j72t.md) | A9, TSMC | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | – |
 | [iPad 5 (Wi-Fi)](devices/j71s.md) | A9, Samsung | ✅ | ✅ | ✅ | ✅ | ✅ | 🤔 | 🤔 | 🤔 | 🤔 | [abc2cb](https://github.com/abc2cb) |

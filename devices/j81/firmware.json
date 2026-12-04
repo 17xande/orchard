@@ -141,6 +141,12 @@
       "device": {
         "kernelcache": "active"
       }
+    },
+    "coremotion-oscar2-ipad5b.image": {
+      "ipsw": {
+        "rootfs": "usr/standalone/firmware/oscar/coremotion-oscar2-ipad5b.image"
+      },
+      "sha256": "0632ab469645a70135958d9b214d6138dee6764a700263989fc302dd5b8300c5"
     }
   },
   "outputs": [
@@ -335,6 +341,16 @@
           "step": "smartio-from-kernelcache@2",
           "input": "kernelcache",
           "kext": "com.apple.driver.AppleT7000SmartIO"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/t7001-oscar.bin",
+      "sha256": "0632ab469645a70135958d9b214d6138dee6764a700263989fc302dd5b8300c5",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "coremotion-oscar2-ipad5b.image"
         }
       ]
     }
