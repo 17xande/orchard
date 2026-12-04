@@ -14,7 +14,7 @@ results only: a setup nobody tried gets no row.
   instead of PongoOS.
 - **A USB-A to Lightning cable, Apple's or not, works straight into a USB-A
   port** of every Intel PC, Intel Mac and Raspberry Pi 4 reported. On Apple
-  silicon it works through a USB hub or dock (once with one replug); through a plain USB-C to
+  silicon it works through a USB hub or dock (two of six reporters needed one replug); through a plain USB-C to
   USB-A adapter or dongle it failed in three reports and needed one or two
   replugs at the device end in two more.
 - **Non-Apple USB-C to Lightning cables are mixed.** One works straight
@@ -60,6 +60,9 @@ Outcomes, in boot-chain order:
 
 | Reported | Device | Host | Host OS | Connection | Cable | Result | Reporter, source |
 |---|---|---|---|---|---|---|---|
+| 2026-12-04 | iPad Air 2 | Apple silicon Mac | macOS | older USB hub | non-Apple USB-A–Lightning | works, no replug | ricktav, Discord |
+| 2026-12-04 | iPad Air 2 | Apple silicon Mac | macOS | older USB hub | non-Apple USB-A–Lightning | works, 1 replug ("same for me", answering henrikklee's one-replug report) | thinktwo, Discord |
+| 2026-12-04 | iPad Air 2 | not stated | not stated | not stated | USB-C–Lightning (maker not stated) | fails | thinktwo, Discord |
 | 2026-12-04 | iPad 6 (j71b) | Apple silicon Mac | macOS | USB-C direct | Apple USB-C–Lightning | fails: no DFU | henrikklee, Discord |
 | 2026-12-04 | iPad 6 (j71b) | Apple silicon Mac | macOS | USB-C direct | non-Apple USB-C–Lightning | works, every route | henrikklee, Discord |
 | 2026-12-04 | iPad 6 (j71b) | Apple silicon Mac | macOS | USB-A hub → USB-C | non-Apple USB-A–Lightning | works, 1 replug (to reach download mode before PongoOS) | henrikklee, Discord |
