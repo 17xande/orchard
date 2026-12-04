@@ -70,6 +70,19 @@
       },
       "device": "/usr/sbin/BlueTool",
       "sha256": "5eec00a4a2a710688bc5ee453c1f3c875966374258b3d455f4347a7458cbff90"
+    },
+    "J127.mtprops": {
+      "ipsw": {
+        "rootfs": "usr/share/firmware/multitouch/J127.mtprops"
+      },
+      "device": "/usr/share/firmware/multitouch/J127.mtprops",
+      "sha256": "ff118c6b24bfacc633c840863246b2a1a9824d72b080c7333f00e6ceb37fa1b2"
+    },
+    "aop.im4p": {
+      "ipsw": {
+        "zip": "Firmware/AOP/aopfw-ipad6baop.im4p"
+      },
+      "sha256": "596bb6f4d1da6388f7e77a2a5345dccc1fcbde8f75ceae9fefab43037e9a309a"
     }
   },
   "outputs": [
@@ -160,6 +173,48 @@
         {
           "step": "bluetool-hcd@1",
           "input": "BlueTool"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/j127-touch-K1F19,1.z2fw",
+      "pending": "requires z2fw-from-mtprops@1 optional Power Off On Reset in OrchardLinux/tools",
+      "steps": [
+        {
+          "step": "z2fw-from-mtprops@1",
+          "input": "J127.mtprops",
+          "profile": "K1F19,1",
+          "packet": "K1HBPP14",
+          "load_address": 1048576,
+          "hbpp_version": 260
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/aop-ipad6b.bin",
+      "sha256": "504a2e8c8561a5c1f80c7afcd5b85a9d91fc14f678c1410abec169ea55f97909",
+      "steps": [
+        {
+          "step": "im4p-payload@1",
+          "input": "aop.im4p"
+        },
+        {
+          "step": "aop-image@1",
+          "coprocessor": "AOP"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/aop-ipad6b-ext.bin",
+      "sha256": "979a79928c6bdc1e8fec1ce6c69314e04671d6c6b71a409ed9e886d473f7d30f",
+      "steps": [
+        {
+          "step": "im4p-payload@1",
+          "input": "aop.im4p"
+        },
+        {
+          "step": "aop-image@1",
+          "coprocessor": "AOP_ext"
         }
       ]
     }

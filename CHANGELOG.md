@@ -30,6 +30,10 @@ is missing or empty.
   picks the loudspeakers and the built-in microphone by default.
 - iPad 3 (GSM): backlight, battery status, speakers, microphone and USB serial
   work (alistairreay).
+- iPad Pro (9.7-inch): the touchscreen, accelerometer, gyroscope, compass,
+  barometer and both light sensors work on the Cellular model (danlovaj); the
+  Wi-Fi model gets the same support. Touch needs the next tools release to
+  build its firmware.
 
 ### Simulator
 

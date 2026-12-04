@@ -186,7 +186,7 @@
       ]
     },
     {
-      "destination": "lib/firmware/apple/j128-touch-K1F19,1.z2fw",
+      "destination": "lib/firmware/apple/j127-touch-K1F19,1.z2fw",
       "pending": "requires z2fw-from-mtprops@1 optional Power Off On Reset in OrchardLinux/tools",
       "steps": [
         {
