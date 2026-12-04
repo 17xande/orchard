@@ -6,35 +6,37 @@ on 2026-12-03; anything not measured says so.
 
 ## State
 
-- **Kernel:** the A10 ISP is supported. `drivers/media/platform/apple/isp/t8010_isp.c`
-  (`compatible = "apple,t8010-isp"`) drives the block, its DART, the four PMU
-  rails, the sensors' reference clocks and shutdown lines, and boots Apple's
-  firmware through a scratch-register handshake; the firmware drives the
-  sensors over its own I2C masters and writes finished NV12/YUYV frames. It
-  came in with OrchardLinux/linux#86 (merged 2026-12-02) and is in the kernel
-  lock (`kernel/upstream.lock`, `5c1cf8f5`). For bring-up it also exposes
-  debugfs `t8010-isp/` (`power`, `boot`, `cmd`, `queue`, `frame`, `regs`,
-  `pins`, `meta`).
-- **Boards covered:** `d10` and `d101` only: `t8010-d10.dts` and
-  `t8010-d101.dts` enable `&isp` and get a rear (`/dev/video*`, channel 0)
-  and a front camera (channel 2). The telephoto is not registered as a camera;
-  the driver only takes a `tele-shutdown` line for it.
-- **Device tree:** shared nodes already exist. `t8010.dtsi` has `isp` at
-  `0x205b00000` (two windows plus the PMGR refclock window) and `dart_isp` at
-  `0x205b28000`, both `disabled`; `t8010-7.dtsi` enables `dart_isp` and defines
-  the four camera rails (`cam_avdd`, `cam_avdd2`, `cam_avdd3`, `cam0`) on the
-  iPhone 7 family's PMIC. `t8010-d111.dts` has no `&isp` block.
+- **Kernel:** OrchardLinux/linux#157 (merged 2026-12-05) adds the
+  telephoto to the A10 ISP driver
+  (`drivers/media/platform/apple/isp/t8010_isp.c`, from linux#86) and the
+  cameras to every iPhone 7 and 7 Plus device tree. The driver's cameras
+  are a per-SoC table: on the A10 rear (channel 0), telephoto (channel 1)
+  and front (channel 2); on the A9 rear and front (channel 1). The
+  telephoto is registered on boards whose `&isp` has
+  `tele-shutdown-gpios`, so the 7 Plus gets three video nodes and the
+  iPhone 7 keeps two. For bring-up the driver also exposes debugfs
+  `t8010-isp/` (`power`, `boot`, `cmd`, `queue`, `frame`, `regs`, `pins`,
+  `meta`).
+- **Device tree:** `t8010-7.dtsi` holds the camera block for all four
+  boards (`d10`, `d101`, `d11`, `d111`): the four rails, the rear and front
+  shutdown lines, the flash supply and the firmware name. Each board adds
+  only its camera platform (`0x90` on the iPhone 7, `0x91` on the 7 Plus)
+  and, on the 7 Plus, the telephoto's shutdown line (GPIO 69). `t8010.dtsi`
+  muxes all three reference-clock pads (66, 70, 72) for every iPhone 7 and
+  7 Plus.
+- **Boards:** `d111` was tested (below). `d11` (the Qualcomm 7 Plus) has the
+  same ADT values in the 19H422 `d11ap` device tree (sensor-type `0x91`,
+  shutdown lines 65, 69, 43, reference clocks 66, 70, 72, torch 176) and gets
+  the same description; it is untested.
 - **Firmware:** `lib/firmware/apple/isp-t8010.bin` is `adc-hephaestus.bin.gz`
-  from `H9ISPServices.framework`, gunzipped. Orchard's recipes install it for
-  `d10` and `d101` (orchard#429); the file in `d111`'s IPSW is byte-identical
-  (sha256 `4c7daf55…d237fc3`, 4,575,240 bytes gunzipped, release 17.56.00).
-  `devices/d111/firmware.json` does not list it, and the installed omarchy-a
-  does not ship it.
-- **Orchard's catalog:** `camera = "missing"` for `d111`, to move once a board
-  streams.
-
-So the missing pieces for `d111` are its `&isp` block and the firmware file,
-not a driver.
+  from `H9ISPServices.framework`, gunzipped (sha256 `4c7daf55…d237fc3`,
+  4,575,240 bytes gunzipped, release 17.56.00). Orchard's recipes install it
+  for `d10` and `d101` (orchard#429), and for `d111` and `d11` from their
+  shared 19H422 IPSW (orchard#548).
+- **Orchard:** orchard builds the kernel commit its lock names
+  (`kernel/upstream.lock`); the cameras reach users once a take step moves
+  the lock past linux#157. The catalog's `camera = "missing"` for `d11` and
+  `d111` moves with it.
 
 ## What the board says
 
@@ -59,8 +61,8 @@ ADT `sensor-type`; `d111`'s is `0x91`.
 
 The shared `&isp` node carries the window, the DART, ten PMGR domains,
 `iommu` streams 0-3 and the three pinctrl states (`GPIO`, function 1 and
-function 2 for the reference-clock pads). Everything board-specific is what
-`t8010-d10.dts` adds:
+function 2 for the reference-clock pads). What the boards add, as `t8010-d10.dts` had
+it before linux#157 moved it into `t8010-7.dtsi`:
 
 ```dts
 &isp {
@@ -78,9 +80,9 @@ function 2 for the reference-clock pads). Everything board-specific is what
 ```
 
 For `d111` the same block with `apple,platform-id = <0x91>` and a
-`tele-shutdown-gpios = <&pinctrl_ap 69 GPIO_ACTIVE_HIGH>` line (the driver
-takes it, and leaving it unclaimed keeps the telephoto rail's shutdown pad in
-whatever state the pinctrl default leaves).
+`tele-shutdown-gpios = <&pinctrl_ap 69 GPIO_ACTIVE_HIGH>` line. The driver
+takes it, brings the telephoto out of shutdown with the other sensors, and
+registers the telephoto camera because the line is there.
 
 ## The camera itself
 
@@ -94,8 +96,8 @@ them the firmware runs its default tuning and the driver says so once.
 
 ## The telephoto
 
-The third camera is firmware channel 1 (rear 0, front 2), and the driver now
-registers it as `video1` for a board whose `&isp` has `apple,tele-camera`;
+The third camera is firmware channel 1 (rear 0, front 2), and the driver
+registers it as `video1` for a board whose `&isp` has `tele-shutdown-gpios`;
 `d10`/`d101` keep two nodes, so nothing changes for them. It gets the rear
 mode table (same 12 MP class) and autofocus, no torch.
 
@@ -115,8 +117,17 @@ Built with the block above and `isp-t8010.bin` in the payload, and booted in
 RAM on the iPhone 7 Plus (checkm8/palera1n route):
 
 ```
-t8010-isp 205b00000.isp: 10 power domains, platform 0x91; video0 and video1; debugfs t8010-isp/
 t8010-isp 205b00000.isp: no apple/isp-t8010-set-5111.bin, default tuning
+```
+
+The driver as merged in linux#157 names each camera's node at probe, one line
+each:
+
+```
+t8010-isp 205b00000.isp: 10 power domains, platform 0x91; debugfs t8010-isp/
+t8010-isp 205b00000.isp: rear camera: video0
+t8010-isp 205b00000.isp: tele camera: video1
+t8010-isp 205b00000.isp: front camera: video2
 ```
 
 Debugfs `power` then `boot` both return 0, and `regs` shows:
@@ -172,16 +183,12 @@ payload carried the firmware in its initramfs.
 
 ## Reproducing it
 
-1. `t8010-d111.dts`: the `&isp` block above with `apple,platform-id = <0x91>`
-   and `apple,tele-camera`.
-2. `t8010.dtsi`: pin 70 in the three `isp_refclk_*` pinctrl states.
-3. `devices/d111/firmware.json`: `adc-hephaestus.bin.gz` input and the
-   `isp-t8010.bin` output, as `d10` has them.
-4. `orchard build --device d111 --kernel DIR` with a local
-   `OrchardLinux/linux` tree, boot it in RAM, load `t8010_isp.ko` with
-   `mc`/`videodev`/`videobuf2-*`, and look for
-   `platform 0x91; video0 video2` plus the telephoto line in `dmesg`.
-5. `echo 1 > /sys/kernel/debug/t8010-isp/power` then `boot`, and capture from
+1. An `OrchardLinux/linux` tree with linux#157 (the `main` branch).
+2. `devices/d111/firmware.json` (or `d11`'s) installs `isp-t8010.bin`.
+3. `orchard build --device d111 --kernel DIR`, boot it in RAM, load
+   `t8010_isp.ko` with `mc`/`videodev`/`videobuf2-*`, and look for
+   `platform 0x91` and the rear, tele and front camera lines in `dmesg`.
+4. `echo 1 > /sys/kernel/debug/t8010-isp/power` then `boot`, and capture from
    `/dev/video0`, `/dev/video1` (tele) or `/dev/video2` (front).
 
 ## Open questions
