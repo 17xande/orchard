@@ -15,7 +15,7 @@ chip = 0x8011
 board = 0x0c
 
 [boot]
-methods = ["checkm8-pongo"] # palera1n's device list (palera.in); tompta1 booted Linux through m1n1 (see README).
+methods = ["checkm8-pongo"] # palera1n's device list (palera.in); tompta1 booted Linux through m1n1 (see README). m1n1 reads the A10X's internal storage, so `orchard launch` starts an installed system (OrchardLinux/m1n1#24, tested on the J207).
 
 [kernel]
 platform = "apple-16k"

@@ -63,5 +63,4 @@ What still needs a J120 is tracked in
 3. The Smart Cover as a general driver over the D2400 GPIO lines.
 4. A generic HDQ write-opcode filter instead of the J120 transport.
 5. The PMGR reset read-back on the other SoCs (J71b first).
-6. Boot from internal storage: an m1n1 NVMe backend for `apcie,t8011`.
-7. The storage write limits and the charging window, once qualified.
+6. The storage write limits and the charging window, once qualified.

@@ -86,8 +86,9 @@ before worked:
    payload behind m1n1.
 4. Storage from the proxy: `main_storage_init`, time to load the maps, then
    the partition list.
-5. A boot entry from flash (needs a boot partition, which no installer makes
-   yet).
+5. A boot entry from flash: m1n1 lists the installed `architecture arm`
+   entries and starts one (`orchard launch`; seen on the iPhone 5,
+   OrchardLinux/m1n1#22).
 
 If a step fails, `orchard run --autogo` boots the same project through
 Cascadia's loader. Both routes start the same patched iBSS and iBEC in the

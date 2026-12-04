@@ -123,6 +123,15 @@ is missing or empty.
 - Devices on iOS 12.2 to 13.7, the iPhone 5s, iPad Air and iPad mini 2 and 3
   included, can make room for Linux without DFU mode and from any computer:
   the Amethyst route comes first for them (`orchard resize --amethyst`).
+- iPad Pro 2 (12.9-inch and 10.5-inch, Wi-Fi and Cellular): `orchard launch`
+  starts the installed system from internal storage; Linux is up in 16 s on
+  the 10.5-inch Wi-Fi (grierj).
+- 32-bit iPhones and iPads: `orchard launch` finds the installed system's
+  boot entries and starts them from flash, seen on the iPhone 5 (brkosebay).
+- Every device names its ECID in its USB name while m1n1 runs, so the
+  launcher tells several connected devices apart and recognises each one
+  across boots. macOS asks once per device to allow the accessory after
+  this update (brkosebay).
 
 ### Simulator
 

@@ -14,7 +14,7 @@ chip = 0x8011
 board = 0x04
 
 [boot]
-methods = ["checkm8-pongo"] # palera1n v3.0.0-beta.4 (--busy-cpu on Linux); installed and booted Omarchy A 0.4.8 (2026-12-03)
+methods = ["checkm8-pongo"] # palera1n v3.0.0-beta.4 (--busy-cpu on Linux); installed and booted Omarchy A 0.4.8 (2026-12-03); `orchard launch` starts the installed system from internal storage through m1n1 (OrchardLinux/m1n1#24, Linux up in 16 s; grierj, 2026-12-05)
 
 [kernel]
 platform = "apple-16k"
@@ -42,7 +42,7 @@ accelerometer = "working" # apple-aop-accel (~9.75 m/s^2 at rest) and desktop au
 gyroscope = "working" # apple-aop-gyro live 3-axis angular velocity readings verified (2026-12-03)
 light_sensor = "working" # two CT709 on I2C3, ~26-27 lux uncovered dropping to 0.0 lux when covered (2026-12-03)
 touch_id = "missing"
-storage_read = "working" # installed system boots from internal NVMe flash (confirmed on J207 Omarchy A 0.4.8, 2026-12-03)
+storage_read = "working" # installed system boots from internal NVMe flash (confirmed on J207 Omarchy A 0.4.8, 2026-12-03); m1n1 reads it too, so `orchard launch` boots it (m1n1#24, 2026-12-05)
 storage_write = "working" # Omarchy A 0.4.8 installed to internal NVMe flash (confirmed on J207, 2026-12-03)
 wifi = "working" # BCM4355 C0 (rev 10, PCIe port 2, brcmfmac on wld0): WPA2/WPA3 association, DHCP, ping 1.1.1.1 (~23 ms, 0% loss), survives s2idle suspend/resume (2026-12-03)
 bluetooth_input = "working" # BCM4355 C0 (AngerA USI/MUR Patchram and regulatory table in recipe): hci0 up with BCM.apple,j207-MUR.hcd + regulatory, factory MAC; Logitech K480 Bluetooth keyboard paired and typed into terminal (2026-12-04)
