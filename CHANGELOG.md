@@ -26,6 +26,8 @@ is missing or empty.
   and network, hardware HEVC decoding, and s2idle suspend/resume all work (grierj).
 - iPhone 7 and 7 Plus: a sound profile for their sound card, so the desktop
   picks the loudspeakers and the built-in microphone by default.
+- iPad 3 (GSM): backlight, battery status, speakers, microphone and USB serial
+  work (alistairreay).
 
 ### Simulator
 

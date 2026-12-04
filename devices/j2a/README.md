@@ -49,3 +49,30 @@ As on J1 (jailbreak + kDFU), from iOS 9.3.6 13G37:
 - VFL: block 2041, SLC page 0, all 8 lanes; 2032 superblocks. Native context: 82 chunks; lpages 7,812,516
   (7,812,500 + 16 hidden).
 - iOS reuses a named previous context block for user data. The 8 KiB SFTL geometry allows for it.
+
+## Additional verification (2026-12-04, 64 GB unit, untethered iOS 8.4.1 / 12H321)
+
+Verified by [@alistairreay](https://github.com/alistairreay) on a 64 GB `iPad3,3` booted from untethered iOS 8.4.1
+(`12H321`) via `kloader` + kDFU (using the 13G37 patched iBSS/iBEC and `g_serial`, since macOS 27 `AppleUserECM`
+stalls EP0 on the composite `g_cdc` gadget):
+
+- **Sensors (`i2c1` & `i2c2`, shared in `s5l8945x-ipad3.dtsi`):**
+  - `i2c1` (`0x3300000`, IRQ 19, PMGR `0x3f101138 = 0x2ff`): AKM `AK8975` compass at `0x0e` (`WIA = 0x48`, live ~0.24 G).
+  - `i2c2` (`0x3400000`, IRQ 20, PMGR `0x3f10113c = 0x2ff`): ST `LIS331DLH` accelerometer at `0x19` (`WHO_AM_I = 0x32`,
+    live ~9.52 m/s²), TAOS `TSL2581` ALS at `0x39` (`ID = 0x93`, proportional raw counts across gain 1/16/111), ST
+    `L3G4200D` gyroscope at `0x68` (`WHO_AM_I = 0xd3`, live 3-axis angular velocity; `0x6a` absent on this unit).
+- **Audio (`CS42L63`, `i2c0 @ 0x4a`):** ID `42 a6 30` rev `b0`; `speaker-test` 440/880 Hz playback at 48 kHz and
+  internal mic loopback capture at 39.1× SNR (`mean_abs` 41.1 quiet → 1608.5 tone, peak 2710).
+- **Battery & charging:** `apple-hdq-battery` on UART5 reports live capacity, voltage, current, temp and cycle count;
+  with `charge-up` (`0x3e: 0x02 → 0x4a`) and backlight at `200/2047`, status switched to `Charging` at `+242 mA`.
+- **Bluetooth (`BCM4330B1` on `UART3`):** Carving `BCM4330B1 37.4 MHz Class 1.5 Olympic Mike Module` (`67030` bytes,
+  sha256 `a88eee64768c22de10a2a6644dbb2ebedd9b6a268f202be99fcbe7978118aaf4`) from `12H321`'s `/usr/sbin/BlueTool` as
+  `lib/firmware/brcm/BCM4330B1.hcd` loads build `1367`, brings `hci0` UP RUNNING, and discovers nearby BLE devices
+  via `hcitool lescan`.
+- **64 GB NAND (read-only `/dev/h2fmi-ro` probe):** All four packages (`bus 0/1`, `ce 0/1`, `ce-bitmap = 0x303`)
+  answer `"PPN" 01 00 03` (PPN 1.3): 4 CAUs (`cau_bits = 2`, 16 lanes total), 2064 blocks/CAU (`12` bits), 256
+  pages/block (128 SLC, `8` bits), 8224 B raw page (8 KiB data + 32 B OOB, 2 chunks).
+- **GPU (`SGX543MP4`):** With `sgx543.fw` extracted from `iPad3,3`'s `12H321` `kernelcache.release.j2a` (`IMGSGX543`
+  `__data = 0x16094`, `__const = 0x730`), `apple-sgx` powered on all 4 cores (`SGX543MP4 rev 1.2.2`,
+  `MASTER_CORE_ID = 0x01194401`), booted the microkernel (`host[0] 0x00000001`), and passed `bench 20` (20/20 2D fills
+  in 6822 µs, 341 µs/fill, zero `BIF_FAULT`).
