@@ -184,14 +184,22 @@
       "wifi"
     ],
     "j127": [
+      "accelerometer",
       "backlight",
       "buttons",
+      "gyroscope",
+      "light_sensor",
+      "touch",
       "usb_network",
       "usb_serial"
     ],
     "j128": [
+      "accelerometer",
       "backlight",
       "buttons",
+      "gyroscope",
+      "light_sensor",
+      "touch",
       "usb_network",
       "usb_serial"
     ],

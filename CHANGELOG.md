@@ -13,6 +13,13 @@ is missing or empty.
 
 ### Devices
 
+- iPhone 11, 11 Pro, 11 Pro Max and SE (2nd generation), the A13: Orchard
+  builds for them and boots them through usbliter8, as the A12. Not started
+  on one yet. They get USB, storage (the system's area only; iOS's
+  firmware and settings areas stay read-only), Wi-Fi and Bluetooth with
+  their firmware from iOS 17.7, and touch on the iPhone 11, 11 Pro and
+  11 Pro Max.
+
 - iPhone 8, 8 Plus and X: the GPU starts and runs compute work. Orchard
   installs its firmware from the iPhone's own IPSW.
 - iPad mini 2 (Wi-Fi): the accelerometer works. The installed desktop turns
@@ -30,6 +37,30 @@ is missing or empty.
   picks the loudspeakers and the built-in microphone by default.
 - iPad 3 (GSM): backlight, battery status, speakers, microphone and USB serial
   work (alistairreay).
+- iPad Pro (9.7-inch): the touchscreen, accelerometer, gyroscope, compass,
+  barometer and both light sensors work on the Cellular model (danlovaj); the
+  Wi-Fi model gets the same support. Touch needs the next tools release to
+  build its firmware.
+- Tailscale works fully on every 64-bit device: exit nodes, subnet routes and
+  its firewall rules (kfei).
+- iPhone 6s and 6s Plus: sound can play through the earpiece. On these and the
+  iPhone 7, plugging in headphones while sound starts no longer freezes the
+  sound system (jeroentrappers).
+- iPhone 6, 6s, SE and 7 families: charging can stop at a chosen battery level
+  and resume below a lower one (jeroentrappers).
+- iPad Pro (9.7-inch): no longer freezes right after boot when the CPU speeds
+  up (danlovaj).
+- A9 devices (iPad 5, iPhone 6s, SE): the GPU keeps one shared 32 MiB memory
+  pool however many apps draw, instead of 32 MiB per app, and reports finished
+  work about three times sooner. On every Apple GPU, sending work to the GPU
+  costs far less CPU (about 9.5 % down to 1 % while scrolling Firefox on the
+  iPad 5) (brkosebay).
+
+### Install & launch
+
+- Devices on iOS 12.2 to 13.7, the iPhone 5s, iPad Air and iPad mini 2 and 3
+  included, can make room for Linux without DFU mode and from any computer:
+  the Amethyst route comes first for them (`orchard resize --amethyst`).
 
 ### Simulator
 
@@ -40,6 +71,9 @@ is missing or empty.
   forced GPU desktop, sleep and no service of the simulator's inside. Power
   puts it to sleep and wakes it again, as a tablet's button does. The GPU and
   Software Desktop menu and turning the frame are gone with the service.
+- The simulator's screen comes back after sleep (it stayed dark after waking).
+- The simulator's window darkens when the system turns the screen off, and
+  Home wakes it from sleep, as on a tablet; typing and touch do not.
 
 ## [0.3.22] - 2026-12-03
 

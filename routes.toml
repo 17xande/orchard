@@ -27,8 +27,8 @@ source = "https://checkra.in: iPhone 5s to iPhone X (A7 to A11)"
 # (the `ibss-m1n1` method, methods.toml).
 [boot.ibss]
 ends = "m1n1"
-fits = [{ chips = ["s5l8960x", "t7000", "t7001", "s8000", "s8001", "s8003", "t8010", "t8011", "t8015", "t8020", "t8027", "s5l8940x", "s5l8942x", "s5l8945x", "s5l8950x", "s5l8955x"] }]
-source = "HoolockLinux/remote_boot@e254a58: gaster and a patched iBSS (and iBEC) on A7 to A11; rzxvx/Project-Cascadia@091d441 devices/a5: patched iBSS and iBEC, devicetree and bootx on A5; OrchardLinux/m1n1#17: kDFU, patched iBSS and iBEC, DeviceTree and the 32-bit m1n1 with bootx booted Linux on an iPhone 5 (A6, 2026-12-02)"
+fits = [{ chips = ["s5l8960x", "t7000", "t7001", "s8000", "s8001", "s8003", "t8010", "t8011", "t8015", "t8020", "t8027", "t8030", "s5l8940x", "s5l8942x", "s5l8945x", "s5l8950x", "s5l8955x"] }]
+source = "HoolockLinux/remote_boot@e254a58: gaster and a patched iBSS (and iBEC) on A7 to A11; rzxvx/Project-Cascadia@091d441 devices/a13: usbliter8, a patched iBSS and m1n1 boot Linux on an iPhone 11 (A13); rzxvx/Project-Cascadia@091d441 devices/a5: patched iBSS and iBEC, devicetree and bootx on A5; OrchardLinux/m1n1#17: kDFU, patched iBSS and iBEC, DeviceTree and the 32-bit m1n1 with bootx booted Linux on an iPhone 5 (A6, 2026-12-02)"
 
 [boot.autogo]
 ends = "cascadia"
@@ -39,6 +39,13 @@ source = "rzxvx/Project-Cascadia@091d441 devices/a5: patched iBSS and an iBEC th
 [access.palera1n]
 fits = [{ chips = ["t7000", "t7001", "s8000", "s8001", "s8003", "t8010", "t8011", "t8015"], ios = [["15.0", ""]] }]
 source = "https://palera.in: A8 to A11, iOS 15.0 and later"
+
+# Ahead of checkra1n on iOS 12 and 13: no DFU mode, and it works from Linux on A7, where
+# checkra1n's Linux build does not. iOS 12.0 and 12.1 lack the Swift runtime the app's library
+# needs (resize-apfs Device/README, "Amethyst"); checkra1n covers them.
+[access.amethyst]
+fits = [{ chips = ["s5l8960x", "t7000", "t7001", "s8000", "s8001", "s8003", "t8010", "t8011", "t8015", "t8020", "t8027", "t8030"], ios = [["12.2", "13.7"]] }]
+source = "https://github.com/staturnzz/amethyst: iOS 12/13 for all devices; OrchardLinux/resize-apfs README: from iOS 12.2"
 
 [access.checkra1n]
 fits = [{ chips = ["s5l8960x", "t7000", "t7001", "s8000", "s8001", "s8003", "t8010", "t8011", "t8015"], ios = [["12.0", "14.8.1"]] }]

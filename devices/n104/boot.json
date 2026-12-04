@@ -4,11 +4,11 @@
   "firmware": [
     {
       "ipsw": {
-        "version": "16.4",
-        "build": "20E247",
-        "url": "https://updates.cdn-apple.com/2023SpringFCS/fullrestores/032-67885/8B726A7C-722A-4D2D-8BEF-5A702FFEC8D5/iPhone12,1_16.4_20E247_Restore.ipsw",
-        "bytes": 6395685306,
-        "sha256": "4ad69591020be176bc842592f518372b2efb467e6b6774befbc6309366f894c8"
+        "version": "18.6.2",
+        "build": "22G100",
+        "url": "https://updates.cdn-apple.com/2025SummerFCS/fullrestores/093-20728/E1C32E1F-B53D-4E6B-AD32-6C27F9BBE111/iPhone12,1_18.6.2_22G100_Restore.ipsw",
+        "bytes": 8514943399,
+        "sha256": "2c21a8f3b2bd79c3af4c51c6d8c3ee4bfa304ee7765ea5968ab0a0ebf8bb16d4"
       },
       "selected_by": "chip-reference",
       "inputs": {
@@ -16,36 +16,34 @@
           "ipsw": {
             "zip": "BuildManifest.plist"
           },
-          "sha256": "906f3e6312e1d5c1f4231f51034bd8838effd0066c0946f901e14206e030637c"
+          "sha256": "67a0f1c690ca94a515af550b8b204fe11b0129b69c0b6926f96cb112ed7db282"
         },
         "iBSS": {
           "ipsw": {
             "zip": "Firmware/dfu/iBSS.n104.RELEASE.im4p"
           },
-          "sha256": "c6fbeefdcafc222a099e437e1bcf67a3cc74b3739670c6868efbc9ebd6d5b87f"
+          "sha256": "2871a3bac089c1c5ae9f2435833b080d10776f3d3f40f0de337ca727e2eb6b12"
         },
         "iBEC": {
           "ipsw": {
             "zip": "Firmware/dfu/iBEC.n104.RELEASE.im4p"
           },
-          "sha256": "2a60219a4fdb267f7247b3cfb470667e07e2c7c204785592e076c52d9acdc74e"
+          "sha256": "c5e97a23592bf8cb47ead526ed023a01b60ac6dd9a82df9709c2deaba9a0a797"
         },
         "DeviceTree": {
           "ipsw": {
             "zip": "Firmware/all_flash/DeviceTree.n104ap.im4p"
           },
-          "sha256": "7e4b3044ad7941c5dcbf7ae5474a69a22cc787d42a85425039ac79a95c8fa076"
+          "sha256": "02488b4ac65f784a8cf571977317738a5aa8d2c0a668f6c98167e22585ba1e93"
         }
       }
     }
   ],
   "methods": {
     "custom-dfu-recovery": {
-      "build": "20E247",
-      "ibss_patch": "0x293d8",
-      "ibss_patch_original": "e00314aa",
-      "ibss_patch_replacement": "000080d2",
-      "source": "rzxvx/Project-Cascadia@091d441 devices/a13/tools/make-inputs.sh"
+      "build": "22G100",
+      "iboot_patcher": "anchor-based",
+      "source": "rzxvx/Project-Cascadia@091d441 devices/a12/boot/patch_iboot.py; on the A13 iBSS not yet booted on a device"
     }
   }
 }
