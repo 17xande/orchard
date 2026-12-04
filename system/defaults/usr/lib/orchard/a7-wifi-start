@@ -1,5 +1,5 @@
 #!/bin/sh
-# Start the HSIC Wi-Fi radio of an Apple A7 board (iPad Air, iPad mini 2 and 3): the apple_a7_wlan transport
+# Start the HSIC Wi-Fi radio of an Apple A7 board (iPad Air, iPad mini 2 and 3, iPhone 5s): the apple_a7_wlan transport
 # brings up EHCI and the radio, then brcmfmac binds to it. See orchard-a7-wifi.service.
 set -u
 P=/sys/module/apple_a7_wlan/parameters
@@ -9,7 +9,10 @@ modprobe apple_a7_wlan confirm_native=1 keep_active=1 || { log "transport did no
 dev=
 for i in $(seq 1 30); do
     for d in /sys/bus/usb/devices/*; do
-        [ "$(cat "$d/idVendor" 2>/dev/null):$(cat "$d/idProduct" 2>/dev/null)" = 0a5c:bd1c ] && dev=${d##*/}
+        # The boot ROM: 0a5c:bd1c (iPads' BCM43241), 0a5c:bd21 (iPhone 5s BCM43342).
+        case "$(cat "$d/idVendor" 2>/dev/null):$(cat "$d/idProduct" 2>/dev/null)" in
+            0a5c:bd1c|0a5c:bd21) dev=${d##*/} ;;
+        esac
     done
     [ -n "$dev" ] && break
     sleep 1

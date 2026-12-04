@@ -42,6 +42,30 @@
       },
       "device": "/usr/share/firmware/multitouch/N51.mtprops",
       "sha256": "3a2cb40865a52cd552508db374794480112dbb00d1e1fe6a94332be24597cd73"
+    },
+    "chardonnay.trx": {
+      "ipsw": {
+        "rootfs": "usr/share/firmware/wifi/43342a0/chardonnay.trx"
+      },
+      "sha256": "37df27e0e8d607b77c5f68483fc1de52f0b41d4788c39a3b834dc876519c5aab"
+    },
+    "chardonnay-u-kk.txt": {
+      "ipsw": {
+        "rootfs": "usr/share/firmware/wifi/43342a0/chardonnay-u-kk.txt"
+      },
+      "sha256": "4f3b66d6243a83b424054ff1033e5ad18306e8dd1bfa02447f9c4eaf1584b63e"
+    },
+    "chardonnay-m-mt.txt": {
+      "ipsw": {
+        "rootfs": "usr/share/firmware/wifi/43342a0/chardonnay-m-mt.txt"
+      },
+      "sha256": "7327b94229068d5ad7e74a0e7aa10870e11a2492f6d148a62564e30c8c582ff6"
+    },
+    "chardonnay-t-kk.txt": {
+      "ipsw": {
+        "rootfs": "usr/share/firmware/wifi/43342a0/chardonnay-t-kk.txt"
+      },
+      "sha256": "5ed10978b728df6fcab203b7f9fd3052e63d73b7efab3e0ced11854c0428432d"
     }
   },
   "outputs": [
@@ -90,6 +114,42 @@
         {
           "step": "agx-g4p-border-from-kernelcache@1",
           "input": "kernelcache-j85ap-16H88"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac43342-n51-usb.bin",
+      "sha256": "323c8a17a0f21b45a3962d01aca764865baa35a7bbf1defa10abf9229bfe6c1a",
+      "steps": [
+        {
+          "step": "trx-add-nvram@1",
+          "input": "chardonnay.trx",
+          "nvram": "chardonnay-u-kk.txt",
+          "placeholder_mac": "02:00:00:00:00:00"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac43342-n51-usb.murata.bin",
+      "sha256": "39bf15b03166719aa9cc66002e10da60fed1daafdc64e87a3e55fa6c82487e35",
+      "steps": [
+        {
+          "step": "trx-add-nvram@1",
+          "input": "chardonnay.trx",
+          "nvram": "chardonnay-m-mt.txt",
+          "placeholder_mac": "02:00:00:00:00:00"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac43342-n51-usb.tdk.bin",
+      "sha256": "592948b26110197f6cee91ca920277f534b971a6eef3de2f00e3192b9ffeeda9",
+      "steps": [
+        {
+          "step": "trx-add-nvram@1",
+          "input": "chardonnay.trx",
+          "nvram": "chardonnay-t-kk.txt",
+          "placeholder_mac": "02:00:00:00:00:00"
         }
       ]
     }
