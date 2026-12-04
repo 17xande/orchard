@@ -32,6 +32,7 @@ tested_by = ["en3r0"]
 # (iOS 12.5.5) running Omarchy A 0.4.5 from a disk file (orchard launch --disk),
 # 2026-12-01; "untested" means a driver binds in its device tree
 # (tools/catalog/drivers.json) and nobody has tried it here.
+# Power off: the D2089 PMIC cuts the power as iOS does (linux#149, shared PMIC node); tested on the J71, not on this model yet.
 [features]
 display = "working" # Omarchy A lock screen and desktop on simpledrm, 1536x2048 (en3r0, 2026-12-01)
 screen_off = "working" # bl_power 4 turned the screen black and 0 brought it back; omarchy-powerd then locked and suspended (en3r0, 2026-12-01)

@@ -30,7 +30,7 @@ status = "supported"
 
 # States: working, untested, missing, none (features.toml).
 [features]
-display = "untested"
+display = "untested" # Display pipe (adbe) as on the J81, from the shared t7001-air2.dtsi (linux#166)
 screen_off = "untested"
 backlight = "untested"
 gpu_desktop = "missing"

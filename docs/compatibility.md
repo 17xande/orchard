@@ -15,7 +15,7 @@ Every device Orchard installs on. ✅ works · ❌ doesn't work yet · – no su
 
 | Device | Chip | Installs | GPU | Touch | Wi-Fi | Bluetooth | Sound | Charges | Sleep | Rotation | Tested by |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [iPad mini 1 (Wi-Fi)](devices/p105.md) | A5 | 🤔 | ❌ | ✅ | ✅ | 🤔 | ✅ | ✅ | ❌ | ✅ | [shaynelegault](https://github.com/shaynelegault) |
+| [iPad mini 1 (Wi-Fi)](devices/p105.md) | A5 | 🤔 | ❌ | ✅ | ✅ | 🤔 | ✅ | ✅ | 🤔 | ✅ | [shaynelegault](https://github.com/shaynelegault) |
 | [iPad Air (Cellular)](devices/j72.md) | A7 | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [thisiscamk](https://github.com/thisiscamk) |
 | [iPad Air (China)](devices/j73.md) | A7 | 🤔 | ❌ | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | – |
 | [iPad Air (Wi-Fi)](devices/j71.md) | A7 | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [ricktav](https://github.com/ricktav) |
@@ -79,7 +79,7 @@ Every device Orchard installs on. ✅ works · ❌ doesn't work yet · – no su
 | [iPhone 11 Pro Max](devices/d431.md) | A13 | 🤔 | ❌ | 🤔 | 🤔 | 🤔 | ❌ | ❌ | 🤔 | ❌ | – |
 | [iPhone SE (2020)](devices/d79.md) | A13 | 🤔 | ❌ | 🤔 | 🤔 | 🤔 | ❌ | ❌ | 🤔 | ❌ | – |
 
-Not working on any device yet: Touch ID, cellular, cameras.
+Not working on any device yet: Touch ID, cellular.
 
 Orchard also builds for [iPad 3 (GSM)](devices/j2a.md), [iPad 3 (Wi-Fi)](devices/j1.md), [iPad 4 (GSM)](devices/p102.md), [iPad 4 (Global)](devices/p103.md), [iPad 4 (Wi-Fi)](devices/p101.md), [iPad Pro 12.9-inch (Cellular)](devices/j99a.md), [iPad Pro 12.9-inch (Wi-Fi)](devices/j98a.md), [iPad Pro 9.7-inch (Cellular)](devices/j128.md), [iPad Pro 9.7-inch (Wi-Fi)](devices/j127.md), [iPhone 5 (Global)](devices/n42.md); they do not install yet. Every device links to its page: each feature with its notes and drivers, and how it boots.
 

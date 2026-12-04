@@ -99,8 +99,8 @@ battery = "working"
 # charging is slower than iOS (linux#36; charger-type detection is future work).
 charging = "working"
 charging_control = "untested"
-suspend = "missing"
-resume = "missing"
+suspend = "untested" # s2idle for the 32-bit Apple SoCs, Home and Hold as wake sources (linux#161); seen working on the iPad 3 (J2A)
+resume = "untested" # Home and Hold wake it (linux#161); seen working on the iPad 3 (J2A)
 # The issue #79 RAM boot verified both functions over the attached cable.
 # Cold-handoff qualification is tracked in docs/bring-up/p105-usb-handoff.md.
 usb_serial = "working"
