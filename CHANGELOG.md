@@ -35,6 +35,11 @@ is missing or empty.
 
 - `simulator/setup` makes the simulator's disk from a local `orchard build` of
   Omarchy A (`simulator/setup --replace DIR`), without downloading a release.
+- The simulator runs an Omarchy A release exactly as a tablet install has it:
+  the account the release declares (admin actions ask for the password), no
+  forced GPU desktop, sleep and no service of the simulator's inside. Power
+  puts it to sleep and wakes it again, as a tablet's button does. The GPU and
+  Software Desktop menu and turning the frame are gone with the service.
 
 ## [0.3.22] - 2026-12-03
 
