@@ -101,6 +101,7 @@ recipe. Where a new device's firmware usually is:
 | Touch | `usr/share/firmware/multitouch/<Board>.mtprops` |
 | Video encoder (A10) | AppleAVE2 in iOS 14's kernelcache (`ave2-firmware-from-kernelcache@1`). iOS 15 ships a later build in `Firmware/ave/`, which the driver doesn't speak |
 | SmartIO, video decoder | the kernelcache (`smartio-from-kernelcache@1`, `im4p-payload@1`) |
+| Camera ISP (iPhone 5, N42) | `System/Library/Caches/com.apple.dyld/dyld_shared_cache_armv7s` in iOS 8.4.1 (12H321) contains `/System/Library/PrivateFrameworks/H4ISPServices.framework/H4ISPServices`. Its `H4ISPFIRMWARE` and `H4ISPSETFILE` sections supply the firmware and 31 module set-files. |
 | Camera ISP (A10) | `System/Library/PrivateFrameworks/H9ISPServices.framework/adc-<name>.bin.gz` (`gunzip@1`), `hephaestus` on the iPhone 7 |
 
 Then:
@@ -150,6 +151,7 @@ The CLI used to do that; it isn't needed for recipes any more.
 | `agx-g4p-border-from-kernelcache@1` | `input` (kernelcache) | the A8 GPU's border colour table, 0x800 bytes of AGXG4P's data, whose hash is the output's |
 | `agx-g3-ldr-from-kernelcache@1` | `input` (kernelcache) | the A7 GPU firmware (a META LDR) from AGXFirmwareKextG3: the LDR whose hash is the output's |
 | `im4p-payload@1` | `input` | the payload of an IM4P container |
+| `h4isp-from-services@1` | `input` (armv7s dyld cache), optional `module` | `h4isp-firmware.bin` when `module` is omitted, or the set-file for the named iOS module (e.g. `8111_01XX`). Each output is checked against its size, header and recipe SHA-256. |
 | `gunzip@1` | `input` | the contents of a gzip file, every member, each checked against its CRC and length |
 | `aop-image@1` | `coprocessor` | one image (`AOP`, `AOP_ext`) of an AOP firmware container, the OSSerializeBinary payload of `Firmware/AOP/aopfw-*.im4p` |
 | `z2fw-from-mtprops@1` | `input`, `profile`, `packet`, `load_address`, `hbpp_version` | Z2 touch firmware with calibration records |
