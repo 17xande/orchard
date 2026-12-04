@@ -58,6 +58,16 @@ is missing or empty.
   work about three times sooner. On every Apple GPU, sending work to the GPU
   costs far less CPU (about 9.5 % down to 1 % while scrolling Firefox on the
   iPad 5) (brkosebay).
+- iPhone 6, 6s, SE and 7 families: charging can also be paused while the
+  phone keeps running from the cable, and the charge current can be capped
+  (ricktav).
+- iPhone 8, 8 Plus and X: the GPU keeps working past its first 256 jobs, and
+  a GPU memory fault is reported with its cause at once instead of as a
+  timeout five seconds later (ryzensnyper).
+- iPad 7 and iPad 8: touch no longer stays dead after waking from sleep, with
+  the fix the iPad 6 already uses (reported by ricktav).
+- iPad 3: the accelerometer, gyroscope, compass and light sensor work on the
+  GSM model; the Wi-Fi model gets the same support (alistairreay).
 
 ### Install & launch
 
