@@ -202,7 +202,14 @@ final class SimulatorView: NSView {
             self.display = display
             display.start()
             do {
-                hardware = VMHardware(directory: directory)
+                let bridge = VMHardware(directory: directory)
+                bridge.onBrightness = { [weak self] value in
+                    guard let self, self.brightness != value else { return }
+                    self.brightness = value
+                    self.needsDisplay = true
+                }
+                hardware = bridge
+                bridge.start()
             }
         }
     }
@@ -254,7 +261,7 @@ final class SimulatorView: NSView {
     private func releaseGuestInput() {
         releaseGuestKeys()
         if let pressed {
-            hardware?.key(hardwareKey(pressed), down: false)
+            hardware?.button(hardwareKey(pressed), down: false)
             self.pressed = nil
             needsDisplay = true
         }
@@ -397,7 +404,7 @@ final class SimulatorView: NSView {
             guestFocused = true
             window?.makeFirstResponder(self)
         }
-        if let pressed { hardware?.key(hardwareKey(pressed), down: true) }
+        if let pressed { hardware?.button(hardwareKey(pressed), down: true) }
         if pressed == nil {
             mouseDownScreen = NSEvent.mouseLocation
             windowOrigin = window?.frame.origin
@@ -444,7 +451,7 @@ final class SimulatorView: NSView {
             edgeTouch = false
             return
         }
-        if let pressed { hardware?.key(hardwareKey(pressed), down: false) }
+        if let pressed { hardware?.button(hardwareKey(pressed), down: false) }
         pressed = nil
         mouseDownScreen = nil
         windowOrigin = nil

@@ -64,6 +64,8 @@ simulator/vm stop && simulator/setup --replace ~/projects/OrchardLinux/omarchy-a
   Mouse Input** switches to an ordinary mouse with right-click and wheel.
 - The Mac keyboard types into the guest after you click the screen.
 - The frame's buttons are the tablet's: Power, Home, Volume up and down.
+  Power and Home wake the system from sleep, as on a tablet; the window goes
+  dark whenever the system turns the screen off.
 - Drag the frame to move it, its corners to resize.
 - Quitting shuts the VM down; Option-Cmd-Q quits and leaves it running.
 
@@ -86,13 +88,23 @@ QEMU runs the VM (HVF on macOS; KVM on Linux). The window gets the screen
 from QEMU's D-Bus display, peer to peer over a private socket (no D-Bus daemon):
 each frame is in memory shared with QEMU, drawn as soon as the guest draws it
 (`display/qemu-display.c`, plain GLib, so a Linux viewer can use the same
-code). Touch, keys and the hardware buttons go in through QMP. QMP sockets: `qmp.sock` (the window's input),
-`viewer.sock` (the window's display), `agent.sock` (scripts).
+code). Touch, keys and the hardware buttons go in through QMP. QMP sockets:
+`qmp.sock` (the window's input), `viewer.sock` (the window's display),
+`panel.sock` (the window's brightness reading), `agent.sock` (scripts).
+
+The tablet's hardware, in the VM: Power is the machine's GPIO Power key,
+marked a wakeup source in the device tree `simulator/vm` passes to the
+kernel. Home and the volume keys come from their own virtio keyboard behind a
+PCIe port (`buttons`), apart from the typing keyboard (tied to the screen);
+QEMU keeps it up across sleep and the VM driver arms its interrupt line as a
+wakeup source. The backlight driver writes its brightness into a page of RAM
+the device tree reserves (`orchard,vm-panel`), which the window reads.
 
 `simulator/setup` also builds the VM-only backlight and accelerometer drivers
 for the disk's kernel (`simulator/build-vm-backlight`, in the Podman machine)
 and installs them with `vm-support/install-linux.sh`: the system then finds a
-backlight to dim and an accelerometer, as on a tablet. If that build fails,
+backlight to dim and an accelerometer, as on a tablet; they are built without
+ftrace hooks (their toolchain differs from the kernel's). If that build fails,
 setup says so.
 
 Orchard Simulator is not made or endorsed by Apple. iPad is a trademark of
