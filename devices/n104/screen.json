@@ -2,7 +2,7 @@
   "schema": 1,
   "device": "iPhone12,1",
   "source": {
-    "ipsw": "20E247",
+    "ipsw": "22G100",
     "device_tree": "Firmware/all_flash/DeviceTree.n104ap.im4p",
     "framebuffer": "CF4D2A10-AD99-4D36-9EBF-60624FCB23A1",
     "outline": "Xcode simulator framebuffer mask"

@@ -17,6 +17,16 @@ is missing or empty.
   J208): Bluetooth Patchram and regulatory firmware are extracted from iPadOS
   (USI and MUR modules); Bluetooth audio (A2DP playback and HFP mic) and input
   (HID keyboard) verified on J207 (grierj).
+- iPhone 11, 11 Pro, 11 Pro Max and SE (2nd generation), the A13: Orchard
+  builds for them and boots them through usbliter8, as the A12. Not started
+  on one yet. They get USB, storage (the system's area only; iOS's
+  firmware and settings areas stay read-only), Wi-Fi and Bluetooth with
+  their firmware from iOS 17.7, and touch on the iPhone 11, 11 Pro and
+  11 Pro Max.
+- Every A7 device (iPad Air, iPad mini 2 and 3, iPhone 5s): the GPU driver
+  starts with the clocks and voltages of the device's own chip, read at each
+  boot, and stays at one steady clock until clock changes work on the A7
+  (Christopher M. Smith; tested by ricktav, Etienne-T and cDurham).
 - iPhone 8, 8 Plus and X: the GPU starts and runs compute work. Orchard
   installs its firmware from the iPhone's own IPSW.
 - iPad mini 2 (Wi-Fi): the accelerometer works. The installed desktop turns
@@ -52,6 +62,16 @@ is missing or empty.
   work about three times sooner. On every Apple GPU, sending work to the GPU
   costs far less CPU (about 9.5 % down to 1 % while scrolling Firefox on the
   iPad 5) (brkosebay).
+- iPhone 6, 6s, SE and 7 families: charging can also be paused while the
+  phone keeps running from the cable, and the charge current can be capped
+  (ricktav).
+- iPhone 8, 8 Plus and X: the GPU keeps working past its first 256 jobs, and
+  a GPU memory fault is reported with its cause at once instead of as a
+  timeout five seconds later (ryzensnyper).
+- iPad 7 and iPad 8: touch no longer stays dead after waking from sleep, with
+  the fix the iPad 6 already uses (reported by ricktav).
+- iPad 3: the accelerometer, gyroscope, compass and light sensor work on the
+  GSM model; the Wi-Fi model gets the same support (alistairreay).
 
 ### Install & launch
 

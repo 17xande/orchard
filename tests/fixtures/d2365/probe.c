@@ -36,9 +36,11 @@ struct device {
 struct platform_device { struct device dev; };
 struct device_link { int status; };
 struct power_supply { struct device dev; };
+struct apple_d2365_poweroff_data { const char *event_provider; };
 struct apple_d2365_poweroff {
 	struct device *dev, *event_dev;
-	void *data, *regmap;
+	const struct apple_d2365_poweroff_data *data;
+	void *regmap;
 	struct power_supply *supply;
 	bool restart;
 };
@@ -194,7 +196,10 @@ static void *devm_kzalloc(struct device *dev, unsigned int size, int flags)
 	memset(&state, 0, sizeof(state));
 	return &state;
 }
-static void *device_get_match_data(struct device *dev) { return &state; }
+static const struct apple_d2365_poweroff_data match_data = {
+	.event_provider = "apple,d2365-pmic-gpio",
+};
+static const void *device_get_match_data(struct device *dev) { return &match_data; }
 static void *dev_get_regmap(struct device *dev, void *name)
 {
 	assert(dev == &parent);
