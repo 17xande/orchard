@@ -89,3 +89,10 @@ stalls EP0 on the composite `g_cdc` gadget):
   `gltri` 11/11, `glfs` 40/40, `gltex` 14/14, `glblend` 29/29, `gldepth` 12/12, `glsize` 15/15, `glspeed` 23,713
   draws/s) plus onscreen `2048×1536` KMS/GBM direct scanout (`glkms` 40.3 FPS, `tux-gpudemo` 31.6 FPS with bloom /
   37.9 FPS without, 572/572 zero-copy CLCD layer flips, zero `BIF_FAULT`, zero microkernel lockups).
+- **Screen off & `s2idle` sleep/wake:** `apple-pmu-wled` `bl_power` `4 → 0` blanks and restores the panel cleanly (and
+  auto-blanks via `BL_CORE_SUSPENDRESUME`). With `linux#161` (`apple_s5l_cpuidle`, 64-bit `apple-aic1-time` nonstop
+  clocksource, AIC1/GPIO wake IRQs, `apple-wdt` suspend pause) and `linux#152` (`wakeup-source` on Home/Hold), a
+  `294.4 s` dual-core `s2idle` sleep froze `CLOCK_MONOTONIC` (`0.20 s` delta), advanced `CLOCK_BOOTTIME` accurately
+  (`39.91 → 359.76 s`), incremented `state1/s2idle/usage` on both cores, and woke cleanly on both Home (IRQ 57) and
+  Hold/Power (IRQ 58) with the same `boot_id` and USB (`2400 mA`), Wi-Fi (`brcmfmac`), backlight, battery, and NAND
+  returning cleanly.
