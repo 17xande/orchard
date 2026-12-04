@@ -5,6 +5,7 @@
 #     simulator/setup DIR          a local build: `orchard build` in omarchy-a writes
 #                                  out/releases/VERSION; nothing is downloaded
 #     simulator/setup --replace    rebuild over an existing disk (it is thrown away)
+#     simulator/setup --theme=tokyo-night   the theme picked once, as a person picks it
 # Needs QEMU (glu install qemu) and a running Podman machine, which builds the disk.
 set -eu
 HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
@@ -12,11 +13,12 @@ ROOT=$(CDPATH= cd -- "$HERE/.." && pwd)
 OUT="$ROOT/out/simulator"
 VM="$OUT/vm"
 REPO=OrchardLinux/omarchy-a
-release=nightly replace=
+release=nightly replace= theme=
 for arg; do
     case "$arg" in
         --replace) replace=1 ;;
-        -*) echo "usage: simulator/setup [--replace] [RELEASE | DIR]" >&2; exit 2 ;;
+        --theme=*) theme=${arg#--theme=} ;;
+        -*) echo "usage: simulator/setup [--replace] [--theme=NAME] [RELEASE | DIR]" >&2; exit 2 ;;
         *) release=$arg ;;
     esac
 done
@@ -76,4 +78,37 @@ else
     echo 'No VM drivers (building them failed): the system finds no backlight and no accelerometer.' >&2
 fi
 printf '%s\n' "$version" > "$VM/release"
+if [ -n "$theme" ]; then
+    # The theme is picked the way a person picks it: in the running session,
+    # with Omarchy A's own command, which Settings runs. Setup waits until the
+    # switch has fully finished (its icon redraw included) and
+    # checks it, then powers the VM off. Anything unfinished fails the setup.
+    echo "Picking the $theme theme in the running system"
+    ssh_guest() { ssh -p 2228 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=3 tablet@127.0.0.1 "$@"; }
+    "$HERE/vm" start >/dev/null
+    up=
+    for i in $(seq 1 120); do
+        if ssh_guest 'pgrep -f "qs -p" >/dev/null' 2>/dev/null; then up=1; break; fi
+        sleep 1
+    done
+    [ -n "$up" ] || { "$HERE/vm" stop >/dev/null; echo 'The system did not start; no theme picked.' >&2; exit 1; }
+    sleep 3
+    if ! ssh_guest "set -e
+        pid=\$(pgrep -f 'qs -p' | head -n1)
+        while IFS= read -r line; do case \$line in OMARCHY_*=*|XDG_*=*|WAYLAND_DISPLAY=*|DBUS_SESSION_BUS_ADDRESS=*|PATH=*) export \"\$line\";; esac; done < <(tr '\\0' '\\n' < /proc/\$pid/environ)
+        omarchy-theme-set '$theme' >/dev/null
+        # The switch draws the icons in the background, which this session's end
+        # would cut short: draw them here, to the end, as the switch does.
+        sleep 1
+        for i in \$(seq 1 60); do pgrep -f omarchy-theme-set-icons >/dev/null || break; sleep 1; done
+        omarchy-theme-set-icons
+        [ \"\$(cat ~/.local/state/omarchy/current/theme.name)\" = '$theme' ]
+        sync"; then
+        "$HERE/vm" stop >/dev/null
+        echo "Picking the $theme theme failed or did not finish." >&2
+        exit 1
+    fi
+    "$HERE/vm" stop >/dev/null
+    printf '%s\n' "$theme" > "$VM/theme"
+fi
 echo "Simulator disk ready: Omarchy A $version. Start it with simulator/run."
