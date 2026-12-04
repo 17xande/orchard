@@ -11,6 +11,11 @@ is missing or empty.
 
 ## Unreleased
 
+### Devices
+
+- iPad mini 3 (Wi-Fi): the gyroscope and compass work, and it charges, from a
+  computer's USB port and from an Apple wall charger (en3r0).
+
 ## [0.3.22] - 2026-12-03
 
 ### Devices
