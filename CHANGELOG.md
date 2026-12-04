@@ -13,6 +13,9 @@ is missing or empty.
 
 ### Devices
 
+- iPad Pro 2 (J120, J121, J207, J208): sound profile matches the headphone jack
+  control on I2C bus 2 so the desktop defaults to the built-in speakers when
+  headphones are unplugged and switches automatically on plug/unplug (grierj).
 - iPhone 5s (GSM): the touchscreen and Wi-Fi work, verified on installed
   Omarchy A 0.4.8. Orchard builds their firmware from the iPhone's own IPSW.
   The iPhone 5s (Global) gets the same support, with the Wi-Fi firmware
