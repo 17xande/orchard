@@ -47,6 +47,16 @@ simulator/vm stop && simulator/setup --replace     # or: simulator/setup --repla
 
 Replacing throws the old disk away, with anything you changed in it.
 
+### From a local build
+
+`simulator/setup` also takes a release that `orchard build` made in an
+omarchy-a checkout or worktree. Nothing is downloaded; the disk is written
+straight from the build:
+
+```sh
+simulator/vm stop && simulator/setup --replace ~/projects/OrchardLinux/omarchy-a/out/releases/VERSION
+```
+
 ## Using it
 
 - Click and drag on the screen are touches (one finger). A drag that starts

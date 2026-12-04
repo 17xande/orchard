@@ -21,6 +21,11 @@ is missing or empty.
 - iPad mini 3 (Wi-Fi): the gyroscope and compass work, and it charges, from a
   computer's USB port and from an Apple wall charger (en3r0).
 
+### Simulator
+
+- `simulator/setup` makes the simulator's disk from a local `orchard build` of
+  Omarchy A (`simulator/setup --replace DIR`), without downloading a release.
+
 ## [0.3.22] - 2026-12-03
 
 ### Devices

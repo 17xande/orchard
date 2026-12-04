@@ -2,6 +2,8 @@
 # Builds the simulator's VM disk from a published Omarchy A release:
 #     simulator/setup              the newest nightly
 #     simulator/setup v0.3.1       a given release
+#     simulator/setup DIR          a local build: `orchard build` in omarchy-a writes
+#                                  out/releases/VERSION; nothing is downloaded
 #     simulator/setup --replace    rebuild over an existing disk (it is thrown away)
 # Needs QEMU (glu install qemu) and a running Podman machine, which builds the disk.
 set -eu
@@ -14,7 +16,7 @@ release=nightly replace=
 for arg; do
     case "$arg" in
         --replace) replace=1 ;;
-        -*) echo "usage: simulator/setup [--replace] [RELEASE]" >&2; exit 2 ;;
+        -*) echo "usage: simulator/setup [--replace] [RELEASE | DIR]" >&2; exit 2 ;;
         *) release=$arg ;;
     esac
 done
@@ -30,23 +32,32 @@ if "$HERE/vm" status >/dev/null 2>&1; then echo 'Stop the VM first: simulator/vm
 FREE=$(df -k "$ROOT" | awk 'NR==2 {print int($4 / 1048576)}')
 [ "$FREE" -ge 6 ] || { echo "Only $FREE GB free; the disk needs about 4 GB and the download 1 GB." >&2; exit 1; }
 
-# The release's root image, checked against the release's own checksums.
-DOWNLOAD="$OUT/download"
-rm -rf "$DOWNLOAD"
-mkdir -p "$DOWNLOAD"
-trap 'rm -rf "$DOWNLOAD"' EXIT INT TERM
-# `nightly` is a pointer release: its latest.json names the newest nightly.
-if [ "$release" = nightly ]; then
-    release=$(curl -fsSL "https://github.com/$REPO/releases/download/nightly/latest.json" |
-        python3 -c 'import json, sys; print(json.load(sys.stdin)["name"])')
+if [ -d "$release" ]; then
+    # A local build's release directory: its root image as the build left it.
+    DOWNLOAD=$(CDPATH= cd -- "$release" && pwd)
+    [ -f "$DOWNLOAD/root.blocks.zst" ] && [ -f "$DOWNLOAD/root.map.json" ] ||
+        { echo "$release has no root.blocks.zst and root.map.json (not a release directory)" >&2; exit 1; }
+else
+    # The release's root image, checked against the release's own checksums.
+    DOWNLOAD="$OUT/download"
+    rm -rf "$DOWNLOAD"
+    mkdir -p "$DOWNLOAD"
+    trap 'rm -rf "$DOWNLOAD"' EXIT INT TERM
+    # `nightly` is a pointer release: its latest.json names the newest nightly.
+    if [ "$release" = nightly ]; then
+        release=$(curl -fsSL "https://github.com/$REPO/releases/download/nightly/latest.json" |
+            python3 -c 'import json, sys; print(json.load(sys.stdin)["name"])')
+    fi
+    BASE="https://github.com/$REPO/releases/download/$release"
+    for file in release.toml SHA256SUMS root.map.json root.blocks.zst; do
+        echo "Downloading $file"
+        curl -fL --retry 3 --progress-bar -o "$DOWNLOAD/$file" "$BASE/$file"
+    done
+    ( cd "$DOWNLOAD" && grep -E ' \./(root\.blocks\.zst|root\.map\.json)$' SHA256SUMS | shasum -a 256 -c - )
 fi
-BASE="https://github.com/$REPO/releases/download/$release"
-for file in release.toml SHA256SUMS root.map.json root.blocks.zst; do
-    echo "Downloading $file"
-    curl -fL --retry 3 --progress-bar -o "$DOWNLOAD/$file" "$BASE/$file"
-done
-version=$(sed -n 's/^"version" = "\(.*\)"/\1/p' "$DOWNLOAD/release.toml")
-( cd "$DOWNLOAD" && grep -E ' \./(root\.blocks\.zst|root\.map\.json)$' SHA256SUMS | shasum -a 256 -c - )
+# Published releases quote the key ("version" = ...), a local build's does not.
+version=$(sed -n 's/^"\{0,1\}version"\{0,1\} = "\(.*\)"/\1/p' "$DOWNLOAD/release.toml" 2>/dev/null || true)
+[ -n "$version" ] || version="local $(basename "$DOWNLOAD")"
 
 if [ -n "$replace" ]; then rm -f "$VM/root.raw"; fi
 mkdir -p "$VM"
