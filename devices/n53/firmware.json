@@ -42,6 +42,30 @@
       },
       "device": "/usr/share/firmware/multitouch/N53.mtprops",
       "sha256": "3a2cb40865a52cd552508db374794480112dbb00d1e1fe6a94332be24597cd73"
+    },
+    "cabernet.trx": {
+      "ipsw": {
+        "rootfs": "usr/share/firmware/wifi/43342a0/cabernet.trx"
+      },
+      "sha256": "2ce8b4a0af812cf291301b1b0d5dcfd38af0c173bb9ae03bfcbd5d1c46b931c9"
+    },
+    "cabernet-u-kk.txt": {
+      "ipsw": {
+        "rootfs": "usr/share/firmware/wifi/43342a0/cabernet-u-kk.txt"
+      },
+      "sha256": "a7372d79e79b83473545caa1691b416481e265b2b9e8dc46e388c5e6ae88e1ef"
+    },
+    "cabernet-m-mt.txt": {
+      "ipsw": {
+        "rootfs": "usr/share/firmware/wifi/43342a0/cabernet-m-mt.txt"
+      },
+      "sha256": "4eaecac33fde6b6fa6aa8a860c6d3c924117c882994543ecd90c463b92c37b3e"
+    },
+    "cabernet-t-kk.txt": {
+      "ipsw": {
+        "rootfs": "usr/share/firmware/wifi/43342a0/cabernet-t-kk.txt"
+      },
+      "sha256": "e4f9e300f960b7610f20aafa100ffcf51a50344d026b03c9e14a6452770d4355"
     }
   },
   "outputs": [
@@ -90,6 +114,42 @@
         {
           "step": "agx-g4p-border-from-kernelcache@1",
           "input": "kernelcache-j85ap-16H88"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac43342-n53-usb.bin",
+      "sha256": "4ca552bf352a98d2d074d535f1a32eca6a911bcf7f0d3df63c81376a1c75ec4a",
+      "steps": [
+        {
+          "step": "trx-add-nvram@1",
+          "input": "cabernet.trx",
+          "nvram": "cabernet-u-kk.txt",
+          "placeholder_mac": "02:00:00:00:00:00"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac43342-n53-usb.murata.bin",
+      "sha256": "febd91948c17f32fc7bfd07a374818aa5545bbb50e299e466dbe6a3560834cd0",
+      "steps": [
+        {
+          "step": "trx-add-nvram@1",
+          "input": "cabernet.trx",
+          "nvram": "cabernet-m-mt.txt",
+          "placeholder_mac": "02:00:00:00:00:00"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac43342-n53-usb.tdk.bin",
+      "sha256": "447ee0e89066f12e4822dcb5f3a0e809d16bcce455d1a003e9b21289bf37bc53",
+      "steps": [
+        {
+          "step": "trx-add-nvram@1",
+          "input": "cabernet.trx",
+          "nvram": "cabernet-t-kk.txt",
+          "placeholder_mac": "02:00:00:00:00:00"
         }
       ]
     }
