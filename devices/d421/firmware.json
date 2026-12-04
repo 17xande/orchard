@@ -1,0 +1,389 @@
+{
+  "schema": 2,
+  "device": "iPhone12,3",
+  "ipsw": {
+    "version": "17.7",
+    "build": "21H16",
+    "url": "https://updates.cdn-apple.com/2024FallFCS/fullrestores/062-79021/D1C2EDBF-4F40-407A-B2C5-C0D92E0FA251/iPhone12,3,iPhone12,5_17.7_21H16_Restore.ipsw",
+    "bytes": 7649269724,
+    "sha256": "a7aecccd1f8ebbd146d2e4f31b272549e5414139188a52fc2db82182ac9cdaaa"
+  },
+  "inputs": {
+    "P-hei-R_M-GODF_V-m__m-4.3.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/P-hei-R_M-GODF_V-m__m-4.3.txt"
+      },
+      "sha256": "97e637730095ebba86d5257c18c262217463bead18aa0049dbb7305e3841fc34"
+    },
+    "P-hei-R_M-GODF_V-m__m-4.5.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/P-hei-R_M-GODF_V-m__m-4.5.txt"
+      },
+      "sha256": "97e637730095ebba86d5257c18c262217463bead18aa0049dbb7305e3841fc34"
+    },
+    "P-hei-R_M-GODF_V-u__m-4.3.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/P-hei-R_M-GODF_V-u__m-4.3.txt"
+      },
+      "sha256": "0b73728640b8b5b6f2cbf851b3183d69e575d9810930dc32e114f07b5fee05f2"
+    },
+    "P-hei-R_M-GODF_V-u__m-4.5.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/P-hei-R_M-GODF_V-u__m-4.5.txt"
+      },
+      "sha256": "0b73728640b8b5b6f2cbf851b3183d69e575d9810930dc32e114f07b5fee05f2"
+    },
+    "P-hei-US_M-GODF_V-m__m-4.3.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/P-hei-US_M-GODF_V-m__m-4.3.txt"
+      },
+      "sha256": "97e637730095ebba86d5257c18c262217463bead18aa0049dbb7305e3841fc34"
+    },
+    "P-hei-US_M-GODF_V-m__m-4.5.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/P-hei-US_M-GODF_V-m__m-4.5.txt"
+      },
+      "sha256": "97e637730095ebba86d5257c18c262217463bead18aa0049dbb7305e3841fc34"
+    },
+    "P-hei-US_M-GODF_V-u__m-4.3.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/P-hei-US_M-GODF_V-u__m-4.3.txt"
+      },
+      "sha256": "0b73728640b8b5b6f2cbf851b3183d69e575d9810930dc32e114f07b5fee05f2"
+    },
+    "P-hei-US_M-GODF_V-u__m-4.5.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/P-hei-US_M-GODF_V-u__m-4.5.txt"
+      },
+      "sha256": "0b73728640b8b5b6f2cbf851b3183d69e575d9810930dc32e114f07b5fee05f2"
+    },
+    "P-hei_M-GODF_V-m__m-4.3.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/P-hei_M-GODF_V-m__m-4.3.txt"
+      },
+      "sha256": "97e637730095ebba86d5257c18c262217463bead18aa0049dbb7305e3841fc34"
+    },
+    "P-hei_M-GODF_V-u__m-4.3.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/P-hei_M-GODF_V-u__m-4.3.txt"
+      },
+      "sha256": "0b73728640b8b5b6f2cbf851b3183d69e575d9810930dc32e114f07b5fee05f2"
+    },
+    "hei-R.clmb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/hei-R.clmb"
+      },
+      "sha256": "504973e3a4dab96ae8bb899c2fe2c706fe3a30c42187f60af14bc68817c86b7d"
+    },
+    "hei-R.txcb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/hei-R.txcb"
+      },
+      "sha256": "f3f023e6910bf80afadc2e88b478e170764b7a6091e2cba062d78150523c2427"
+    },
+    "hei-US.clmb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/hei-US.clmb"
+      },
+      "sha256": "ae5d5bbc091b6b15408c02ca7c4013f90e1e86a13d1ebc55942965f7fb3ed800"
+    },
+    "hei-US.txcb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/hei-US.txcb"
+      },
+      "sha256": "871e69f03b3f8aafe23fe52b507d2f83323046a2a9ff139632073c352100acb6"
+    },
+    "hei.clmb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/hei.clmb"
+      },
+      "sha256": "724a8962f63882afdfc32a8e1a0c8fd4df9189deb8980b36fbfb1bbd0e5ddc9f"
+    },
+    "hei.trx": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/hei.trx"
+      },
+      "sha256": "4829adc94ebc159a98a21a70bebc5c2b8535b28022b1b312d079b4cf2098b787"
+    },
+    "hei.txcb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4378__s-B1/hei.txcb"
+      },
+      "sha256": "946d79696ce5595976b299842b9aaf102d93e47a501a62d3ebeed9d676a1749c"
+    },
+    "BCM4378B1_21.5.529.3739_PCIE_Hei_OS_MUR_20231113.bin": {
+      "ipsw": {
+        "rootfs": "usr/share/firmware/bluetooth/BCM4378B1_21.5.529.3739_PCIE_Hei_OS_MUR_20231113.bin"
+      },
+      "sha256": "f488b8700c4d40a78bf40fd0dbd96bc0063d037806ac82e98e269065b175b904"
+    },
+    "BCM4378B1_21.5.529.3740_PCIE_Hei_OS_USI_20231113.bin": {
+      "ipsw": {
+        "rootfs": "usr/share/firmware/bluetooth/BCM4378B1_21.5.529.3740_PCIE_Hei_OS_USI_20231113.bin"
+      },
+      "sha256": "6b2b74b3a20584fcfe01be9ee107a60b02796c35ae24f9e4ee01199733776c8e"
+    },
+    "BCM4378B1_CRBv3_Hei_OS_MUR_K_R_20190725.ptb": {
+      "ipsw": {
+        "rootfs": "usr/share/firmware/bluetooth/BCM4378B1_CRBv3_Hei_OS_MUR_K_R_20190725.ptb"
+      },
+      "sha256": "d1c755f473c02953e220cd6713504cec73e14f96dddebbcd0dc58fa3bafc7bcd"
+    },
+    "BCM4378B1_CRBv3_Hei_OS_USI_K_R_20190725.ptb": {
+      "ipsw": {
+        "rootfs": "usr/share/firmware/bluetooth/BCM4378B1_CRBv3_Hei_OS_USI_K_R_20190725.ptb"
+      },
+      "sha256": "d1c755f473c02953e220cd6713504cec73e14f96dddebbcd0dc58fa3bafc7bcd"
+    },
+    "D421_Multitouch.im4p": {
+      "ipsw": {
+        "zip": "Firmware/D421_Multitouch.im4p"
+      },
+      "sha256": "6a97cc70615bee2bc18f39380afb1dc5a501161de8bbc6d8cfda4c5b750d9d72"
+    }
+  },
+  "outputs": [
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,hei-GODF-m-4.3-R.txt",
+      "sha256": "97e637730095ebba86d5257c18c262217463bead18aa0049dbb7305e3841fc34",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-hei-R_M-GODF_V-m__m-4.3.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,hei-GODF-m-4.5-R.txt",
+      "sha256": "97e637730095ebba86d5257c18c262217463bead18aa0049dbb7305e3841fc34",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-hei-R_M-GODF_V-m__m-4.5.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,hei-GODF-u-4.3-R.txt",
+      "sha256": "0b73728640b8b5b6f2cbf851b3183d69e575d9810930dc32e114f07b5fee05f2",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-hei-R_M-GODF_V-u__m-4.3.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,hei-GODF-u-4.5-R.txt",
+      "sha256": "0b73728640b8b5b6f2cbf851b3183d69e575d9810930dc32e114f07b5fee05f2",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-hei-R_M-GODF_V-u__m-4.5.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,hei-GODF-m-4.3-US.txt",
+      "sha256": "97e637730095ebba86d5257c18c262217463bead18aa0049dbb7305e3841fc34",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-hei-US_M-GODF_V-m__m-4.3.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,hei-GODF-m-4.5-US.txt",
+      "sha256": "97e637730095ebba86d5257c18c262217463bead18aa0049dbb7305e3841fc34",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-hei-US_M-GODF_V-m__m-4.5.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,hei-GODF-u-4.3-US.txt",
+      "sha256": "0b73728640b8b5b6f2cbf851b3183d69e575d9810930dc32e114f07b5fee05f2",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-hei-US_M-GODF_V-u__m-4.3.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,hei-GODF-u-4.5-US.txt",
+      "sha256": "0b73728640b8b5b6f2cbf851b3183d69e575d9810930dc32e114f07b5fee05f2",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-hei-US_M-GODF_V-u__m-4.5.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,hei-GODF-m-4.3.txt",
+      "sha256": "97e637730095ebba86d5257c18c262217463bead18aa0049dbb7305e3841fc34",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-hei_M-GODF_V-m__m-4.3.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,hei-GODF-u-4.3.txt",
+      "sha256": "0b73728640b8b5b6f2cbf851b3183d69e575d9810930dc32e114f07b5fee05f2",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-hei_M-GODF_V-u__m-4.3.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,hei-R.clm_blob",
+      "sha256": "504973e3a4dab96ae8bb899c2fe2c706fe3a30c42187f60af14bc68817c86b7d",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "hei-R.clmb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,hei-R.txcap_blob",
+      "sha256": "f3f023e6910bf80afadc2e88b478e170764b7a6091e2cba062d78150523c2427",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "hei-R.txcb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,hei-US.clm_blob",
+      "sha256": "ae5d5bbc091b6b15408c02ca7c4013f90e1e86a13d1ebc55942965f7fb3ed800",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "hei-US.clmb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,hei-US.txcap_blob",
+      "sha256": "871e69f03b3f8aafe23fe52b507d2f83323046a2a9ff139632073c352100acb6",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "hei-US.txcb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,hei.clm_blob",
+      "sha256": "724a8962f63882afdfc32a8e1a0c8fd4df9189deb8980b36fbfb1bbd0e5ddc9f",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "hei.clmb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,hei.bin",
+      "sha256": "4829adc94ebc159a98a21a70bebc5c2b8535b28022b1b312d079b4cf2098b787",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "hei.trx"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4378b1-pcie.apple,hei.txcap_blob",
+      "sha256": "946d79696ce5595976b299842b9aaf102d93e47a501a62d3ebeed9d676a1749c",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "hei.txcb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmbt4378b1-apple,hei-m.bin",
+      "sha256": "f488b8700c4d40a78bf40fd0dbd96bc0063d037806ac82e98e269065b175b904",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "BCM4378B1_21.5.529.3739_PCIE_Hei_OS_MUR_20231113.bin"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmbt4378b1-apple,hei-u.bin",
+      "sha256": "6b2b74b3a20584fcfe01be9ee107a60b02796c35ae24f9e4ee01199733776c8e",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "BCM4378B1_21.5.529.3740_PCIE_Hei_OS_USI_20231113.bin"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmbt4378b1-apple,hei-m.ptb",
+      "sha256": "d1c755f473c02953e220cd6713504cec73e14f96dddebbcd0dc58fa3bafc7bcd",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "BCM4378B1_CRBv3_Hei_OS_MUR_K_R_20190725.ptb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmbt4378b1-apple,hei-u.ptb",
+      "sha256": "d1c755f473c02953e220cd6713504cec73e14f96dddebbcd0dc58fa3bafc7bcd",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "BCM4378B1_CRBv3_Hei_OS_USI_K_R_20190725.ptb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/d421-touch-C1FC0,1.bin",
+      "steps": [
+        {
+          "step": "im4p-payload@1",
+          "input": "D421_Multitouch.im4p"
+        },
+        {
+          "step": "hidspi-from-mtfw@2",
+          "profile": "C1FC0,1",
+          "hbpp_version": 259,
+          "blob_size": 1008
+        }
+      ],
+      "sha256": "11c5df5dfeb442196dc302e26e2cbbbf735f9b6458701490a487c45eaf84e0ab"
+    },
+    {
+      "destination": "lib/firmware/apple/d421-touch-C1FC0,2.bin",
+      "steps": [
+        {
+          "step": "im4p-payload@1",
+          "input": "D421_Multitouch.im4p"
+        },
+        {
+          "step": "hidspi-from-mtfw@2",
+          "profile": "C1FC0,2",
+          "hbpp_version": 259,
+          "blob_size": 1008
+        }
+      ],
+      "sha256": "b214f5035af0093d23a9acb7599e8d665c07703cebf9020075fe9ec75d4e3048"
+    }
+  ]
+}
