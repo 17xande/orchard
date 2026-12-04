@@ -13,6 +13,13 @@ is missing or empty.
 
 ### Devices
 
+- iPhone 11, 11 Pro, 11 Pro Max and SE (2nd generation), the A13: Orchard
+  builds for them and boots them through usbliter8, as the A12. Not started
+  on one yet. They get USB, storage (the system's area only; iOS's
+  firmware and settings areas stay read-only), Wi-Fi and Bluetooth with
+  their firmware from iOS 17.7, and touch on the iPhone 11, 11 Pro and
+  11 Pro Max.
+
 - iPhone 8, 8 Plus and X: the GPU starts and runs compute work. Orchard
   installs its firmware from the iPhone's own IPSW.
 - iPad mini 2 (Wi-Fi): the accelerometer works. The installed desktop turns
