@@ -34,6 +34,20 @@ is missing or empty.
   barometer and both light sensors work on the Cellular model (danlovaj); the
   Wi-Fi model gets the same support. Touch needs the next tools release to
   build its firmware.
+- Tailscale works fully on every 64-bit device: exit nodes, subnet routes and
+  its firewall rules (kfei).
+- iPhone 6s and 6s Plus: sound can play through the earpiece. On these and the
+  iPhone 7, plugging in headphones while sound starts no longer freezes the
+  sound system (jeroentrappers).
+- iPhone 6, 6s, SE and 7 families: charging can stop at a chosen battery level
+  and resume below a lower one (jeroentrappers).
+- iPad Pro (9.7-inch): no longer freezes right after boot when the CPU speeds
+  up (danlovaj).
+- A9 devices (iPad 5, iPhone 6s, SE): the GPU keeps one shared 32 MiB memory
+  pool however many apps draw, instead of 32 MiB per app, and reports finished
+  work about three times sooner. On every Apple GPU, sending work to the GPU
+  costs far less CPU (about 9.5 % down to 1 % while scrolling Firefox on the
+  iPad 5) (brkosebay).
 
 ### Install & launch
 
