@@ -45,8 +45,10 @@ case "${1:-status}" in
     nohup "$QEMU" -machine "$machine" -cpu host -m 4096 -smp 4 -dtb "$D/machine.dtb" \
       -kernel "$D/vmlinuz" -append 'root=/dev/vda rootwait rw console=ttyAMA0 quiet fbcon=map:9 vt.global_cursor_default=0' \
       -drive "file=$D/root.raw,format=raw,if=virtio" \
-      -device bochs-display,$panel \
-      -device qemu-xhci -device usb-tablet -device virtio-multitouch-pci -device virtio-keyboard-pci \
+      -device bochs-display,id=screen,$panel \
+      -device qemu-xhci -device usb-tablet -device virtio-multitouch-pci -device virtio-keyboard-pci,id=keys,display=screen \
+      -device pcie-root-port,id=buttons-port,chassis=1,addr=0x1f \
+      -device virtio-keyboard-pci,id=buttons,bus=buttons-port,vectors=0,x-pcie-pm-no-soft-reset=on \
       -netdev user,id=guestnet,hostfwd=tcp:127.0.0.1:2228-:22 -device virtio-net-pci,netdev=guestnet,mac=52:54:00:71:00:01 \
       -display dbus,p2p=yes -qmp "unix:$D/viewer.sock,server=on,wait=off" -qmp "unix:$D/qmp.sock,server=on,wait=off" -qmp "unix:$D/agent.sock,server=on,wait=off" -qmp "unix:$D/panel.sock,server=on,wait=off" \
       -serial "file:$D/serial.log" -no-reboot > "$D/qemu.log" 2>&1 &

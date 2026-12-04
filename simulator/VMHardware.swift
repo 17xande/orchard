@@ -184,16 +184,30 @@ final class VMHardware {
     func key(_ name: String, down: Bool) {
         touchQueue.async { [weak self] in
             guard let self, self.ensureInputConnection() else { return }
-            // The Power button is the machine's GPIO Power key, as on a tablet
-            // the one key that wakes the system: QEMU presses and releases it.
-            if name == "power" {
-                if down, !self.inputCommand(["execute": "system_powerdown"]) { close(self.touchFD); self.touchFD = -1 }
-                return
-            }
             let event: [String: Any] = ["type": "key", "data": ["down": down, "key": ["type": "qcode", "data": name]]]
-            if !self.inputCommand(["execute": "input-send-event", "arguments": ["events": [event]]]) {
+            // Typing goes to the typing keyboard, tied to the screen ("screen");
+            // the buttons device is the one keyboard not tied to it.
+            if !self.inputCommand(["execute": "input-send-event", "arguments": ["device": "screen", "events": [event]]]) {
                 close(self.touchFD); self.touchFD = -1
             }
+        }
+    }
+    // The tablet's buttons. Power is the machine's GPIO Power key (QEMU presses
+    // and releases it); Home and the volume keys come from their own virtual
+    // button device ("buttons", simulator/vm), apart from the typing keyboard,
+    // as a tablet's buttons are: it stays up in sleep and wakes the system.
+    func button(_ name: String, down: Bool) {
+        touchQueue.async { [weak self] in
+            guard let self, self.ensureInputConnection() else { return }
+            let command: [String: Any]
+            if name == "power" {
+                guard down else { return }
+                command = ["execute": "system_powerdown"]
+            } else {
+                let event: [String: Any] = ["type": "key", "data": ["down": down, "key": ["type": "qcode", "data": name]]]
+                command = ["execute": "input-send-event", "arguments": ["events": [event]]]
+            }
+            if !self.inputCommand(command) { close(self.touchFD); self.touchFD = -1 }
         }
     }
 }
