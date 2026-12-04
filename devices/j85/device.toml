@@ -31,6 +31,7 @@ tested_by = ["ricktav", "Etienne-T"]
 # States: working, untested, missing, none (features.toml). "working" was seen on a
 # J85; "untested" means a driver binds in its device tree (tools/catalog/drivers.json),
 # plus the display's boot console.
+# Power off: the D2089 PMIC cuts the power as iOS does (linux#149, shared PMIC node); tested on the J71, not on this model yet.
 [features]
 display = "working" # simple framebuffer 1536x2048, console and Omarchy; J85 2026-11-23, main 5d0c610 RAM boot and installed Omarchy
 screen_off = "working" # bl_power 4 sets apple_pmic_bl (PMIC 0x600) to actual_brightness 0 with no visible glow; Power darkens and Home lights it again (arcade), wake in under 1 ms, USB stays up while dark; J85 2026-11-26, a7/screen-off RAM boot

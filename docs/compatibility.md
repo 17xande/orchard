@@ -15,7 +15,7 @@ Every device Orchard installs on. ✅ works · ❌ doesn't work yet · – no su
 
 | Device | Chip | Installs | GPU | Touch | Wi-Fi | Bluetooth | Sound | Charges | Sleep | Rotation | Tested by |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [iPad mini 1 (Wi-Fi)](devices/p105.md) | A5 | 🤔 | ❌ | ✅ | ✅ | 🤔 | ✅ | ✅ | ❌ | ✅ | [shaynelegault](https://github.com/shaynelegault) |
+| [iPad mini 1 (Wi-Fi)](devices/p105.md) | A5 | 🤔 | ❌ | ✅ | ✅ | 🤔 | ✅ | ✅ | 🤔 | ✅ | [shaynelegault](https://github.com/shaynelegault) |
 | [iPad Air (Cellular)](devices/j72.md) | A7 | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [thisiscamk](https://github.com/thisiscamk) |
 | [iPad Air (China)](devices/j73.md) | A7 | 🤔 | ❌ | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | – |
 | [iPad Air (Wi-Fi)](devices/j71.md) | A7 | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [ricktav](https://github.com/ricktav) |
@@ -72,12 +72,14 @@ Every device Orchard installs on. ✅ works · ❌ doesn't work yet · – no su
 | [iPhone XS](devices/d321.md) | A12 | 🤔 | ❌ | 🤔 | 🤔 | 🤔 | ❌ | ❌ | 🤔 | ❌ | – |
 | [iPhone XS Max](devices/d331p.md) | A12 | 🤔 | ❌ | 🤔 | 🤔 | 🤔 | ❌ | ❌ | 🤔 | ❌ | – |
 | [iPhone XS Max (China)](devices/d331.md) | A12 | 🤔 | ❌ | 🤔 | 🤔 | 🤔 | ❌ | ❌ | 🤔 | ❌ | – |
+| [iPad (Cellular, 9th generation)](devices/j182.md) | A13 | 🤔 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🤔 | ❌ | – |
+| [iPad (Wi-Fi, 9th generation)](devices/j181.md) | A13 | 🤔 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🤔 | ❌ | – |
 | [iPhone 11](devices/n104.md) | A13 | 🤔 | ❌ | 🤔 | 🤔 | 🤔 | ❌ | ❌ | 🤔 | ❌ | – |
 | [iPhone 11 Pro](devices/d421.md) | A13 | 🤔 | ❌ | 🤔 | 🤔 | 🤔 | ❌ | ❌ | 🤔 | ❌ | – |
 | [iPhone 11 Pro Max](devices/d431.md) | A13 | 🤔 | ❌ | 🤔 | 🤔 | 🤔 | ❌ | ❌ | 🤔 | ❌ | – |
-| [iPhone SE (2020)](devices/d79.md) | A13 | 🤔 | ❌ | ❌ | 🤔 | 🤔 | ❌ | ❌ | 🤔 | ❌ | – |
+| [iPhone SE (2020)](devices/d79.md) | A13 | 🤔 | ❌ | 🤔 | 🤔 | 🤔 | ❌ | ❌ | 🤔 | ❌ | – |
 
-Not working on any device yet: Touch ID, cellular, cameras.
+Not working on any device yet: Touch ID, cellular.
 
 Orchard also builds for [iPad 3 (GSM)](devices/j2a.md), [iPad 3 (Wi-Fi)](devices/j1.md), [iPad 4 (GSM)](devices/p102.md), [iPad 4 (Global)](devices/p103.md), [iPad 4 (Wi-Fi)](devices/p101.md), [iPad Pro 12.9-inch (Cellular)](devices/j99a.md), [iPad Pro 12.9-inch (Wi-Fi)](devices/j98a.md), [iPad Pro 9.7-inch (Cellular)](devices/j128.md), [iPad Pro 9.7-inch (Wi-Fi)](devices/j127.md), [iPhone 5 (Global)](devices/n42.md); they do not install yet. Every device links to its page: each feature with its notes and drivers, and how it boots.
 
@@ -103,7 +105,7 @@ Which A9 do I have? iOS doesn't show it. In DFU mode, `orchard install` names th
 | A11 | T8015 | `0x8015` | monsoon | 16384 | apple-16k | iBSS | – | 6 | 6 | 6 |
 | A12 | T8020 | `0x8020` | vortex | 16384 | apple-16k | iBSS | – | 10 | 10 | 10 |
 | A12X | T8027 | `0x8027` | vortex | 16384 | – | iBSS | – | 12 | 0 | 0 |
-| A13 | T8030 | `0x8030` | lightning | 16384 | apple-16k | iBSS | – | 6 | 4 | 4 |
+| A13 | T8030 | `0x8030` | lightning | 16384 | apple-16k | iBSS | – | 6 | 6 | 6 |
 
 ## Boards
 
@@ -202,6 +204,6 @@ Which A9 do I have? iOS doesn't show it. In DFU mode, `orchard install` names th
 | A13 | iPhone 11 Pro | `d421` | iPhone12,3 | supported | yes | custom-dfu-recovery | yes | yes | 22G100 |
 | A13 | iPhone 11 Pro Max | `d431` | iPhone12,5 | supported | yes | custom-dfu-recovery | yes | yes | 22G100 |
 | A13 | iPhone SE (2020) | `d79` | iPhone12,8 | supported | yes | custom-dfu-recovery | yes | yes | 22G100 |
-| A13 | iPad (Wi-Fi, 9th generation) | `j181` | iPad12,1 | known | – | – | – | – | 20E246 |
-| A13 | iPad (Cellular, 9th generation) | `j182` | iPad12,2 | known | – | – | – | – | 20E246 |
+| A13 | iPad (Wi-Fi, 9th generation) | `j181` | iPad12,1 | supported | yes | custom-dfu-recovery | yes | yes | 22G100 |
+| A13 | iPad (Cellular, 9th generation) | `j182` | iPad12,2 | supported | yes | custom-dfu-recovery | yes | yes | 22G100 |
 | A13 | iPhone 11 | `n104` | iPhone12,1 | supported | yes | custom-dfu-recovery | yes | yes | 22G100 |

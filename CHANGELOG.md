@@ -21,6 +21,9 @@ is missing or empty.
   J208): Bluetooth Patchram and regulatory firmware are extracted from iPadOS
   (USI and MUR modules); Bluetooth audio (A2DP playback and HFP mic) and input
   (HID keyboard) verified on J207 (grierj).
+- iPhone SE (2nd generation): touch, on the iPhone 8's driver. iPad 9:
+  Orchard builds for it and boots it through usbliter8, as the A13
+  iPhones; Wi-Fi and touch follow. Not started on either yet.
 - iPhone 11, 11 Pro, 11 Pro Max and SE (2nd generation), the A13: Orchard
   builds for them and boots them through usbliter8, as the A12. Not started
   on one yet. They get USB, storage (the system's area only; iOS's
@@ -76,6 +79,41 @@ is missing or empty.
   the fix the iPad 6 already uses (reported by ricktav).
 - iPad 3: the accelerometer, gyroscope, compass and light sensor work on the
   GSM model; the Wi-Fi model gets the same support (alistairreay).
+- iPhone 8, 8 Plus and X: after a GPU fault the GPU starts again cleanly,
+  without the old fault stopping it right after the restart (ryzensnyper).
+- iPhone XS Max: the screen shows the console and the desktop instead of
+  turning solid red as Linux starts. Every A12 device keeps that part of the
+  display powered (17xande).
+- iPad Air and iPad mini 2 and 3: powering off switches the iPad off instead
+  of leaving it on with a dark screen; on a charger it restarts into the
+  charging screen, as after iOS shuts down (nyg).
+- iPhone 7 and 7 Plus: the screen runs on the iPhone's display controller:
+  smooth page flips, the factory colour calibration kept under a night light,
+  and the panel asleep while the screen is off (paulscalise1).
+- iPad Pro 2 (12.9-inch and 10.5-inch): plugging in and unplugging headphones
+  is detected, and no headset is reported at boot when none is plugged in.
+  The battery status no longer drops out for the whole session after one slow
+  read at boot (grierj).
+- iPad Pro 2 (12.9-inch and 10.5-inch): charges at 500 mA from a computer's
+  USB port instead of 80 mA, and a sagging cable or charger lowers the
+  current a step instead of dropping charging to 80 mA (grierj).
+- Every device with the hardware video decoder (A9 to A12): the decoder
+  switches off when no video plays, which saves battery (grierj).
+- A9, A10 and A11 devices: motion sensors run only while something reads
+  them, so the unused gyroscope, compass and barometer no longer wake the
+  system many times a second (grierj).
+- iPhone 7 Plus: the rear, telephoto and front cameras work. The Qualcomm
+  model gets the same support (johnbeatty).
+- iPad Air 2: the screen runs on the iPad's display controller, with smooth
+  page flips at 60 Hz (mattonik).
+- iPad 3: the Home, power and volume buttons and the side switch work; it
+  sleeps and wakes with Home or power, and charges from computers, hubs and
+  wall chargers at the current each can give, up to 2.4 A from a Mac. The
+  64 GB model's flash is read too, so Omarchy A runs on it (alistairreay).
+- iPad 2 and iPad mini (1st generation): sleep, and Home or power wakes them,
+  as on the iPad 3 (alistairreay).
+- 32-bit devices: pacman installs packages without turning off its download
+  sandbox (brkosebay).
 
 ### Install & launch
 

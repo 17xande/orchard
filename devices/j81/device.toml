@@ -31,7 +31,7 @@ tested_by = ["ricktav", "mattonik"]
 
 # States: working, untested, missing, none (features.toml).
 [features]
-display = "working"
+display = "working" # The A8X display pipe (adbe) takes the panel over from simpledrm and flips at 60 Hz (linux#166; mattonik, J81, 2026-12-04)
 screen_off = "working" # dark on idle and on Power, Home or Power lights it again; J81 2026-11-20
 backlight = "working"
 gpu_desktop = "missing"

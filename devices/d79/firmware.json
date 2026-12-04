@@ -86,6 +86,12 @@
         "rootfs": "usr/share/firmware/bluetooth/BCM4378B1_CRBv4_Fiti_OS_USI_K_R_20200130.ptb"
       },
       "sha256": "63d65fb3954a9b75e116c3b8e662e4f9f4081852ebb28de822d83adca0c6b9d7"
+    },
+    "D79.mtprops": {
+      "ipsw": {
+        "rootfs": "usr/share/firmware/multitouch/D79.mtprops"
+      },
+      "sha256": "e8c71e04619ed31728e0b802c2facbf99d2ffb2ff7af8b5e01d3021944efa53f"
     }
   },
   "outputs": [
@@ -216,6 +222,18 @@
         {
           "step": "copy@1",
           "input": "BCM4378B1_CRBv4_Fiti_OS_USI_K_R_20200130.ptb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/dfrmtfw-d79-c1f5d-5.bin",
+      "sha256": "d147677944c7afc642a0904efc87d72aeba0675ed1a3f388fc2b4241d69eb39b",
+      "steps": [
+        {
+          "step": "z2fw-from-mtprops@2",
+          "input": "D79.mtprops",
+          "profile": "C1F5D,5",
+          "packet": "Z2"
         }
       ]
     }
