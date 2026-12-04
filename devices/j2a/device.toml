@@ -41,7 +41,7 @@ status = "supported"
 # has not booted on a J2A yet.
 [features]
 display = "working" # 2026-12-03: iBoot's scanout, portrait (simpledrm with rotation = <90>; earlier simplefb with fbcon rotated).
-screen_off = "working" # 2026-12-04: apple-pmu-wled bl_power 4 turns WLED strings off and 0 restores brightness cleanly (also blanks automatically across s2idle suspend/resume).
+screen_off = "untested" # Blanking worked through bl_power by hand; the power button needs linux#152, not yet in orchard's kernel. 2026-12-04: apple-pmu-wled bl_power 4 turns WLED strings off and 0 restores brightness cleanly (also blanks automatically across s2idle suspend/resume).
 backlight = "working" # 2026-12-04: PMU WLED cycled 1658 -> 400 -> 200 -> 1658 / 2047 on 64 GB unit.
 gpu_desktop = "missing" # Needs linux#153 + ARMv7 SGX Mesa package. 2026-12-04: SGX543MP4 rev 1.2.2 (4 cores) + 12H321 sgx543.fw + gl-event.pds passed Cascadia Mesa 26.1.8 GLES2 suite and 2048x1536 KMS/GBM zero-copy CLCD scanout (glkms 40.3 FPS, tux-gpudemo 31.6 FPS).
 touch = "working" # 2026-12-03: drove the Omarchy A desktop; touchscreen-inverted-y, lost-frame lift (apple-z2).
