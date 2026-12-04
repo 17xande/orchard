@@ -40,19 +40,19 @@ status = "supported"
 # GCC 11.4 and the J1 kit's config plus the J2A tree, but orchard's own clang build
 # has not booted on a J2A yet.
 [features]
-display = "working" # 2026-12-03: iBoot's scanout, portrait (simpledrm with rotation = <90>; earlier simplefb with fbcon rotated).
-screen_off = "missing"
+display = "working" # 2026-12-03: iBoot's scanout, portrait (simpledrm with rotation = <90>; earlier simplefb with fbcon rotated). 2026-12-04 (32 GB): native 1536x2048 upright; landscape and upside down through simpledrm's second mode and flip need linux#163.
+screen_off = "missing" # 2026-12-04 (32 GB): Power darkens the panel (omarchy-powerd, backlight off) with the buttons from Developerr86/linux 59cc455a1 (the pins of linux#152).
 backlight = "working" # 2026-12-04: PMU WLED cycled 1658 -> 400 -> 200 -> 1658 / 2047 on 64 GB unit.
 gpu_desktop = "missing" # 2026-12-04: SGX543MP4 rev 1.2.2 (4 cores) + 12H321 sgx543.fw microkernel booted and passed 20/20 2D fills (341 us each); Mesa desktop not yet run.
 touch = "working" # 2026-12-03: drove the Omarchy A desktop; touchscreen-inverted-y, lost-frame lift (apple-z2).
-buttons = "missing"
-accelerometer = "missing" # Needs linux#137 (not in orchard's kernel yet). 2026-12-04: ST LIS331DLH (i2c2 @ 0x19) read live values on a 64 GB unit with that change.
+buttons = "missing" # 2026-12-03 (32 GB): Home, Hold, volume up/down and the side switch all reported through gpio-keys on Developerr86/linux 59cc455a1, the same pins as linux#152.
+accelerometer = "missing" # Needs linux#137 (not in orchard's kernel yet). 2026-12-04: ST LIS331DLH (i2c2 @ 0x19) read live values on a 64 GB unit with that change. 2026-12-04 (32 GB): the same node drove Omarchy A's auto-rotation in all four orientations through iio-sensor-proxy.
 gyroscope = "missing" # Needs linux#137 (not in orchard's kernel yet). 2026-12-04: ST L3G4200D (i2c2 @ 0x68) read live values on a 64 GB unit with that change.
 light_sensor = "missing" # Needs linux#137 (not in orchard's kernel yet). 2026-12-04: TAOS TSL2581 (i2c2 @ 0x39) read live values on a 64 GB unit with that change.
 touch_id = "none"
 storage_read = "working" # 2026-12-03: Omarchy A ran from LwVM partition 3 through the read-only NAND driver and SFTL on 8 KiB pages (32 GB PPN 1.6); 64 GB PPN 1.3 geometry also probed read-only.
 storage_write = "missing" # the NAND driver is read-only: no program or erase path; the root is written from iOS.
-wifi = "untested" # The firmware recipe does not install brcmfmac4330.bin yet; firmware was installed by hand for this test. 2026-12-04: BCM4330 wlan0 associated via WPA2-PSK (CCMP, -48 dBm, 65 MBit/s), obtained DHCP lease, and passed 4/4 gateway + internet ping (0% loss).
+wifi = "untested" # The firmware recipe does not install brcmfmac4330.bin yet; firmware was installed by hand for this test. 2026-12-04: BCM4330 wlan0 associated via WPA2-PSK (CCMP, -48 dBm, 65 MBit/s), obtained DHCP lease, and passed 4/4 gateway + internet ping (0% loss). 2026-12-03 (32 GB): joined a WPA2 network from Omarchy A's Settings and reached the internet.
 bluetooth_input = "missing" # 2026-12-04: BLE scans worked with BCM4330B1 patchram carved from iOS by hand; the firmware recipe does not install it yet.
 bluetooth_audio = "missing"
 cellular = "missing" # baseband (n90) present in the ADT, left unclaimed.
