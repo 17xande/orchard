@@ -202,14 +202,7 @@ final class SimulatorView: NSView {
             self.display = display
             display.start()
             do {
-                let bridge = VMHardware(directory: directory)
-                bridge.onBrightness = { [weak self] value in
-                    guard let self, self.brightness != value else { return }
-                    self.brightness = value
-                    self.needsDisplay = true
-                }
-                hardware = bridge
-                bridge.start()
+                hardware = VMHardware(directory: directory)
             }
         }
     }
@@ -498,29 +491,6 @@ final class SimulatorView: NSView {
         }
     }
 
-    func testPowerButton(completion: @escaping (String) -> Void) {
-        guard let window else { completion("FAIL: no window"); return }
-        let initial = brightness
-        let power = profile.buttons.first { $0.button == .power }!.drawn
-        let p = convert(viewPoint(NSPoint(x: power.midX, y: power.midY)), to: nil)
-        func click() {
-            for type in [NSEvent.EventType.leftMouseDown, .leftMouseUp] {
-                guard let event = NSEvent.mouseEvent(with: type, location: p, modifierFlags: [], timestamp: 0, windowNumber: window.windowNumber, context: nil, eventNumber: 1, clickCount: 1, pressure: 1) else { continue }
-                if type == .leftMouseDown { mouseDown(with: event) } else { mouseUp(with: event) }
-            }
-        }
-        click()
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in
-            guard let self else { completion("FAIL: view closed"); return }
-            let off = self.brightness
-            click()
-            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
-                let restored = self.brightness
-                completion(off == 0 && restored > 0 ? "PASS: power click blanked and restored (\(initial), \(off), \(restored))" : "FAIL: brightness (\(initial), \(off), \(restored))")
-            }
-        }
-    }
-
     private func hardwareKey(_ button: HardwareButton) -> String {
         switch button {
         case .power: return "power"
@@ -774,20 +744,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             appMenu.addItem(stop)
             appMenu.addItem(.separator())
         }
-        if let directory = ProcessInfo.processInfo.environment["ORCHARD_VM_DIR"] {
-            // The tablets' GPU desktop (on software OpenGL here) or the
-            // desktop of a board without a GPU. Switching restarts the session.
-            let current = (try? String(contentsOfFile: directory + "/desktop", encoding: .utf8))?
-                .trimmingCharacters(in: .whitespacesAndNewlines) ?? "gpu"
-            for (title, name) in [("GPU Desktop", "gpu"), ("Software Desktop", "software")] {
-                let item = NSMenuItem(title: title, action: #selector(selectDesktop(_:)), keyEquivalent: "")
-                item.target = self
-                item.representedObject = name
-                item.state = current == name ? .on : .off
-                appMenu.addItem(item)
-            }
-            appMenu.addItem(.separator())
-        }
         let view = SimulatorView(frame: .zero)
         if let directory = ProcessInfo.processInfo.environment["ORCHARD_VM_DIR"] {
             // The device the VM's panel was started for.
@@ -814,20 +770,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 self.refit(view) { view.setDevice(DeviceProfile.named(name)) }
                 self.markDevice(name)
             }
-            // Upright to begin with, whatever the VM last felt.
-            sendControl("orientation normal")
         }
         // For the render check: draw another device, or the device turned.
         if let name = ProcessInfo.processInfo.environment["ORCHARD_SIMULATOR_DEVICE"] { view.setDevice(DeviceProfile.named(name)) }
         if let held = ProcessInfo.processInfo.environment["ORCHARD_SIMULATOR_ORIENTATION"].flatMap(Orientation.init(rawValue:)) {
             view.setOrientation(held)
-        }
-        for (title, clockwise, key) in [("Rotate Left", false, NSLeftArrowFunctionKey), ("Rotate Right", true, NSRightArrowFunctionKey)] {
-            let item = NSMenuItem(title: title, action: #selector(rotate(_:)), keyEquivalent: String(Character(UnicodeScalar(key)!)))
-            item.keyEquivalentModifierMask = [.command, .control]
-            item.target = self
-            item.tag = clockwise ? 1 : 0
-            appMenu.addItem(item)
         }
         appMenu.addItem(.separator())
         let touch = NSMenuItem(title: "Touch Input", action: #selector(selectTouchInput(_:)), keyEquivalent: "")
@@ -911,15 +858,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 }
             }
         }
-        if let path = ProcessInfo.processInfo.environment["ORCHARD_SIMULATOR_SELF_TEST"] {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 4) { [weak self] in
-                guard let view = self?.window.contentView as? SimulatorView else { app.terminate(nil); return }
-                view.testPowerButton { result in
-                    try? result.write(toFile: path, atomically: true, encoding: .utf8)
-                    app.terminate(nil)
-                }
-            }
-        }
         if let path = ProcessInfo.processInfo.environment["ORCHARD_SIMULATOR_RENDER_CHECK"] {
             DispatchQueue.main.asyncAfter(deadline: .now() + 3) { [weak self] in
                 if let view = self?.window.contentView, let bitmap = view.bitmapImageRepForCachingDisplay(in: view.bounds) {
@@ -928,21 +866,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 }
                 app.terminate(nil)
             }
-        }
-    }
-    @objc private func selectDesktop(_ item: NSMenuItem) {
-        guard let name = item.representedObject as? String else { return }
-        runVM(["desktop", name]) { ok, message in
-            if ok {
-                for entry in item.menu?.items ?? [] where entry.action == #selector(self.selectDesktop(_:)) {
-                    entry.state = entry === item ? .on : .off
-                }
-                return
-            }
-            let alert = NSAlert()
-            alert.messageText = "Could not switch the desktop"
-            alert.informativeText = message
-            alert.runModal()
         }
     }
     // The Scale menu's choice: a share of the Mac's pixels, or nil for Fit
@@ -991,15 +914,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         frame.origin.y = min(frame.origin.y, visible.maxY - frame.height)
         frame.origin.x = max(visible.minX, min(frame.origin.x, visible.maxX - frame.width))
         window.setFrame(frame, display: true)
-    }
-
-    // Turns the device in the window, frame and screen together, and tells the
-    // VM's accelerometer; the guest turns its picture as a tablet does.
-    @objc private func rotate(_ item: NSMenuItem) {
-        guard let view = window.contentView as? SimulatorView else { return }
-        let next = view.orientation.turned(clockwise: item.tag == 1)
-        refit(view) { view.setOrientation(next) }
-        sendControl("orientation \(next.rawValue)")
     }
 
     // Another device means another panel: the VM restarts with it, on the
@@ -1053,29 +967,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         window.setFrame(NSRect(x: center.x - size.width / 2, y: center.y - size.height / 2, width: size.width, height: size.height), display: true)
     }
 
-    // One line to the VM bridge (org.orchard.control), as the VM script sends it.
-    private func sendControl(_ line: String) {
-        guard let directory = ProcessInfo.processInfo.environment["ORCHARD_VM_DIR"] else { return }
-        DispatchQueue.global().async {
-            let fd = socket(AF_UNIX, SOCK_STREAM, 0)
-            guard fd >= 0 else { return }
-            defer { close(fd) }
-            var address = sockaddr_un()
-            address.sun_family = sa_family_t(AF_UNIX)
-            let path = directory + "/control.sock"
-            guard path.utf8.count < MemoryLayout.size(ofValue: address.sun_path) else { return }
-            withUnsafeMutableBytes(of: &address.sun_path) { buffer in
-                path.utf8CString.withUnsafeBytes { buffer.copyMemory(from: $0) }
-            }
-            let connected = withUnsafePointer(to: &address) {
-                $0.withMemoryRebound(to: sockaddr.self, capacity: 1) { connect(fd, $0, socklen_t(MemoryLayout<sockaddr_un>.size)) }
-            }
-            guard connected == 0 else { return }
-            let data = Array((line + "\n").utf8)
-            _ = data.withUnsafeBytes { Darwin.send(fd, $0.baseAddress, $0.count, 0) }
-        }
-    }
-
     @objc private func selectTouchInput(_ item: NSMenuItem) {
         guard let view = window.contentView as? SimulatorView else { return }
         view.setTouchMode(item.tag == 1)
@@ -1085,7 +976,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
     // Quitting shuts the VM down with it, so no VM keeps running unseen. The
     // test modes and Option-Quit leave it running.
-    private var keepVM = ["TOUCH_CHECK", "SWIPE_CHECK", "SELF_TEST", "RENDER_CHECK"].contains {
+    private var keepVM = ["TOUCH_CHECK", "SWIPE_CHECK", "RENDER_CHECK"].contains {
         ProcessInfo.processInfo.environment["ORCHARD_SIMULATOR_" + $0] != nil
     }
     private var stopping = false

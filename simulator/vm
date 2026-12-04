@@ -22,15 +22,17 @@ case "${1:-status}" in
       *) panel='xres=1536,yres=2048' ;;
     esac
     umask 077
-    rm -f "$D/qmp.sock" "$D/agent.sock" "$D/viewer.sock" "$D/display.sock" "$D/control.sock"
-    nohup "$QEMU" -machine virt,accel=hvf -cpu host -m 4096 -smp 4 \
+    rm -f "$D/qmp.sock" "$D/agent.sock" "$D/viewer.sock"
+    # QEMU's own description of the machine, with one fix: its Power key (a GPIO
+    # key, as a tablet's) is a wakeup source, as a tablet's Power button is, so
+    # it wakes the system from sleep. The kernel's view of the hardware only.
+    machine='virt,accel=hvf'
+    "$QEMU" -machine "$machine,dumpdtb=$D/machine.dtb" -cpu host -m 4096 -smp 4 -display none >/dev/null 2>&1
+    "${QEMU%/*}/fdtput" "$D/machine.dtb" /gpio-keys/poweroff wakeup-source
+    nohup "$QEMU" -machine "$machine" -cpu host -m 4096 -smp 4 -dtb "$D/machine.dtb" \
       -kernel "$D/vmlinuz" -append 'root=/dev/vda rootwait rw console=ttyAMA0 quiet fbcon=map:9 vt.global_cursor_default=0' \
       -drive "file=$D/root.raw,format=raw,if=virtio" \
       -device virtio-gpu-pci,$panel -device qemu-xhci -device usb-tablet -device virtio-multitouch-pci -device virtio-keyboard-pci \
-      -device virtio-serial-pci -chardev "socket,id=screen,path=$D/display.sock,server=on,wait=off" \
-      -device virtserialport,chardev=screen,name=org.orchard.display \
-      -chardev "socket,id=control,path=$D/control.sock,server=on,wait=off" \
-      -device virtserialport,chardev=control,name=org.orchard.control \
       -netdev user,id=guestnet,hostfwd=tcp:127.0.0.1:2228-:22 -device virtio-net-pci,netdev=guestnet,mac=52:54:00:71:00:01 \
       -display dbus,p2p=yes -qmp "unix:$D/viewer.sock,server=on,wait=off" -qmp "unix:$D/qmp.sock,server=on,wait=off" -qmp "unix:$D/agent.sock,server=on,wait=off" \
       -serial "file:$D/serial.log" -no-reboot > "$D/qemu.log" 2>&1 &
@@ -42,22 +44,10 @@ case "${1:-status}" in
   status)
     if running; then echo "VM running (PID $pid)"; else echo 'VM stopped'; exit 1; fi
     ;;
-  stop)
-    if ! running; then echo 'VM is not running'; exit 0; fi
-    python3 - "$D/control.sock" <<'PY'
-import socket, sys
-s = socket.socket(socket.AF_UNIX)
-s.settimeout(4)
-s.connect(sys.argv[1])
-s.sendall(b'shutdown\n')
-s.close()
-PY
-    for i in $(seq 1 30); do if ! running; then echo 'VM stopped cleanly'; rm -f "$D/qemu.pid"; exit 0; fi; sleep 1; done
-    echo 'Shutdown request sent, but VM is still running; not forcing it off.' >&2
-    exit 1
-    ;;
-  kill)
-    # Power off at once, like pulling the plug; the guest gets no shutdown.
+  stop|kill)
+    # Power off at once, like holding a tablet's buttons until it goes dark: the
+    # simulator runs the release unchanged, with no service of its own inside
+    # to ask for a shutdown.
     if ! running; then echo 'VM is not running'; exit 0; fi
     python3 - "$D/qmp.sock" <<'PY'
 import socket, sys
@@ -74,35 +64,6 @@ PY
     echo 'VM is still running' >&2
     exit 1
     ;;
-  desktop)
-    # gpu: the tablets' GPU desktop on software OpenGL (the default); software: the desktop of a board without one.
-    case "${2:-}" in gpu|software) ;; *) echo "Usage: $0 desktop {gpu|software}" >&2; exit 2;; esac
-    running || { echo 'VM is not running' >&2; exit 1; }
-    python3 - "$D/control.sock" "$2" <<'PY'
-import socket, sys
-s = socket.socket(socket.AF_UNIX)
-s.settimeout(4)
-s.connect(sys.argv[1])
-s.sendall(b'desktop ' + sys.argv[2].encode() + b'\n')
-s.close()
-PY
-    printf '%s\n' "$2" > "$D/desktop"
-    echo "Desktop: $2 (the session restarts)"
-    ;;
-  orientation)
-    # Which edge is up as the window holds the device; the VM accelerometer
-    # reports the matching gravity.
-    case "${2:-}" in normal|left-up|right-up|bottom-up) ;; *) echo "Usage: $0 orientation {normal|left-up|right-up|bottom-up}" >&2; exit 2;; esac
-    running || { echo 'VM is not running' >&2; exit 1; }
-    python3 - "$D/control.sock" "$2" <<'PY'
-import socket, sys
-s = socket.socket(socket.AF_UNIX)
-s.settimeout(4)
-s.connect(sys.argv[1])
-s.sendall(b'orientation ' + sys.argv[2].encode() + b'\n')
-s.close()
-PY
-    ;;
   device)
     # The simulated device: its panel is fixed when the VM starts, so a
     # running VM restarts with the new one (same disk, same install).
@@ -112,5 +73,5 @@ PY
     else printf '%s\n' "$2" > "$D/device"; fi
     echo "Device: $2"
     ;;
-  *) echo "Usage: $0 {start|stop|kill|status|desktop gpu|software|orientation EDGE|device ipad6|iphone7}" >&2; exit 2;;
+  *) echo "Usage: $0 {start|stop|status|device ipad6|iphone7}" >&2; exit 2;;
 esac
