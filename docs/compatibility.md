@@ -19,14 +19,14 @@ Every device Orchard installs on. ✅ works · ❌ doesn't work yet · – no su
 | [iPad Air (Cellular)](devices/j72.md) | A7 | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [thisiscamk](https://github.com/thisiscamk) |
 | [iPad Air (China)](devices/j73.md) | A7 | 🤔 | ❌ | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | – |
 | [iPad Air (Wi-Fi)](devices/j71.md) | A7 | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [ricktav](https://github.com/ricktav) |
-| [iPad mini 2 (Cellular)](devices/j86.md) | A7 | ✅ | ❌ | ✅ | ✅ | 🤔 | ✅ | ✅ | ✅ | 🤔 | [perryraskin](https://github.com/perryraskin) |
-| [iPad mini 2 (China)](devices/j87.md) | A7 | 🤔 | ❌ | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | – |
-| [iPad mini 2 (Wi-Fi)](devices/j85.md) | A7 | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [ricktav](https://github.com/ricktav), [Etienne-T](https://github.com/Etienne-T) |
-| [iPad mini 3 (Cellular)](devices/j86m.md) | A7 | 🤔 | ❌ | 🤔 | ❌ | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | – |
-| [iPad mini 3 (China)](devices/j87m.md) | A7 | 🤔 | ❌ | 🤔 | ❌ | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | – |
-| [iPad mini 3 (Wi-Fi)](devices/j85m.md) | A7 | ✅ | ❌ | ✅ | ✅ | 🤔 | ✅ | ✅ | ✅ | ✅ | [en3r0](https://github.com/en3r0) |
-| [iPhone 5s (GSM)](devices/n51.md) | A7 | 🤔 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🤔 | ❌ | – |
-| [iPhone 5s (Global)](devices/n53.md) | A7 | 🤔 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🤔 | ❌ | – |
+| [iPad mini 2 (Cellular)](devices/j86.md) | A7 | ✅ | 🤔 | ✅ | ✅ | 🤔 | ✅ | ✅ | ✅ | 🤔 | [perryraskin](https://github.com/perryraskin) |
+| [iPad mini 2 (China)](devices/j87.md) | A7 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | – |
+| [iPad mini 2 (Wi-Fi)](devices/j85.md) | A7 | ✅ | 🤔 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [ricktav](https://github.com/ricktav), [Etienne-T](https://github.com/Etienne-T) |
+| [iPad mini 3 (Cellular)](devices/j86m.md) | A7 | 🤔 | 🤔 | 🤔 | ❌ | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | – |
+| [iPad mini 3 (China)](devices/j87m.md) | A7 | 🤔 | 🤔 | 🤔 | ❌ | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | – |
+| [iPad mini 3 (Wi-Fi)](devices/j85m.md) | A7 | ✅ | 🤔 | ✅ | ✅ | 🤔 | ✅ | ✅ | ✅ | ✅ | [en3r0](https://github.com/en3r0) |
+| [iPhone 5s (GSM)](devices/n51.md) | A7 | 🤔 | 🤔 | ❌ | ❌ | ❌ | ❌ | ❌ | 🤔 | ❌ | – |
+| [iPhone 5s (Global)](devices/n53.md) | A7 | 🤔 | 🤔 | ❌ | ❌ | ❌ | ❌ | ❌ | 🤔 | ❌ | – |
 | [iPad mini 4 (Cellular)](devices/j97.md) | A8 | ✅ | 🤔 | ✅ | ✅ | ❌ | ❌ | ✅ | 🤔 | ❌ | [kiteeiichi074](https://github.com/kiteeiichi074) |
 | [iPad mini 4 (Wi-Fi)](devices/j96.md) | A8 | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ✅ | ✅ | ❌ | [tcballard](https://github.com/tcballard) |
 | [iPhone 6](devices/n61.md) | A8 | 🤔 | 🤔 | ✅ | ✅ | 🤔 | ❌ | ✅ | 🤔 | ❌ | [amethyst-oak](https://github.com/amethyst-oak), [jeroentrappers](https://github.com/jeroentrappers), [tcballard](https://github.com/tcballard) |

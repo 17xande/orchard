@@ -19,9 +19,9 @@ Driver: this board's device tree has not been read yet (`tools/catalog/generate 
 - ❌ **GPU desktop**: Needs linux#153 + ARMv7 SGX Mesa package. 2026-12-04: SGX543MP4 rev 1.2.2 (4 cores) + 12H321 sgx543.fw + gl-event.pds passed Cascadia Mesa 26.1.8 GLES2 suite and 2048x1536 KMS/GBM zero-copy CLCD scanout (glkms 40.3 FPS, tux-gpudemo 31.6 FPS).
 - ✅ **Touchscreen**: 2026-12-03: drove the Omarchy A desktop; touchscreen-inverted-y, lost-frame lift (apple-z2).
 - ❌ **Buttons**: 2026-12-03 (32 GB): Home, Hold, volume up/down and the side switch all reported through gpio-keys on Developerr86/linux 59cc455a1, the same pins as linux#152.
-- ❌ **Accelerometer**: Needs linux#137 (not in orchard's kernel yet). 2026-12-04: ST LIS331DLH (i2c2 @ 0x19) read live values on a 64 GB unit with that change. 2026-12-04 (32 GB): the same node drove Omarchy A's auto-rotation in all four orientations through iio-sensor-proxy.
-- ❌ **Gyroscope**: Needs linux#137 (not in orchard's kernel yet). 2026-12-04: ST L3G4200D (i2c2 @ 0x68) read live values on a 64 GB unit with that change.
-- ❌ **Light sensor**: Needs linux#137 (not in orchard's kernel yet). 2026-12-04: TAOS TSL2581 (i2c2 @ 0x39) read live values on a 64 GB unit with that change.
+- ✅ **Accelerometer**: linux#137. 2026-12-04: ST LIS331DLH (i2c2 @ 0x19) read live values on a 64 GB unit with that change. 2026-12-04 (32 GB): the same node drove Omarchy A's auto-rotation in all four orientations through iio-sensor-proxy.
+- ✅ **Gyroscope**: linux#137. 2026-12-04: ST L3G4200D (i2c2 @ 0x68) read live values on a 64 GB unit with that change.
+- ✅ **Light sensor**: linux#137. 2026-12-04: TAOS TSL2581 (i2c2 @ 0x39) read live values on a 64 GB unit with that change.
 - – **Touch ID**
 - ✅ **Internal storage read**: 2026-12-03: Omarchy A ran from LwVM partition 3 through the read-only NAND driver and SFTL on 8 KiB pages (32 GB PPN 1.6); 64 GB PPN 1.3 geometry also probed read-only.
 - ❌ **Internal storage write**: the NAND driver is read-only: no program or erase path; the root is written from iOS.
@@ -39,7 +39,7 @@ Driver: this board's device tree has not been read yet (`tools/catalog/generate 
 - 🤔 **USB host**: EHCI drives the internal Wi-Fi HSIC link (2026-12-04); devices on the dock port not tried.
 - ✅ **Speakers**: 2026-12-04: I2S0 + CS42L63 (i2c0 @ 0x4a, ID 42 a6 30 rev b0), 440/880 Hz sine playback at 48 kHz.
 - ✅ **Microphone**: 2026-12-04: CS42L63 internal mic captured 880 Hz speaker tone at 39.1x SNR (mean_abs 41.1 -> 1608.5, peak 2710).
-- ❌ **Cameras**: Needs linux#140 and firmware recipe for H4ISPFIRMWARE (not in orchard's build yet). 2026-12-04: apple-h4isp captured YUYV frames on rear 5 MP (0x5651: 720p/960p/1080p/2592x1936) and front VGA (0x7739: 640x480), zero RX/IOMMU errors.
+- ❌ **Cameras**: The driver is in the kernel (linux#140); needs a firmware recipe for H4ISPFIRMWARE (not in orchard's build yet). 2026-12-04: apple-h4isp captured YUYV frames on rear 5 MP (0x5651: 720p/960p/1080p/2592x1936) and front VGA (0x7739: 640x480), zero RX/IOMMU errors.
 - ❌ **Hardware H.265 video decoding**
 
 ## Boot
