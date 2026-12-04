@@ -261,7 +261,7 @@ final class SimulatorView: NSView {
     private func releaseGuestInput() {
         releaseGuestKeys()
         if let pressed {
-            hardware?.key(hardwareKey(pressed), down: false)
+            hardware?.button(hardwareKey(pressed), down: false)
             self.pressed = nil
             needsDisplay = true
         }
@@ -404,7 +404,7 @@ final class SimulatorView: NSView {
             guestFocused = true
             window?.makeFirstResponder(self)
         }
-        if let pressed { hardware?.key(hardwareKey(pressed), down: true) }
+        if let pressed { hardware?.button(hardwareKey(pressed), down: true) }
         if pressed == nil {
             mouseDownScreen = NSEvent.mouseLocation
             windowOrigin = window?.frame.origin
@@ -451,7 +451,7 @@ final class SimulatorView: NSView {
             edgeTouch = false
             return
         }
-        if let pressed { hardware?.key(hardwareKey(pressed), down: false) }
+        if let pressed { hardware?.button(hardwareKey(pressed), down: false) }
         pressed = nil
         mouseDownScreen = nil
         windowOrigin = nil
