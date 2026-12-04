@@ -17,9 +17,10 @@ case "${1:-status}" in
     [ -x "$QEMU" ] || { echo 'Install qemu using glu first.' >&2; exit 1; }
     [ -f "$D/root.raw" ] && [ -f "$D/vmlinuz" ] || { echo 'VM disk/kernel not prepared.' >&2; exit 1; }
     # The simulated device fixes the virtual panel, as a real one does.
-    # A plain framebuffer (bochs-display), as the tablets' simple display: its
-    # driver restores the mode after sleep. virtio-gpu loses its scanout in
-    # every suspend, and the screen stayed dark after waking.
+    # The display (virtio-gpu) sits behind a PCIe port that QEMU keeps up across
+    # sleep (x-pcie-pm-no-soft-reset): reset in each suspend, it lost its
+    # picture and the screen stayed dark after waking. (bochs-display kept it
+    # but crashed QEMU's HVF at the iPhone's 750x1334.)
     case "$(cat "$D/device" 2>/dev/null || echo ipad6)" in
       iphone7) panel='xres=750,yres=1334' ;;
       *) panel='xres=1536,yres=2048' ;;
@@ -45,7 +46,8 @@ case "${1:-status}" in
     nohup "$QEMU" -machine "$machine" -cpu host -m 4096 -smp 4 -dtb "$D/machine.dtb" \
       -kernel "$D/vmlinuz" -append 'root=/dev/vda rootwait rw console=ttyAMA0 quiet fbcon=map:9 vt.global_cursor_default=0' \
       -drive "file=$D/root.raw,format=raw,if=virtio" \
-      -device bochs-display,id=screen,$panel \
+      -device pcie-root-port,id=screen-port,chassis=2,addr=0x1e \
+      -device virtio-gpu-pci,id=screen,bus=screen-port,x-pcie-pm-no-soft-reset=on,$panel \
       -device qemu-xhci -device usb-tablet -device virtio-multitouch-pci -device virtio-keyboard-pci,id=keys,display=screen \
       -device pcie-root-port,id=buttons-port,chassis=1,addr=0x1f \
       -device virtio-keyboard-pci,id=buttons,bus=buttons-port,vectors=0,x-pcie-pm-no-soft-reset=on \
