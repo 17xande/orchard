@@ -14,7 +14,7 @@ chip = 0x8011
 board = 0x04
 
 [boot]
-methods = ["checkm8-pongo"] # palera1n's device list (palera.in); not run with Orchard yet.
+methods = ["checkm8-pongo"] # palera1n v3.0.0-beta.4 (--busy-cpu on Linux); installed and booted Omarchy A 0.4.8 (2026-12-03)
 
 [kernel]
 platform = "apple-16k"
@@ -25,37 +25,38 @@ recipe = "firmware.json" # Touch, BCM4355 C0 Wi-Fi, AOP, SmartIO, VXD and G9G GP
 
 [support]
 status = "supported"
+tested_by = ["grierj"] # Omarchy A 0.4.8 installed end-to-end with orchard install (64 GB split), hardware features verified on 7.3.0-rc1-orchard-apple-16k (2026-12-03)
 
-# States: working, untested, missing, none (features.toml). Nothing here has run on
-# this board with Orchard: "untested" means a driver binds in its device tree
-# (tools/catalog/drivers.json), plus the display's boot console. Its device tree
-# is the J120's (t8011-pro2.dtsi), whose features tompta1 saw working on a J120.
+# States: working, untested, missing, none (features.toml). "working" was seen on
+# a J207 running Omarchy A 0.4.8 (kernel 7.3.0-rc1-orchard-apple-16k, 2026-12-03);
+# "untested" means a driver binds in its device tree (tools/catalog/drivers.json).
+# Its device tree is the J120's (t8011-pro2.dtsi).
 [features]
-display = "working" # desktop and Omactivity shown on the panel (reported on X by @jbuildverse, 2026-12-02: Omarchy A installed and running on the 10.5-inch iPad Pro; Wi-Fi or Cellular not stated, the two share this hardware)
+display = "working" # desktop and Omactivity shown on the panel (reported on X by @jbuildverse, 2026-12-02; confirmed on J207 Omarchy A 0.4.8, 2026-12-03)
 screen_off = "missing"
-backlight = "untested"
+backlight = "working" # D2400 WLED (20a110000.i2c:pmic@3c:backlight@b00), 2047 -> 400 -> 2047 visually confirmed on panel (2026-12-03)
 gpu_desktop = "missing"
-touch = "working" # "It feels snappy, no delay at all using the touchscreen" (reported on X by @jbuildverse, 2026-12-03; Wi-Fi or Cellular not stated)
-buttons = "untested"
-accelerometer = "untested"
-gyroscope = "untested"
-light_sensor = "untested" # two CT709 on I2C3, as on the J120
+touch = "working" # confirmed on installed Omarchy A 0.4.8 (2026-12-03; also reported on X by @jbuildverse, 2026-12-03)
+buttons = "working" # gpio-keys KEY_VOLUMEUP, KEY_VOLUMEDOWN, KEY_HOMEPAGE and KEY_POWER all verified; Home (IRQ 76) and Power (IRQ 75) wake from s2idle (2026-12-03)
+accelerometer = "working" # apple-aop-accel (~9.75 m/s^2 at rest) and desktop auto-rotation confirmed on installed Omarchy A 0.4.8 (2026-12-03)
+gyroscope = "working" # apple-aop-gyro live 3-axis angular velocity readings verified (2026-12-03)
+light_sensor = "working" # two CT709 on I2C3, ~26-27 lux uncovered dropping to 0.0 lux when covered (2026-12-03)
 touch_id = "missing"
-storage_read = "working" # the installed system boots from the flash (reported on X by @jbuildverse, 2026-12-02: Omarchy A installed and running on the 10.5-inch iPad Pro; Wi-Fi or Cellular not stated, the two share this hardware)
-storage_write = "working" # installed to the flash (reported on X by @jbuildverse, 2026-12-02: Omarchy A installed and running on the 10.5-inch iPad Pro; Wi-Fi or Cellular not stated, the two share this hardware)
-wifi = "untested" # BCM4355 C0 on PCIe port 2, as on the J120
+storage_read = "working" # installed system boots from internal NVMe flash (confirmed on J207 Omarchy A 0.4.8, 2026-12-03)
+storage_write = "working" # Omarchy A 0.4.8 installed to internal NVMe flash (confirmed on J207, 2026-12-03)
+wifi = "working" # BCM4355 C0 (rev 10, PCIe port 2, brcmfmac on wld0): WPA2/WPA3 association, DHCP, ping 1.1.1.1 (~23 ms, 0% loss), survives s2idle suspend/resume (2026-12-03)
 bluetooth_input = "missing" # BCM4355 C0 as on the J120; its Patchram for this board is not in the recipe yet
 bluetooth_audio = "missing" # see bluetooth_input
-cellular = "missing"
-battery = "untested" # BQ27540 on UART5 HDQ, as on the J120 and seen in the J208 RAM sessions
-charging = "untested" # D2355 Tristar charger, as on the J120
+cellular = "none" # Wi-Fi model (iPad7,3); the cellular 10.5-inch iPad Pro (J208) is a separate board
+battery = "working" # BQ27540 on UART5 HDQ reports live status, capacity, voltage, current, temperature and cycle count (2026-12-03)
+charging = "untested" # D2355 Tristar charger (apple,d2355-tristar-charger): Apple MacBook Air brick via USB-A-to-Lightning identified as DCP (max 1.5 A), ramped input_current_limit 180 -> 980 mA (battery draw -1.90 A -> -1.00 A) before VBUS guard tripped at 4736 mV on cable sag and dropped to 80 mA; Anker Zolo 50 W via same USB-A cable stayed at 80 mA; positive net charge current not yet observed (2026-12-03)
 charging_control = "missing"
-suspend = "untested"
-resume = "untested"
-usb_serial = "untested"
-usb_network = "untested"
+suspend = "working" # 4 consecutive s2idle sleeps on Omarchy A 0.4.8 (success=4, fail=0, longest 294.7 s, boot 311f56e9-03ee-4145-b47c-a88001b9bdba, CLOCK_BOOTTIME - CLOCK_MONOTONIC = 328.4 s, s2idle_usage=10049, no systemd watchdog kills; 2026-12-03)
+resume = "working" # woke via Home (IRQ 76) and Power (IRQ 75) with display, touch, NVMe, Wi-Fi, USB serial and USB network returning after 294.7 s sleep (2026-12-03)
+usb_serial = "working" # cdc_acm (/dev/ttyACM1, orchard exec; 2026-12-03)
+usb_network = "working" # cdc_ncm (172.16.42.1, SSH verified; 2026-12-03)
 usb_host = "missing"
-audio_output = "untested" # four speakers (MAX98723 on MCA2) and headphones, as on the J120
-audio_input = "untested"
+audio_output = "working" # four speakers (MAX98723 on MCA2 via omarchy.j120-speaker-routing) and 3.5 mm headphones (CS42L83 on MCA4) both confirmed audibly; SW_HEADPHONE_INSERT read 0 with headphones plugged in and PipeWire defaulted to Headphones (2026-12-03)
+audio_input = "working" # dual PDM microphones (t8010-pdm-dmic-hifi, 48 kHz stereo) captured 880 Hz speaker tone at 525x (L) / 433x (R) SNR (2026-12-03)
 camera = "missing"
-video_decode_hevc = "untested" # the VXD decodes H.264, as on the A10
+video_decode_hevc = "working" # apple-vxd (/dev/video0, S265 -> NV12) via libva-v4l2-request: 28/28 decoded 1080p HEVC frames bit-exact against software decode, ~530 fps (60 frames in 0.113 s; 2026-12-03)

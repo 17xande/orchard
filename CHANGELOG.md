@@ -20,6 +20,10 @@ is missing or empty.
   long sessions.
 - iPad mini 3 (Wi-Fi): the gyroscope and compass work, and it charges, from a
   computer's USB port and from an Apple wall charger (en3r0).
+- iPad Pro (10.5-inch, Wi-Fi) (J207): verified on installed Omarchy A 0.4.8 —
+  backlight, buttons, accelerometer (auto-rotate), gyroscope, ambient light
+  sensors, Wi-Fi, battery status, speakers, headphones, microphones, USB serial
+  and network, hardware HEVC decoding, and s2idle suspend/resume all work (grierj).
 
 ### Simulator
 
