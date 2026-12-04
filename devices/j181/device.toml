@@ -1,5 +1,5 @@
 # iPad (Wi-Fi, 9th generation) (J181): identity from public sources
-# (tools/catalog/generate). No Orchard bring-up yet; see docs/device-bring-up.md.
+# (tools/catalog/generate). Orchard builds for it; what works: docs/devices/j181.md.
 schema = 1
 kind = "hardware.device"
 
@@ -7,7 +7,57 @@ kind = "hardware.device"
 profile = "j181"
 name = "iPad (Wi-Fi, 9th generation)"
 apple_products = ["iPad12,1"]
+dt_compatible = ["apple,j181"]
 
 [match.dfu]
 chip = 0x8030
 board = 0x18
+
+[boot]
+# The patched iBSS of 18.6.2 builds for this board (`orchard fw build j181 --chain iboot`); not started on one yet.
+# usbliter8 is reported not to work on the iPad 9 as it stands.
+methods = ["custom-dfu-recovery"]
+entries = ["usbliter8"]
+
+[firmware]
+recipe = "firmware.json" # iOS 17.7: BCM4355 C1 Wi-Fi (longana), for when its Wi-Fi node lands
+
+[kernel]
+platform = "apple-16k"
+dtb = "t8030-j181" # arch/arm64/boot/dts/apple/<dtb>.dtb
+
+[support]
+status = "supported"
+
+# States: working, untested, missing, none (features.toml). Nothing here has run on
+# this board with Orchard: "untested" means a driver binds through the shared A13
+# device tree.
+[features]
+display = "untested" # Boot loader's framebuffer (simpledrm), shared A13 file
+screen_off = "missing"
+backlight = "missing"
+gpu_desktop = "missing"
+touch = "missing" # K1F19,12 on SPI3 with the PMGR touch clock (linux#172); its device tree node follows
+buttons = "untested" # macsmc-input through the A13 SMC
+accelerometer = "missing"
+gyroscope = "missing"
+light_sensor = "missing"
+touch_id = "missing"
+storage_read = "untested" # ANS NVMe on the A13 path (linux#144)
+storage_write = "untested" # namespace 1 only, the write gate keeps the others read-only (linux#145)
+wifi = "missing" # BCM4355 C1 (longana) on PCIe port 0 with a UART link; its device tree node follows
+bluetooth_input = "missing"
+bluetooth_audio = "missing"
+cellular = "missing"
+battery = "untested" # macsmc-power through the A13 SMC
+charging = "missing"
+charging_control = "missing"
+suspend = "untested"
+resume = "untested"
+usb_serial = "untested" # DWC3 as a fixed peripheral (linux#144)
+usb_network = "untested"
+usb_host = "missing"
+audio_output = "missing"
+audio_input = "missing"
+camera = "missing"
+video_decode_hevc = "missing"

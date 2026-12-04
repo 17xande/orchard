@@ -17,6 +17,9 @@ is missing or empty.
   J208): Bluetooth Patchram and regulatory firmware are extracted from iPadOS
   (USI and MUR modules); Bluetooth audio (A2DP playback and HFP mic) and input
   (HID keyboard) verified on J207 (grierj).
+- iPhone SE (2nd generation): touch, on the iPhone 8's driver. iPad 9:
+  Orchard builds for it and boots it through usbliter8, as the A13
+  iPhones; Wi-Fi and touch follow. Not started on either yet.
 - iPhone 11, 11 Pro, 11 Pro Max and SE (2nd generation), the A13: Orchard
   builds for them and boots them through usbliter8, as the A12. Not started
   on one yet. They get USB, storage (the system's area only; iOS's

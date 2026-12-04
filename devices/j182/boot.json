@@ -4,11 +4,11 @@
   "firmware": [
     {
       "ipsw": {
-        "version": "16.4",
-        "build": "20E246",
-        "url": "https://updates.cdn-apple.com/2023WinterSeed/fullrestores/032-66018/78CFB965-1355-430C-A742-6300682CC2F7/iPad_10.2_2021_16.4_20E246_Restore.ipsw",
-        "bytes": 6017982004,
-        "sha256": "7c2101dfc5d8abded77880c0aa45a2d1484d0bd47578d089905fafe7945435c0"
+        "version": "18.6.2",
+        "build": "22G100",
+        "url": "https://updates.cdn-apple.com/2025SummerFCS/fullrestores/093-20927/A657BD4E-1A59-4EA3-AD0B-226855A39022/iPad_10.2_2021_18.6.2_22G100_Restore.ipsw",
+        "bytes": 8322936012,
+        "sha256": "7c02da39082c3b72b59db2188d2da57e9b82ec1c155af3dfe18c5c102a957e93"
       },
       "selected_by": "chip-reference",
       "inputs": {
@@ -16,28 +16,34 @@
           "ipsw": {
             "zip": "BuildManifest.plist"
           },
-          "sha256": "b9d47dc1d70d73d3594383a42bb5431d3bd02acdf788b9d09ebe5a888c00f5c1"
+          "sha256": "b71b19f6f98d3a421eb612f26d6790f8796f3070ec3846ad6df614a38ceadb23"
         },
         "iBSS": {
           "ipsw": {
             "zip": "Firmware/dfu/iBSS.ipad12p.RELEASE.im4p"
           },
-          "sha256": "4bc173a2735c735cabeca8781eb2d6bced9a9d57d309fbba047db7486c8d67a9"
+          "sha256": "ac2f8be566db0e49549e64fb7b562954b861a1b9b2deb4a77d1b4b020c5df618"
         },
         "iBEC": {
           "ipsw": {
             "zip": "Firmware/dfu/iBEC.ipad12p.RELEASE.im4p"
           },
-          "sha256": "f93205298287db5b43df9a54d4f8e8b357e386075d95598cab9f90485479675b"
+          "sha256": "c6151903fb6207fe2b448724f6c6b11a9919666443c5bf3af87043f3a38b4122"
         },
         "DeviceTree": {
           "ipsw": {
             "zip": "Firmware/all_flash/DeviceTree.j182ap.im4p"
           },
-          "sha256": "b6b0eb7a2bd26474e6a32cd3ea939b6bd95e447085574c33bc8980c217e085b8"
+          "sha256": "50bf9e93caedb0342285de55a399e4ad8b1db74a0ab2ca033fcfdad0333aa9c9"
         }
       }
     }
   ],
-  "methods": {}
+  "methods": {
+    "custom-dfu-recovery": {
+      "build": "22G100",
+      "iboot_patcher": "anchor-based",
+      "source": "rzxvx/Project-Cascadia@091d441 devices/a12/boot/patch_iboot.py; on the A13 iBSS not yet booted on a device"
+    }
+  }
 }
