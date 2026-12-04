@@ -1,0 +1,127 @@
+{
+  "schema": 2,
+  "device": "iPad12,2",
+  "ipsw": {
+    "version": "17.7",
+    "build": "21H16",
+    "url": "https://updates.cdn-apple.com/2024FallFCS/fullrestores/062-78879/D7109076-8FCF-49A0-8C48-CCEE0A0078F5/iPad_10.2_2021_17.7_21H16_Restore.ipsw",
+    "bytes": 7386014784,
+    "sha256": "1d8f4569f2a1acd8107f7c6ac0b7ffe0a71f1ed38b7e67af4980bf40e8409dd7"
+  },
+  "inputs": {
+    "longana.trx": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4355__s-C1/longana.trx"
+      },
+      "sha256": "abaa687cb01e98e4ed61b9aca498e45d4c007467fa6fa9cd0f50e523922c4271"
+    },
+    "longana.clmb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4355__s-C1/longana.clmb"
+      },
+      "sha256": "3d708773e1d4cebdc240230c566647a3eb42d47b75024c655228b7b23719cbc2"
+    },
+    "longana.txcb": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4355__s-C1/longana.txcb"
+      },
+      "sha256": "a877456d8af4ce17127c5b4d63110adb669a5bb954d1cd1a05fb6a048723812f"
+    },
+    "P-longana_M-YSBC_V-m__m-2.5.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4355__s-C1/P-longana_M-YSBC_V-m__m-2.5.txt"
+      },
+      "sha256": "c1942090e8cf004640b08600aa6830f9e8ba0785717dfbb99c1272af1fb9c99d"
+    },
+    "P-longana_M-YSBC_V-m__m-2.7.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4355__s-C1/P-longana_M-YSBC_V-m__m-2.7.txt"
+      },
+      "sha256": "c1942090e8cf004640b08600aa6830f9e8ba0785717dfbb99c1272af1fb9c99d"
+    },
+    "P-longana_M-YSBC_V-m__m-2.9.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4355__s-C1/P-longana_M-YSBC_V-m__m-2.9.txt"
+      },
+      "sha256": "c1942090e8cf004640b08600aa6830f9e8ba0785717dfbb99c1272af1fb9c99d"
+    },
+    "P-longana_M-YSBC_V-u__m-4.3.txt": {
+      "ipsw": {
+        "rootfs": "System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4355__s-C1/P-longana_M-YSBC_V-u__m-4.3.txt"
+      },
+      "sha256": "32dc6cb5da0a9ebc4683536fc6af70e42ee39c88358d6ba134e1d9702ac26dcf"
+    }
+  },
+  "outputs": [
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4355c1-pcie.apple,longana.bin",
+      "sha256": "abaa687cb01e98e4ed61b9aca498e45d4c007467fa6fa9cd0f50e523922c4271",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "longana.trx"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4355c1-pcie.apple,longana.clm_blob",
+      "sha256": "3d708773e1d4cebdc240230c566647a3eb42d47b75024c655228b7b23719cbc2",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "longana.clmb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4355c1-pcie.apple,longana.txcap_blob",
+      "sha256": "a877456d8af4ce17127c5b4d63110adb669a5bb954d1cd1a05fb6a048723812f",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "longana.txcb"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4355c1-pcie.apple,longana-YSBC-m-2.5.txt",
+      "sha256": "c1942090e8cf004640b08600aa6830f9e8ba0785717dfbb99c1272af1fb9c99d",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-longana_M-YSBC_V-m__m-2.5.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4355c1-pcie.apple,longana-YSBC-m-2.7.txt",
+      "sha256": "c1942090e8cf004640b08600aa6830f9e8ba0785717dfbb99c1272af1fb9c99d",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-longana_M-YSBC_V-m__m-2.7.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4355c1-pcie.apple,longana-YSBC-m-2.9.txt",
+      "sha256": "c1942090e8cf004640b08600aa6830f9e8ba0785717dfbb99c1272af1fb9c99d",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-longana_M-YSBC_V-m__m-2.9.txt"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/brcmfmac4355c1-pcie.apple,longana-YSBC-u-4.3.txt",
+      "sha256": "32dc6cb5da0a9ebc4683536fc6af70e42ee39c88358d6ba134e1d9702ac26dcf",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "P-longana_M-YSBC_V-u__m-4.3.txt"
+        }
+      ]
+    }
+  ]
+}
