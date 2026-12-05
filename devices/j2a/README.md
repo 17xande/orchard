@@ -144,7 +144,10 @@ How (each tried live first, then built into the image):
 ## Unmerged code
 
 - **Kernel:** [linux#162](https://github.com/OrchardLinux/linux/pull/162) (L2) and
-  [linux#163](https://github.com/OrchardLinux/linux/pull/163) (simpledrm NEON copy, landscape and flip). His buttons
+  [linux#163](https://github.com/OrchardLinux/linux/pull/163) (simpledrm NEON copy and the landscape mode) are in
+  orchard's kernel. simpledrm's writable `flip` parameter was left out of linux#163: turning the picture belongs to
+  the plane's standard `rotation` property; his version is tagged
+  [`contrib/Developerr86-simpledrm-flip`](https://github.com/OrchardLinux/linux/tree/contrib/Developerr86-simpledrm-flip). His buttons
   ([59cc455a](https://github.com/Developerr86/linux/commit/59cc455a1)) are in orchard's kernel as
   [linux#152](https://github.com/OrchardLinux/linux/pull/152), the same pins. Still only in his fork: debugfs counters for the
   copy, touch and the SFTL ([ccf9eeb2](https://github.com/Developerr86/linux/commit/ccf9eeb2b),
@@ -168,6 +171,9 @@ The iPad 3 is usable for light work now. Still to do:
 - **Bluetooth:** the BCM4330B1 patchram scans BLE (above); it needs the recipe and the image path.
 - **Writing the flash:** the NAND driver and SFTL only read; the root is written from iOS and runs read-only under a
   RAM overlay, so nothing persists across boots. A writer for 8 KiB pages is proposed in linux#167 (not merged).
+- **Upside down without the compositor turning frames:** simpledrm offers portrait and landscape as modes
+  (linux#163); the other two orientations need the primary plane's `rotation` property (`DRM_MODE_ROTATE_180`) in
+  simpledrm, then the rotation daemon setting it.
 - **Performance and battery:** Firefox is still slow (software WebRender, about 40 s of CPU to start); GPU idle power,
   the SoC's die sensor. The USB charge grant (linux#139), sleep and wake (linux#161) and 64 GB flash (linux#155) are
   in orchard's kernel.
