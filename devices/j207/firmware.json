@@ -127,6 +127,13 @@
       },
       "device": "/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/Firmware/C-4355__s-C0/P-angera_M-YSBU_V-u__m-1.1.txt",
       "sha256": "17ce91e1b988eae9e3ad02f57e45f1c6671524ff9eb853f9b8c26fd0bb07f1a2"
+    },
+    "adc-thaos.bin.gz": {
+      "ipsw": {
+        "rootfs": "System/Library/PrivateFrameworks/H9ISPServices.framework/adc-thaos.bin.gz"
+      },
+      "device": "/System/Library/PrivateFrameworks/H9ISPServices.framework/adc-thaos.bin.gz",
+      "sha256": "6ac5892eb59d2f24fd914cee906b27ffcb0b21d7c4ec3b6251de2a2e8590cc9c"
     }
   },
   "outputs": [
@@ -364,6 +371,16 @@
         {
           "step": "agx-g9g-firmware-from-kernelcache@1",
           "input": "kernelcache"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/isp-t8011.bin",
+      "sha256": "344f3d6143d4c1a766425c9a4db1b35fb73d0d50a6f74bcdd16342e7991a108f",
+      "steps": [
+        {
+          "step": "gunzip@1",
+          "input": "adc-thaos.bin.gz"
         }
       ]
     }
