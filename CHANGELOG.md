@@ -9,6 +9,15 @@ releasing, rename that section to the version (`## [0.3.0] - YYYY-MM-DD`). The
 release workflow uses that section as the GitHub release notes and fails if it
 is missing or empty.
 
+## Unreleased
+
+### Devices
+
+- Every A7 device (iPad Air, iPad mini 2 and 3, iPhone 5s), on the GPU
+  desktop: drawing textures is about a third cheaper, and the shell's
+  drawers open and scroll at about 35 frames per second instead of about
+  24. Comes with the next Mesa update (cDurham).
+
 ## [0.3.24] - 2026-12-05
 
 ### Install & launch
