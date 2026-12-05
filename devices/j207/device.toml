@@ -33,7 +33,7 @@ tested_by = ["grierj"] # Omarchy A 0.4.8 installed end-to-end with orchard insta
 # Its device tree is the J120's (t8011-pro2.dtsi).
 [features]
 display = "working" # desktop and Omactivity shown on the panel (reported on X by @jbuildverse, 2026-12-02; confirmed on J207 Omarchy A 0.4.8, 2026-12-03); refresh switches between 120, 60, 48, 30 and 24 Hz with wlr-randr, 24 Hz saving about 105 mA at idle (grierj, linux#173)
-screen_off = "missing"
+screen_off = "working" # Power button darkens apple_pmic_bl (brightness/actual_brightness -> 0) and Power (1.6 ms) or Home (2.6 ms) wakes and restores 962; omarchy-powerctl idle -> GRACE dark and input wakes in 0.3 ms (grierj, 2026-12-05)
 backlight = "working" # D2400 WLED (20a110000.i2c:pmic@3c:backlight@b00), 2047 -> 400 -> 2047 visually confirmed on panel (2026-12-03)
 gpu_desktop = "working" # omarchy-gpu-probe passes with zero GPU faults; the Wayland desktop runs smoothly with Firefox playing 1080p60 YouTube with audio, Control Center and the window picker (grierj, linux#188, mesa#58, 2026-12-05)
 touch = "working" # confirmed on installed Omarchy A 0.4.8 (2026-12-03; also reported on X by @jbuildverse, 2026-12-03)
@@ -49,7 +49,7 @@ bluetooth_input = "working" # BCM4355 C0 (AngerA USI/MUR Patchram and regulatory
 bluetooth_audio = "working" # Jaybird Vista 2 paired via Control Center: A2DP stereo playback (L/R/both) and HFP microphone capture/playback verified through PipeWire (2026-12-04)
 cellular = "none" # Wi-Fi model (iPad7,3); the cellular 10.5-inch iPad Pro (J208) is a separate board
 battery = "working" # BQ27540 on UART5 HDQ reports live status, capacity, voltage, current, temperature and cycle count (2026-12-03)
-charging = "untested" # D2355 Tristar charger: a computer port gets 500 mA and wall chargers up to 1.5 A, backing off one step on cable sag instead of dropping to 80 mA (linux#164, #175); charging at +688 to +749 mA seen on this J207 with that kernel plus linux#136's cable ID retry, which is not merged yet
+charging = "working" # D2355 Tristar charger: computer USB port negotiates SDP 500 mA and charges the battery (+85 mA at 94% SOC, 4.107 V, stock main 33fa48a3e900; grierj, 2026-12-05); wall-charger BrickID/DCP identification still needs linux#136's per-attach ID-bus GetID
 charging_control = "missing"
 suspend = "working" # 4 consecutive s2idle sleeps on Omarchy A 0.4.8 (success=4, fail=0, longest 294.7 s, boot 311f56e9-03ee-4145-b47c-a88001b9bdba, CLOCK_BOOTTIME - CLOCK_MONOTONIC = 328.4 s, s2idle_usage=10049, no systemd watchdog kills; 2026-12-03)
 resume = "working" # woke via Home (IRQ 76) and Power (IRQ 75) with display, touch, NVMe, Wi-Fi, USB serial and USB network returning after 294.7 s sleep (2026-12-03)
