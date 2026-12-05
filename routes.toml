@@ -41,11 +41,11 @@ fits = [{ chips = ["t7000", "t7001", "s8000", "s8001", "s8003", "t8010", "t8011"
 source = "https://palera.in: A8 to A11, iOS 15.0 and later"
 
 # Ahead of checkra1n on iOS 12 and 13: no DFU mode, and it works from Linux on A7, where
-# checkra1n's Linux build does not. iOS 12.0 and 12.1 lack the Swift runtime the app's library
-# needs (resize-apfs Device/README, "Amethyst"); checkra1n covers them.
+# checkra1n's Linux build does not. Amethyst brings no Swift runtime; the app brings its own, so
+# iOS 12.0 and 12.1 are served too (resize-apfs Device/README, "Amethyst").
 [access.amethyst]
-fits = [{ chips = ["s5l8960x", "t7000", "t7001", "s8000", "s8001", "s8003", "t8010", "t8011", "t8015", "t8020", "t8027", "t8030"], ios = [["12.2", "13.7"]] }]
-source = "https://github.com/staturnzz/amethyst: iOS 12/13 for all devices; OrchardLinux/resize-apfs README: from iOS 12.2"
+fits = [{ chips = ["s5l8960x", "t7000", "t7001", "s8000", "s8001", "s8003", "t8010", "t8011", "t8015", "t8020", "t8027", "t8030"], ios = [["12.0", "13.7"]] }]
+source = "https://github.com/staturnzz/amethyst: iOS 12/13 for all devices; OrchardLinux/resize-apfs 0.5.1: bundles the Swift runtime for iOS 12.0 and 12.1"
 
 [access.checkra1n]
 fits = [{ chips = ["s5l8960x", "t7000", "t7001", "s8000", "s8001", "s8003", "t8010", "t8011", "t8015"], ios = [["12.0", "14.8.1"]] }]

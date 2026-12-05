@@ -11,6 +11,11 @@ is missing or empty.
 
 ## Unreleased
 
+### Install & launch
+
+- The Amethyst route also serves iOS 12.0 and 12.1: devices there make room
+  without DFU mode too (`orchard resize --amethyst`, Resize APFS 0.5.1).
+
 ## [0.3.23] - 2026-12-05
 
 ### Devices
