@@ -17,6 +17,15 @@ is missing or empty.
   desktop: drawing textures is about a third cheaper, and the shell's
   drawers open and scroll at about 35 frames per second instead of about
   24. Comes with the next Mesa update (cDurham).
+- iPhone 6 and 6 Plus, iPod touch 6 and iPad mini 4, and the A7 devices
+  (iPad Air, iPad mini 2 and 3, iPhone 5s) on the GPU desktop: when memory
+  runs short, the GPU memory of apps that have been idle for a second is
+  given back to the system, and returns the next time the app draws. On an
+  iPad Air this took resident GPU memory from 220 to 92 MB (ricktav).
+- iPad Air, iPad mini 2 and 3 and iPhone 5s, on the GPU desktop: the first
+  touch after a pause of up to 10 seconds answers in about 35 ms instead of
+  about 100 ms, because the GPU stays powered for 10 seconds after the last
+  frame, as on the A8 (cDurham).
 
 ## [0.3.24] - 2026-12-05
 
@@ -168,10 +177,12 @@ is missing or empty.
   as on the iPad 3 (alistairreay).
 - 32-bit devices: pacman installs packages without turning off its download
   sandbox (brkosebay).
-- iPad Air and iPad mini 2 and 3: the desktop runs on the GPU, with Mesa's
-  PowerVR Vulkan driver for the A7. Firefox and Epiphany draw pages on the
-  GPU with their text and images whole, and the desktop's windows take about
-  a quarter less memory (ricktav).
+- iPad Air and iPad mini 2 and 3: the desktop can run on the GPU, with
+  Mesa's PowerVR Vulkan driver for the A7, when it is switched on with the
+  kernel option `powervr.exp_hw_support=1`; by default the desktop draws in
+  software. On the GPU, Firefox and Epiphany draw pages with their text and
+  images whole, and the desktop's windows take about a quarter less memory
+  (ricktav).
 - iPod touch 6, iPhone 6 and 6 Plus and iPad mini 4: Firefox draws pages on
   the GPU with hardware WebRender; before, a page stayed dark with no text.
   More shader forms run correctly on the A8 GPU (brkosebay).

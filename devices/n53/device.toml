@@ -34,7 +34,7 @@ status = "supported"
 display = "untested"
 screen_off = "missing"
 backlight = "untested"
-gpu_desktop = "untested" # the GPU driver binds on every A7 with the unit's own performance rows from m1n1, held in state 1 (OrchardLinux/linux#38), as on the J85; not yet run on this board
+gpu_desktop = "untested" # the desktop draws in software by default; with powervr.exp_hw_support=1 the GPU driver binds on every A7 with the unit's own performance rows from m1n1, held in state 1 (OrchardLinux/linux#38), as on the J85; not yet run on this board
 touch = "untested" # the N51's touchscreen: same kernelcache personality (multi-touch,n51) and identical mtprops (C1F57,3); working on the N51, not yet run on this board
 buttons = "untested"
 accelerometer = "missing"
