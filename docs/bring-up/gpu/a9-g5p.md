@@ -547,8 +547,9 @@ pages) is the size of the parameter manager's pool for the VM's renders:
 `blocks = max(initial_num_pages / 32, (50 + tiles) / 32)`, both rounded up,
 at most 128 (16 MiB); `tiles` is the render target's 32x32 tiles. A VM pins
 one pool with its first render and a second one with its first render while
-a scene of its own is still in the firmware, if the firmware has more than
-half of its 12 PM sets left. There is no growth and no partial render: a
+a scene of its own is still in the firmware, if fewer than 3 VMs
+(`S8003_PM_SETS / 4`) hold a second set; the other sets stay first sets, so
+at least nine VMs can draw at once. There is no growth and no partial render: a
 scene that needs more than the pool stops the firmware and the job times
 out.
 
