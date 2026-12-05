@@ -121,13 +121,20 @@ is missing or empty.
 - iPhone 6s Plus: the rear camera streams 1080p at 30 fps and the front
   camera 720p, on both models. Orchard installs their firmware from the
   iPhone's own IPSW (ricktav).
+- iPhone 6s and 6s Plus: the rear flash works as a torch, from the desktop's
+  torch toggle, with four brightness steps. iPads without a flash no longer
+  show a torch toggle that does nothing (ricktav).
+- A9, A10 and A11 devices: the accelerometer, gyroscope, compass and
+  barometer no longer fail reads at random when a program polls them slowly,
+  once a second (grierj).
 - iPad Pro 2 (12.9-inch and 10.5-inch): the screen refresh rate can be set to
   120, 60, 48, 30 or 24 Hz on both sizes; the 10.5-inch was fixed at 60 Hz
   before. 60 Hz stays the default, and 24 Hz saves about 0.4 W when idle
   (grierj).
 - iPad Pro 2 (12.9-inch and 10.5-inch): if the battery gauge stops answering,
   the system stops asking it after a few tries instead of retrying it for
-  ever (grierj).
+  ever, and tries again once a minute, so the battery comes back by itself
+  after a short silence such as around sleep (grierj).
 - iPad Air 2: the screen runs on the iPad's display controller, with smooth
   page flips at 60 Hz (mattonik).
 - iPad 3: the Home, power and volume buttons and the side switch work; it
