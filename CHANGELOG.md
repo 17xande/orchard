@@ -137,6 +137,10 @@ is missing or empty.
   through its hidden diagnostics port (with a breakout cable): USB serial,
   SSH over USB and the internal storage work, and its Ethernet port and
   Bluetooth come up (Nokiazg).
+- iPad Air (J71, J72, J73) and iPad 5: the built-in speakers play at a
+  usable volume. The CS42L81 codec's speaker gain is set to -6 dB instead of
+  its quiet -24 dB default, and the volume slider works on top of it
+  (ozz1ee-dev).
 
 ## [0.3.24] - 2026-12-05
 
