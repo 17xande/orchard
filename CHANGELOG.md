@@ -11,6 +11,8 @@ is missing or empty.
 
 ## Unreleased
 
+## [0.3.23] - 2026-12-05
+
 ### Devices
 
 - iPad 3 (J1, J2, J2A): the 1 MB L2 cache is switched on, so memory is
@@ -169,17 +171,16 @@ is missing or empty.
   from 14 to 20 frames a second on the iPad 5), with far less CPU and kernel
   work per frame; the A8 devices share the better ordering of GPU work
   (brkosebay). A draw that could hang the GPU is now refused instead
-  (jeroentrappers). Comes with the next Mesa update.
+  (jeroentrappers).
 - A10 devices (iPhone 7 and 7 Plus, iPad 6 and 7): many more OpenGL and
   Vulkan features work on the GPU: compute shaders with large workgroups,
   storage images and textures, indirect draws, 2x, 4x and 8x multisampling,
   advanced blend modes and robust buffer access, with fixes for hangs and
   wrong pixels. A set of 40 OpenGL ES tests on the iPhone 7 went from 22 to
-  40 passing (paulscalise1). Comes with the next Mesa update.
+  40 passing (paulscalise1).
 - iPad Air and iPad mini 2 and 3: apps that colour with uniforms draw up to
   nine times faster on the GPU; a full-screen draw of one colour went from
-  57 ms to 6.5 ms on the iPad mini 2 (cDurham). Comes with the next Mesa
-  update.
+  57 ms to 6.5 ms on the iPad mini 2 (cDurham).
 
 ### Install & launch
 
