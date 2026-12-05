@@ -52,7 +52,7 @@ Every device Orchard installs on. ✅ works · ❌ doesn't work yet · – no su
 | [iPhone 7 (Qualcomm)](devices/d10.md) | A10 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | – |
 | [iPhone 7 Plus (Intel)](devices/d111.md) | A10 | ✅ | 🤔 | ✅ | ✅ | 🤔 | 🤔 | ✅ | 🤔 | ✅ | [tisDDM](https://github.com/tisDDM), [kfei](https://github.com/kfei) |
 | [iPhone 7 Plus (Qualcomm)](devices/d11.md) | A10 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | – |
-| [Apple TV 4K (1st generation)](devices/j105a.md) | A10X | 🤔 | ❌ | – | 🤔 | 🤔 | ❌ | – | 🤔 | – | – |
+| [Apple TV 4K (1st generation)](devices/j105a.md) | A10X | 🤔 | ❌ | – | ❌ | 🤔 | ❌ | – | 🤔 | – | – |
 | [iPad Pro (10.5-inch, Cellular)](devices/j208.md) | A10X | ✅ | 🤔 | ✅ | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | – |
 | [iPad Pro (10.5-inch, Wi-Fi)](devices/j207.md) | A10X | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [grierj](https://github.com/grierj) |
 | [iPad Pro 2 (12.9-inch, Cellular)](devices/j121.md) | A10X | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | – |

@@ -31,9 +31,39 @@ from api.ipsw.me, which lists none for this board.
 | USB | usb-complex/usb-device (NCM) | dwc2 gadget |
 
 tvOS 14.0.2 drives the Ethernet with `AppleEthernetBroadcomCaesar` and Wi-Fi
-with the BCM4357 firmware. The Ethernet chip's PCI ID is not in the
-kernelcache's match tables; `lspci -nn` on the first boot names it, and with
-it the Linux driver (the apple-16k config has Ethernet off).
+with the BCM4357 firmware. The Ethernet chip is a BCM57762 (`14e4:1682`,
+ASIC rev 57766), driven by tg3.
+
+## First boots (2026-12-05, RAM, palera1n route)
+
+`hardware-check` on a J105a:
+
+- Storage: `nvme0n1`, 32 GB, 1 GiB read in 2-3 s; PCIe x1 at 8 GT/s.
+- Ethernet: tg3 registers `eth0` with the factory MAC (`CONFIG_TIGON3=m`).
+  Its coherent DMA mask is 31 bits (57766 rev), so the port 2 DART window
+  is 0x40000000-0x7fffefff instead of iOS's 0x80000000; at 0x80000000 the
+  DMA test fails with -ENOMEM. Carrier not yet tested with a cable.
+- Wi-Fi: with `compatible = "pci14e4,440a"` the Apple Wi-Fi pwrctrl powers
+  the module and port 3 trains. brcmfmac runs the C-4357__s-B1 firmware
+  (13.10.650.0.0.0.32) with the SCUL NVRAM, scans, associates, gets DHCP and
+  pings the gateway.
+- Bluetooth: hci0 registers (BCM4349B1 ROM, no Patchram found in the OTA).
+- D2401 GPIOs: booted through checkm8, lines 0 (WLAN REG_ON) and 3 (BT
+  power) read config 0x40 0x08, not iBoot's 0x80. The driver now claims a
+  line in mode 0x40 as an output in mode 0x80; writing 0x80 by hand first
+  made Bluetooth answer.
+- Not yet: GPU (`apple/gfx-t8011.bin`), HDMI audio, regulatory.db.
+
+### Wi-Fi firmware by hand
+
+tvOS ships only as OTAs, whose system files sit in payloadv2, which the
+firmware recipe cannot read yet. Until it can: extract
+`usr/share/firmware/wifi/C-4357__s-B1/` from the 18J411 OTA (for example
+`ipsw ota extract OTA.zip --confirm --pattern 'firmware/wifi/.*dory'`), name
+the files as brcmfmac asks for them (`brcmfmac4357-pcie.apple,dory.bin`,
+`.clm_blob`, `.txcap_blob`, `brcmfmac4357-pcie.apple,dory-SCUL-<m|u>-<ver>.txt`)
+and `orchard push` them to `/lib/firmware/brcm/` in a RAM session, then
+reload brcmfmac. Keep the files out of the repository.
 
 ## First boot checklist
 
