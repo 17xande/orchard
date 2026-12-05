@@ -14,7 +14,7 @@ chip = 0x8011
 board = 0x06
 
 [boot]
-methods = ["checkm8-pongo"] # palera1n's device list (palera.in).
+methods = ["checkm8-pongo"] # palera1n's device list (palera.in). m1n1 reads the A10X's internal storage for `orchard launch` (OrchardLinux/m1n1#24, tested on the J207).
 
 [kernel]
 platform = "apple-16k"

@@ -46,7 +46,7 @@ bluetooth_input = "missing"
 bluetooth_audio = "missing"
 cellular = "missing"
 battery = "missing"
-charging = "missing"
+charging = "missing" # D2355 charger: m1n1 passes its 24-byte input-limit calibration (OrchardLinux/m1n1#23); the driver for this board is OrchardLinux/linux#136 (not merged yet)
 charging_control = "missing"
 suspend = "working" # s2idle sleep ~70 s: boot_id preserved, suspend_stats success=1 fail=0, cpuidle/state1/s2idle/usage=1, CLOCK_MONOTONIC paused while CLOCK_BOOTTIME/RTC advanced (RAM 2026-11-30)
 resume = "working" # Woke cleanly on IRQ 59 (Apple-GPIO 123 Edge Power Button); console display, backlight, USB serial, and USB network survived (RAM 2026-11-30)

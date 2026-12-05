@@ -17,7 +17,9 @@ methods = ["ibss-m1n1"]
 entries = ["pico-checkm8", "kdfu"]
 # The 32-bit boards' ibss route (routes.toml): booted from a jailbroken iOS 8.4.1
 # (12H321), where kloader enters kDFU; a patched iBSS and iBEC follow, and iBEC
-# starts the 32-bit m1n1 with bootx (README.md, OrchardLinux/m1n1#17).
+# starts the 32-bit m1n1 with bootx (README.md, OrchardLinux/m1n1#17). m1n1 lists
+# and starts installed `architecture arm` boot entries from NAND, so `orchard
+# launch` works (OrchardLinux/m1n1#22, seen with Berkay's kernel, 2026-12-03).
 
 [kernel]
 platform = "apple-armv7"  # kernel/series/apple-armv7, kernel/configs/apple-armv7
@@ -58,7 +60,7 @@ bluetooth_input = "missing" # BCM4334 Bluetooth: OrchardLinux/linux#59 (not in a
 bluetooth_audio = "missing"
 cellular = "missing"
 battery = "missing" # bq27540 over HDQ: OrchardLinux/linux#59 (not in armv7 yet); read on its kernel.
-charging = "missing" # D1972 charger: OrchardLinux/linux#59 and #62 (not in armv7 yet).
+charging = "missing" # D1972 charger: OrchardLinux/linux#59 and #62 (not in armv7 yet); m1n1 passes its USB input-limit calibration (OrchardLinux/m1n1#22).
 charging_control = "missing" # The charger driver runs disarmed: it logs and writes nothing.
 suspend = "missing"
 resume = "missing"
