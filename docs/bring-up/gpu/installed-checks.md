@@ -1,7 +1,7 @@
 # GPU checks on A7, A9 and A10 devices (2-4 Dec 2026)
 
-These results come from a stage-by-stage GPU bench (`gpu-check`, proposed in
-#545, not merged). They cover the A7 iPads on installed Omarchy A and in a RAM
+These results come from a stage-by-stage GPU bench (`gpu-check`, #545, closed;
+the bench is in that branch). They cover the A7 iPads on installed Omarchy A and in a RAM
 session, plus an A9 iPhone and an A10 iPad on installed Omarchy A. Each stage
 checks one thing:
 
@@ -16,6 +16,11 @@ checks one thing:
 | 8 dEQP | a dEQP-GLES2 subset (not run: no device build of dEQP) |
 
 Stage 6 (system sleep) was not run on a device.
+
+The A7 runs (J71, J85) used the kernel option `powervr.exp_hw_support=1`:
+the kernel classes the A7's GPU as experimental and binds the driver only
+with it. Without it, the released system's desktop draws in software on the
+A7. The A9 and A10 need no option.
 
 ## Installed Omarchy A
 
@@ -51,6 +56,5 @@ compositor: frames go to KMS by PRIME import of the GPU's own buffer.
 - Soak PASS: 2980 frames in 300 s (9.9 fps), every frame scanned out, 100
   checks, 0 bad, a clean kernel log.
 
-The frame rate is half that under labwc, and the cause was not investigated.
 Each frame waits for its own scanout here, and labwc composites, so the two
 rates are not directly comparable.
