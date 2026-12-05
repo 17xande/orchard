@@ -56,5 +56,5 @@ usb_network = "working" # 172.16.42.1, orchard exec over SSH (RAM hardware-check
 usb_host = "missing" # Needs the Tristar VBUS path on the iPhone's Antigua PMU; only the iPad 5's D2365 one exists
 audio_output = "working" # CS35L21 speaker plays; the sink starts muted on a fresh install (#361); the 6s Plus's loudspeaker, described for both models in s800x-6s.dtsi (same ADT amplifier, link and route); speaker only, no speaker protection yet, output capped at -12 dB
 audio_input = "missing" # No Linux driver for the CS42L71 codec
-camera = "missing"
+camera = "working" # rear camera 1920x1080 and 1024x576 NV12 at 60 fps, front camera 1024x720 at 30 fps, set-files 9613_01 and 1421_01 loaded; no exposure, focus or white-balance controls yet (jeroentrappers, N71m RAM boot, linux#135); ISP firmware and set-files from the recipe (orchard#524)
 video_decode_hevc = "untested" # VXD on for every A9; vxd-deva.bin from the recipe

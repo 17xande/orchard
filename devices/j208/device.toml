@@ -31,7 +31,7 @@ status = "supported"
 # (tools/catalog/drivers.json), plus the display's boot console. Its device tree
 # is the J120's (t8011-pro2.dtsi), whose features tompta1 saw working on a J120.
 [features]
-display = "working" # desktop and Omactivity shown on the panel (reported on X by @jbuildverse, 2026-12-02: Omarchy A installed and running on the 10.5-inch iPad Pro; Wi-Fi or Cellular not stated, the two share this hardware)
+display = "working" # desktop and Omactivity shown on the panel (reported on X by @jbuildverse, 2026-12-02: Omarchy A installed and running on the 10.5-inch iPad Pro; Wi-Fi or Cellular not stated, the two share this hardware); refresh 120, 60, 48, 30 or 24 Hz, as on the J207 (linux#173)
 screen_off = "missing"
 backlight = "untested"
 gpu_desktop = "missing"

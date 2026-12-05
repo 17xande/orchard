@@ -32,7 +32,7 @@ tested_by = ["tompta1"]
 # tompta1's J120 with his build (#205, November 2026); README lists what the
 # integration changed since. "untested" means a driver binds in its device tree.
 [features]
-display = "working" # boot framebuffer (simpledrm), 60 or 120 Hz
+display = "working" # boot framebuffer (simpledrm); refresh 120, 60, 48, 30 or 24 Hz (48/30/24 Hz from linux#173, verified on the J207)
 screen_off = "missing"
 backlight = "working"
 gpu_desktop = "missing"
