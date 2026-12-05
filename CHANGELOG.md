@@ -13,6 +13,10 @@ is missing or empty.
 
 ### Devices
 
+- iPhone 6s, 6s Plus and SE, iPad 5 and iPad Pro 9.7-inch and 12.9-inch
+  (1st generation), on the GPU desktop: a GPU-heavy app, such as a WebGPU
+  game in Firefox, can start its next frame while the GPU still finishes
+  the last one, for a few percent more frames (brkosebay).
 - Every A7 device (iPad Air, iPad mini 2 and 3, iPhone 5s), on the GPU
   desktop: drawing textures is about a third cheaper, and the shell's
   drawers open and scroll at about 35 frames per second instead of about
