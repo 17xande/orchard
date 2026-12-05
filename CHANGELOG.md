@@ -13,6 +13,13 @@ is missing or empty.
 
 ### Devices
 
+- iPad 3 (J1, J2, J2A): the 1 MB L2 cache is switched on, so memory is
+  about twice as fast and the J2A boots to the desktop in about 45 s
+  instead of 70 s (Developerr86).
+- iPad 3 and iPad 4 (J1, J2, J2A, P101, P102, P103): full-screen updates
+  take less than half the CPU time, and the screen also offers a
+  landscape mode (2048x1536), so the desktop can turn sideways without
+  turning every frame in software (Developerr86).
 - iPad Pro 9.7-inch and 12.9-inch (1st generation) (J127, J128, J98a, J99a):
   Orchard builds the SmartIO firmware the audio DMA needs from each iPad's
   own iPadOS, the same image on all four (needs tools 0.3.17 or newer;
