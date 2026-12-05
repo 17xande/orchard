@@ -31,7 +31,7 @@ status = "supported"
 # (tools/catalog/drivers.json), plus the display's boot console. Its device tree
 # is the J120's (t8011-pro2.dtsi), whose features tompta1 saw working on a J120.
 [features]
-display = "untested"
+display = "untested" # boot framebuffer (simpledrm), refresh 120, 60, 48, 30 or 24 Hz, as on the J120
 screen_off = "missing"
 backlight = "untested"
 gpu_desktop = "missing"

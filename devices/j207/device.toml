@@ -32,7 +32,7 @@ tested_by = ["grierj"] # Omarchy A 0.4.8 installed end-to-end with orchard insta
 # "untested" means a driver binds in its device tree (tools/catalog/drivers.json).
 # Its device tree is the J120's (t8011-pro2.dtsi).
 [features]
-display = "working" # desktop and Omactivity shown on the panel (reported on X by @jbuildverse, 2026-12-02; confirmed on J207 Omarchy A 0.4.8, 2026-12-03)
+display = "working" # desktop and Omactivity shown on the panel (reported on X by @jbuildverse, 2026-12-02; confirmed on J207 Omarchy A 0.4.8, 2026-12-03); refresh switches between 120, 60, 48, 30 and 24 Hz with wlr-randr, 24 Hz saving about 105 mA at idle (grierj, linux#173)
 screen_off = "missing"
 backlight = "working" # D2400 WLED (20a110000.i2c:pmic@3c:backlight@b00), 2047 -> 400 -> 2047 visually confirmed on panel (2026-12-03)
 gpu_desktop = "missing"

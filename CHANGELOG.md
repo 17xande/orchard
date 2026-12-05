@@ -112,6 +112,20 @@ is missing or empty.
   system many times a second (grierj).
 - iPhone 7 Plus: the rear, telephoto and front cameras work. The Qualcomm
   model gets the same support (johnbeatty).
+- iPhone 6s: the rear and front cameras work, rear up to 1080p at 60 fps and
+  front 720p at 30 fps, with each camera module's own tuning. Orchard installs
+  their firmware and tuning files from the iPhone's own IPSW. No exposure,
+  focus or white-balance controls yet (jeroentrappers).
+- iPhone 6s Plus: the rear camera streams 1080p at 30 fps and the front
+  camera 720p, on both models. Orchard installs their firmware from the
+  iPhone's own IPSW (ricktav).
+- iPad Pro 2 (12.9-inch and 10.5-inch): the screen refresh rate can be set to
+  120, 60, 48, 30 or 24 Hz on both sizes; the 10.5-inch was fixed at 60 Hz
+  before. 60 Hz stays the default, and 24 Hz saves about 0.4 W when idle
+  (grierj).
+- iPad Pro 2 (12.9-inch and 10.5-inch): if the battery gauge stops answering,
+  the system stops asking it after a few tries instead of retrying it for
+  ever (grierj).
 - iPad Air 2: the screen runs on the iPad's display controller, with smooth
   page flips at 60 Hz (mattonik).
 - iPad 3: the Home, power and volume buttons and the side switch work; it
