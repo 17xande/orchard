@@ -83,6 +83,15 @@
         "zip": "Firmware/AOP/aopfw-ipad6baop.im4p"
       },
       "sha256": "596bb6f4d1da6388f7e77a2a5345dccc1fcbde8f75ceae9fefab43037e9a309a"
+    },
+    "kernelcache": {
+      "ipsw": {
+        "kernelcache": true
+      },
+      "device": {
+        "kernelcache": "active"
+      },
+      "sha256": "c2d90625e2a3b4e3f88efde4fdfe8b9a3d3aa8d3379db9ba10173489b576a044"
     }
   },
   "outputs": [
@@ -215,6 +224,17 @@
         {
           "step": "aop-image@1",
           "coprocessor": "AOP_ext"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/s8001-smartio.bin",
+      "sha256": "a7e6035bdda293e47d5c0320e0cc006afbb020abe2fb92f0c36e7bf2431a7646",
+      "steps": [
+        {
+          "step": "smartio-from-kernelcache@2",
+          "input": "kernelcache",
+          "kext": "com.apple.driver.AppleS8001SmartIO"
         }
       ]
     }

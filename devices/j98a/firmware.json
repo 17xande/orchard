@@ -140,6 +140,15 @@
       },
       "device": "/usr/sbin/BlueTool",
       "sha256": "5eec00a4a2a710688bc5ee453c1f3c875966374258b3d455f4347a7458cbff90"
+    },
+    "kernelcache": {
+      "ipsw": {
+        "kernelcache": true
+      },
+      "device": {
+        "kernelcache": "active"
+      },
+      "sha256": "ac8948f598c07a101550e7b1a53ee1f25b79206157f621311e58a166b1578211"
     }
   },
   "outputs": [
@@ -330,6 +339,17 @@
         {
           "step": "bluetool-hcd@1",
           "input": "BlueTool"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/s8001-smartio.bin",
+      "sha256": "a7e6035bdda293e47d5c0320e0cc006afbb020abe2fb92f0c36e7bf2431a7646",
+      "steps": [
+        {
+          "step": "smartio-from-kernelcache@2",
+          "input": "kernelcache",
+          "kext": "com.apple.driver.AppleS8001SmartIO"
         }
       ]
     }

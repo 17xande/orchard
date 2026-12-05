@@ -13,6 +13,11 @@ is missing or empty.
 
 ### Devices
 
+- iPad Pro 9.7-inch and 12.9-inch (1st generation) (J127, J128, J98a, J99a):
+  Orchard builds the SmartIO firmware the audio DMA needs from each iPad's
+  own iPadOS, the same image on all four (needs tools 0.3.17 or newer;
+  verified on J128 by danlovaj). The iPad Pro 9.7-inch Cellular's (J128)
+  firmware build no longer stops on its kernelcache's hash.
 - iPad Pro 2 (J120, J121, J207, J208): sound profile matches the headphone jack
   control on I2C bus 2 so the desktop defaults to the built-in speakers when
   headphones are unplugged and switches automatically on plug/unplug (grierj).
