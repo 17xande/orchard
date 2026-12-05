@@ -1,0 +1,20 @@
+{
+  "schema": 2,
+  "device": "AppleTV6,2",
+  "ipsw": {
+    "version": "14.0.2",
+    "build": "18J411",
+    "url": "https://updates.cdn-apple.com/2020SummerFCS/patches/001-54458/B6504D26-2EA4-478D-A4C6-A89FAC770321/com_apple_MobileAsset_SoftwareUpdate/20bdb887b7a5ea063e22f415cce9ec1ad941b709.zip",
+    "bytes": 2359277546,
+    "sha256": "5f3ddc59900d5df593ecaf0112a7c94b03cb20a9dc1b423555f7c33c71cab61e"
+  },
+  "inputs": {
+    "DeviceTree.im4p": {
+      "ipsw": {
+        "zip": "AssetData/boot/Firmware/all_flash/DeviceTree.j105aap.im4p"
+      },
+      "sha256": "50f7b9940019184b81cf00786701595422fe1391c6768b68364928769e7cee23"
+    }
+  },
+  "outputs": []
+}

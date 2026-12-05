@@ -1,0 +1,63 @@
+# Apple TV 4K (1st generation) (J105a): identity from public sources. Apple
+# publishes no restore IPSW for it, only OTA updates: chip and board from
+# api.ipsw.me and the BuildManifest of the tvOS 14.0.2 (18J411) full OTA,
+# whose J105aAP device tree gave the board's wiring (README.md).
+schema = 1
+kind = "hardware.device"
+
+[device]
+profile = "j105a"
+name = "Apple TV 4K (1st generation)"
+apple_products = ["AppleTV6,2"]
+dt_compatible = ["apple,j105a"]
+
+[match.dfu]
+chip = 0x8011
+board = 0x02
+
+[boot]
+methods = ["checkm8-pongo"] # palera1n's device list (palera.in) has the Apple TV 4K; its USB is the hidden diagnostics port, reached with a breakout cable. m1n1 reads the A10X's internal storage (OrchardLinux/m1n1#24, tested on the J207).
+
+[kernel]
+platform = "apple-16k"
+dtb = "t8011-j105a" # arch/arm64/boot/dts/apple/<dtb>.dtb
+
+[firmware]
+recipe = "firmware.json" # Pins the tvOS 14.0.2 full OTA (Apple publishes no IPSW for this board); no outputs yet: Wi-Fi and Bluetooth firmware are still to come (README.md).
+
+[support]
+status = "supported"
+
+# States: working, untested, missing, none (features.toml). Nothing here has run
+# on this board yet: "untested" means a driver binds in its device tree, which
+# shares the storage, PMICs and boot framebuffer with the iPad Pro 2 (J120,
+# J207). Ethernet has no feature key; README.md tracks it.
+[features]
+display = "untested" # boot framebuffer (simpledrm) on HDMI: DisplayPort through an MCDP29xx converter the boot loader sets up
+screen_off = "missing"
+backlight = "none"
+gpu_desktop = "missing"
+touch = "none"
+buttons = "none" # the Siri Remote talks to tvOS over Bluetooth and IR; no button on the box
+accelerometer = "none"
+gyroscope = "none"
+light_sensor = "none"
+touch_id = "none"
+storage_read = "untested" # ANS NVMe on root port 0, as on the iPad Pro 2
+storage_write = "untested"
+wifi = "untested" # BCM4357 on root port 3, module-instance dory; needs its firmware in a recipe
+bluetooth_input = "untested" # BCM4357 Bluetooth on UART4; needs its Patchram
+bluetooth_audio = "untested" # see bluetooth_input
+cellular = "none"
+battery = "none"
+charging = "none"
+charging_control = "none"
+suspend = "untested"
+resume = "untested"
+usb_serial = "untested" # dwc2 gadget on the diagnostics port, as on the iPad Pro 2
+usb_network = "untested"
+usb_host = "missing"
+audio_output = "missing" # sound goes out over HDMI; no HDMI audio driver yet
+audio_input = "none"
+camera = "none"
+video_decode_hevc = "missing" # the VXD is described, not enabled on this board yet
