@@ -21,7 +21,7 @@ platform = "apple-16k"
 dtb = "s8001-j128" # arch/arm64/boot/dts/apple/<dtb>.dtb
 
 [firmware]
-recipe = "firmware.json" # Pins this board's public IPSW; converts nothing until bring-up needs it.
+recipe = "firmware.json" # Pins this board's public IPSW; makes the Wi-Fi, Bluetooth, touchscreen, AOP, VXD and SmartIO firmware.
 
 [support]
 status = "supported"

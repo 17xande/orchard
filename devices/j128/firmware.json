@@ -91,7 +91,7 @@
       "device": {
         "kernelcache": "active"
       },
-      "sha256": "d644b284f324ad6d16d2d564608bf3443838fd8cea122472270dabb834a0004e"
+      "sha256": "c2d90625e2a3b4e3f88efde4fdfe8b9a3d3aa8d3379db9ba10173489b576a044"
     }
   },
   "outputs": [
@@ -229,7 +229,7 @@
     },
     {
       "destination": "lib/firmware/apple/s8001-smartio.bin",
-      "pending": "requires AppleS8001SmartIO in smartio-from-kernelcache@2 in OrchardLinux/tools",
+      "sha256": "a7e6035bdda293e47d5c0320e0cc006afbb020abe2fb92f0c36e7bf2431a7646",
       "steps": [
         {
           "step": "smartio-from-kernelcache@2",
