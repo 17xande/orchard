@@ -33,7 +33,7 @@
           "uniqueItems": true,
           "items": {
             "type": "string",
-            "pattern": "^i(?:Pad|Phone|Pod)[0-9]+,[0-9]+$"
+            "pattern": "^(?:iPad|iPhone|iPod|AppleTV)[0-9]+,[0-9]+$"
           }
         },
         "dt_compatible": {
