@@ -56,6 +56,6 @@ usb_serial = "untested"
 usb_network = "untested"
 usb_host = "missing" # Needs the Tristar VBUS path on the iPhone's Antigua PMU; only the iPad 5's D2365 one exists
 audio_output = "untested" # the 6s Plus's loudspeaker, described for both models in s800x-6s.dtsi (same ADT amplifier, link and route); speaker only, no speaker protection yet, output capped at -12 dB
-audio_input = "missing" # No Linux driver for the CS42L71 codec
+audio_input = "untested" # The CS42L71 microphones, working on the iPhone 6s (N71m), are described for both 6s and 6s Plus models in s800x-6s.dtsi
 camera = "untested" # the N66's cameras (linux#176), described for both 6s Plus models in s800x-6s.dtsi; ISP firmware isp-s8000.bin from the recipe (orchard#562)
 video_decode_hevc = "untested" # VXD on for every A9; vxd-deva.bin from the recipe

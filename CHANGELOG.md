@@ -68,6 +68,8 @@ is missing or empty.
 - iPhone 6s and 6s Plus: sound can play through the earpiece. On these and the
   iPhone 7, plugging in headphones while sound starts no longer freezes the
   sound system (jeroentrappers).
+- iPhone 6s and 6s Plus: the four built-in microphones record; verified on
+  the iPhone 6s (TSMC) together with the earpiece (jeroentrappers).
 - iPhone 6, 6s, SE and 7 families: charging can stop at a chosen battery level
   and resume below a lower one (jeroentrappers).
 - iPad Pro (9.7-inch): no longer freezes right after boot when the CPU speeds
