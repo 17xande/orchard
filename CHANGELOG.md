@@ -177,10 +177,12 @@ is missing or empty.
   as on the iPad 3 (alistairreay).
 - 32-bit devices: pacman installs packages without turning off its download
   sandbox (brkosebay).
-- iPad Air and iPad mini 2 and 3: the desktop runs on the GPU, with Mesa's
-  PowerVR Vulkan driver for the A7. Firefox and Epiphany draw pages on the
-  GPU with their text and images whole, and the desktop's windows take about
-  a quarter less memory (ricktav).
+- iPad Air and iPad mini 2 and 3: the desktop can run on the GPU, with
+  Mesa's PowerVR Vulkan driver for the A7, when it is switched on with the
+  kernel option `powervr.exp_hw_support=1`; by default the desktop draws in
+  software. On the GPU, Firefox and Epiphany draw pages with their text and
+  images whole, and the desktop's windows take about a quarter less memory
+  (ricktav).
 - iPod touch 6, iPhone 6 and 6 Plus and iPad mini 4: Firefox draws pages on
   the GPU with hardware WebRender; before, a page stayed dark with no text.
   More shader forms run correctly on the A8 GPU (brkosebay).
