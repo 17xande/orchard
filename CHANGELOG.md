@@ -13,6 +13,12 @@ is missing or empty.
 
 ### Devices
 
+- iPad 2, iPad mini 1, iPad 3 and iPhone 5 (A5, A5X, A6): Mesa gets an
+  OpenGL ES 2 driver for their PowerVR SGX543 GPU, Project Cascadia's,
+  covering the A5's two cores, the A6's three and the A5X's four. Where the
+  board's GPU firmware is not installed it steps aside, and the desktop
+  keeps drawing on the CPU instead of showing a black screen. Comes with
+  the next Mesa update (rzxvx, Simone99, brkosebay).
 - iPad 3: the GPU switches on, and the screen shows each finished frame
   through the GPU's display controller instead of copying it. The screen,
   the boot console, touch and auto-rotation now share one landscape layout,
