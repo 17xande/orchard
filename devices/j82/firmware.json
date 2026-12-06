@@ -438,6 +438,29 @@
           "input": "coremotion-oscar2-ipad5b.image"
         }
       ]
+    },
+    {
+      "destination": "lib/firmware/apple/gfx-t7001.bin",
+      "sha256": "f6967e929e5ec1d01c2ecc3e90d803792e8978fa47a7f8a5f376c92ac147e5a4",
+      "steps": [
+        {
+          "step": "section-from-kernelcache@1",
+          "input": "kernelcache",
+          "bundle": "com.apple.AGXFirmwareKextG4G",
+          "segment": "__TEXT",
+          "section": "__const"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/gfx-t7001-border.bin",
+      "sha256": "233ffc1d7db27d9f16db17e23a9ce33082b5a7b72061af3da510bca3c94aff3e",
+      "steps": [
+        {
+          "step": "agx-g4p-border-from-kernelcache@1",
+          "input": "kernelcache"
+        }
+      ]
     }
   ]
 }
