@@ -26,7 +26,7 @@ recipe = "firmware.json" # Touch, BCM4355 C0 Wi-Fi and Bluetooth, AOP, SmartIO, 
 
 [support]
 status = "supported"
-tested_by = ["tompta1"]
+tested_by = ["tompta1", "johannSo"]
 
 # States: working, untested, missing, none (features.toml). "working" was seen on
 # tompta1's J120 with his build (#205, November 2026); README lists what the
@@ -35,7 +35,7 @@ tested_by = ["tompta1"]
 display = "working" # boot framebuffer (simpledrm); refresh 120, 60, 48, 30 or 24 Hz (48/30/24 Hz from linux#173, verified on the J207)
 screen_off = "missing"
 backlight = "working"
-gpu_desktop = "missing"
+gpu_desktop = "working" # PowerVR Apple A10X through Zink, Labwc composites on the GPU, omarchy-gpu-probe passes, the GPU runtime-suspends at idle, no GPU errors in the kernel log (johannSo, linux#174, linux#188, mesa#58, 2026-12-05)
 touch = "working" # apple_z2 K1, K1F18,3
 buttons = "working" # Power and Home; Smart Cover through both hall sensors (polled)
 accelerometer = "working" # AOP
