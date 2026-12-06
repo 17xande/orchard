@@ -66,6 +66,13 @@
         "rootfs": "usr/share/firmware/wifi/43342a0/cabernet-t-kk.txt"
       },
       "sha256": "e4f9e300f960b7610f20aafa100ffcf51a50344d026b03c9e14a6452770d4355"
+    },
+    "BlueTool": {
+      "ipsw": {
+        "rootfs": "usr/sbin/BlueTool"
+      },
+      "device": "/usr/sbin/BlueTool",
+      "sha256": "0a51f90b476cff613e5ea8ce9be841b152241cab661eaf20aeb6d26912ebf918"
     }
   },
   "outputs": [
@@ -150,6 +157,36 @@
           "input": "cabernet.trx",
           "nvram": "cabernet-t-kk.txt",
           "placeholder_mac": "02:00:00:00:00:00"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/BCM.apple,n53.hcd",
+      "sha256": "8bdc56f4eb3659556150a24888208319dd919661d1bc5ebe454cd9687be5515a",
+      "steps": [
+        {
+          "step": "bluetool-hcd@1",
+          "input": "BlueTool"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/BCM.apple,n53-MUR.hcd",
+      "sha256": "e2e15f4ac13c897d7a99b16a674d5d8971a0e0a493cc5fec7e8abcf80ab951a0",
+      "steps": [
+        {
+          "step": "bluetool-hcd@1",
+          "input": "BlueTool"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/brcm/BCM.apple,n53-TDK.hcd",
+      "sha256": "9e093d165f39d0e4c32de27fefe8d1d1e9d4519aa6d721bc27b8727aba4afdca",
+      "steps": [
+        {
+          "step": "bluetool-hcd@1",
+          "input": "BlueTool"
         }
       ]
     }
