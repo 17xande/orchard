@@ -21,9 +21,9 @@ is missing or empty.
   speakers work. NetworkManager joins WPA2 networks and reconnects a few
   seconds after waking, and the screen follows the tablet's orientation.
   Speaker playback can stay stalled after waking until the sound modules
-  are reloaded. A Bluetooth keyboard pairs and types once the Bluetooth
-  controller is bound again after boot; at boot it starts without its
-  Patchram (BjoernSchilberg).
+  are reloaded. A Bluetooth keyboard pairs and types; until the kernel
+  takes OrchardLinux/linux#235, the Bluetooth controller starts without
+  its Patchram and has to be bound again after boot (BjoernSchilberg).
 - Every device with Broadcom Wi-Fi: the radio goes back to sleep 200 ms
   after traffic instead of staying awake for 2 s, which saves about 590 mW
   at idle on the iPad Pro 10.5-inch (grierj).
