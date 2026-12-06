@@ -162,10 +162,14 @@ How (each tried live first, then built into the image):
 ## Open work
 
 The iPad 3 is usable for light work now. Still to do:
-- **GPU:** the most important. The kernel side runs (power, Apple's microkernel, 2D fills, a render node), but there
-  is no userspace driver in Omarchy A yet. Project Cascadia's SGX Mesa ran the GLES2 suite on a J2A with linux#153
-  (above); shipping it needs mesa#32 (licence and rework open) and an ARMv7 Mesa package. It would speed up the
-  shell (Qt Quick) and video, not Firefox (WebRender needs GLES 3).
+- **GPU:** the most important. The kernel side is in orchard's kernel since
+  [linux#153](https://github.com/OrchardLinux/linux/pull/153) (power, Apple's microkernel, 2D fills, a render node,
+  frames shown by pointing the display controller at them), but there is no userspace driver in Omarchy A yet.
+  Project Cascadia's SGX Mesa ran the GLES2 suite on a J2A with linux#153 (above); shipping it needs mesa#32 (licence
+  and rework open, and the MP4 handled) and an ARMv7 Mesa package. It would speed up the shell (Qt Quick) and video,
+  not Firefox (WebRender needs GLES 3). J1 and J2 have no GPU firmware recipe yet: orchard's firmware tool reads
+  only IM4P kernelcaches from an IPSW, not the 32-bit IMG3 ones, so their `sgx543.fw` hashes could not be measured
+  from their own IPSWs.
 - **Sound:** the CS42L63 plays and records (above); the desktop has no audio session on this image yet.
 - **Camera:** [linux#140](https://github.com/OrchardLinux/linux/pull/140) and a firmware recipe for the H4ISP.
 - **Bluetooth:** the BCM4330B1 patchram scans BLE (above); it needs the recipe and the image path.

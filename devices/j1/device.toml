@@ -34,11 +34,11 @@ status = "supported"
 # with GCC 11.4 and the boot kit's config (README.md), but orchard's own clang
 # build has not booted on a J1 yet.
 [features]
-display = "untested" # simpledrm on iBoot's scanout, turned upright (rotation = <90>), as on the J2A; earlier a userspace dashboard drew to fb0 on the LCD.
+display = "untested" # The shared iPad 3 tree (linux#153): apple-sgx's display card in the native 2048x1536 landscape, each frame shown by pointing the display controller at it; seen working on J2A. Earlier a userspace dashboard drew to fb0 on the LCD.
 screen_off = "untested" # Power darkens the panel through the PMU WLED with the buttons of linux#152, as on J2A
 backlight = "untested" # PMU WLED, from Cascadia PR #35; not run on orchard's build.
-gpu_desktop = "missing"
-touch = "untested" # Z2 bootload from userspace, then multitouch contacts on event0.
+gpu_desktop = "missing" # The GPU node is in the shared iPad 3 tree (linux#153; the SGX543MP4 ran on J2A), but orchard has no GPU firmware recipe for J1 yet and the 32-bit SGX Mesa driver (OrchardLinux/mesa#32) is not in.
+touch = "untested" # Z2 bootload from userspace, then multitouch contacts on event0. The shared iPad 3 tree maps touch to the landscape screen (linux#153); seen working on J2A.
 buttons = "untested" # gpio-keys for Home, Hold, volume and the side switch from the shared iPad 3 tree (linux#152); seen working on J2A
 accelerometer = "untested" # linux#137, the shared iPad 3 tree; seen working on J2A.
 gyroscope = "untested" # linux#137, the shared iPad 3 tree; seen working on J2A.
