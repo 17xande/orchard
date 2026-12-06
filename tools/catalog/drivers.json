@@ -98,6 +98,8 @@
     ],
     "d21": [
       "accelerometer",
+      "audio_input",
+      "audio_output",
       "backlight",
       "battery",
       "bluetooth_audio",
@@ -113,6 +115,8 @@
     ],
     "d211": [
       "accelerometer",
+      "audio_input",
+      "audio_output",
       "backlight",
       "battery",
       "bluetooth_audio",
@@ -656,9 +660,16 @@
       "wifi"
     ],
     "n51": [
+      "accelerometer",
+      "audio_input",
       "audio_output",
       "backlight",
+      "battery",
+      "bluetooth_audio",
+      "bluetooth_input",
       "buttons",
+      "charging",
+      "gyroscope",
       "storage_read",
       "storage_write",
       "touch",
@@ -666,9 +677,16 @@
       "usb_serial"
     ],
     "n53": [
+      "accelerometer",
+      "audio_input",
       "audio_output",
       "backlight",
+      "battery",
+      "bluetooth_audio",
+      "bluetooth_input",
       "buttons",
+      "charging",
+      "gyroscope",
       "storage_read",
       "storage_write",
       "touch",

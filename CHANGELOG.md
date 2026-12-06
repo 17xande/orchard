@@ -118,6 +118,25 @@ is missing or empty.
   be allocated when memory runs short gets an error and recovers, instead
   of crashing at its next frame (upstream Mesa fix, brought in by
   brkosebay). Comes with the next Mesa update.
+- iPhone 5s (N51, N53): the battery level shows and the phone charges,
+  the loudspeaker and the microphone work, Bluetooth works with the
+  phone's own address (headsets, and Bluetooth LE devices show up in
+  scans), and the M7 motion coprocessor runs, so the accelerometer and
+  gyroscope work and the screen rotates with the phone (ashtonamory).
+- iPad mini 2 and iPad mini 3: the rear (5 MP) and front cameras work and
+  show up in PipeWire, with the camera firmware taken from the iPad's own
+  iOS (ricktav).
+- iPad Pro 2 (J120, J121, J207, J208): the rear 12 MP and front 7 MP
+  cameras and the flash work (grierj).
+- iPad 7 (Wi-Fi and Cellular): the rear 8 MP and front 1.2 MP cameras
+  work (ricktav).
+- iPhone 8 Plus (D211, D21): both speakers play in stereo, the bottom
+  loudspeaker and the earpiece, and the three microphones record
+  (BLTs-Ice).
+- Apple TV 4K (1st generation): a new device. It boots Linux from RAM
+  through its hidden diagnostics port (with a breakout cable): USB serial,
+  SSH over USB, the internal storage and gigabit Ethernet work, and its
+  Bluetooth comes up (Nokiazg).
 
 ## [0.3.24] - 2026-12-05
 
