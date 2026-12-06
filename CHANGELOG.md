@@ -13,6 +13,26 @@ is missing or empty.
 
 ### Devices
 
+- iPad 8 (Wi-Fi): the desktop runs. The first frame a desktop draws no
+  longer resets the tablet, and the touchscreen comes up and keeps working
+  while swiping and drawing. The A12 touch bus fix also covers the other
+  A12 and A12X devices (BjoernSchilberg).
+- Every device with Broadcom Wi-Fi: the radio goes back to sleep 200 ms
+  after traffic instead of staying awake for 2 s, which saves about 590 mW
+  at idle on the iPad Pro 10.5-inch (grierj).
+- Every A7 to A11 device: USB serial, SSH over USB and the USB gadget come
+  back after sleep instead of staying disconnected until a reboot (grierj).
+- Every device that charges through Orchard's Lightning charger driver:
+  charging no longer drops to 80 mA, and stays there until the cable is
+  plugged in again, while the device works hard (danlovaj).
+- iPad Pro 2 (J120, J121, J207, J208): full brightness stops at iOS's
+  maximum instead of overdriving the backlight, about 1 W less at full
+  brightness (johannSo).
+- iPad 5: the TSMC models (J71t, J72t) throttle only from 100 °C, as iOS
+  does, so long games and web pages keep full speed (WebGL: 50 to 60 fps);
+  full brightness on every iPad 5 stops at iOS's level; and the J71t sets
+  its battery charge current from battery temperature and voltage, as iOS
+  does (brkosebay).
 - iPad 2, iPad mini 1, iPad 3 and iPhone 5 (A5, A5X, A6): Mesa gets an
   OpenGL ES 2 driver for their PowerVR SGX543 GPU, Project Cascadia's,
   covering the A5's two cores, the A6's three and the A5X's four. Where the
