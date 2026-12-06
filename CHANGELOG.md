@@ -18,8 +18,9 @@ is missing or empty.
   the next Mesa update (johannSo; tested by grierj).
 - iPad Air 2 (J81, J82): the GPU driver runs the A8X's GPU with Apple's
   own firmware (compute, geometry and fragment jobs) for testers who boot
-  with `powervr.exp_hw_support=1`, and the boot loader hands it the GPU's
-  bridge settings from Apple's device tree (mattonik).
+  with `powervr.exp_hw_support=1`. Orchard builds that firmware from the
+  iPad's own iPadOS 15.8.8, and the boot loader hands the GPU its bridge
+  settings from Apple's device tree (mattonik).
 - iPhone 6s, 6s Plus and SE, iPad 5 and iPad Pro 9.7-inch and 12.9-inch
   (1st generation), on the GPU desktop: a GPU-heavy app, such as a WebGPU
   game in Firefox, can start its next frame while the GPU still finishes

@@ -33,7 +33,7 @@ status = "supported"
 display = "untested" # Display pipe (adbe) as on the J81, from the shared t7001-air2.dtsi (linux#166)
 screen_off = "untested"
 backlight = "untested"
-gpu_desktop = "missing"
+gpu_desktop = "missing" # as on the J81: the A8X GPU runs jobs with powervr.exp_hw_support=1 (linux#165), but Mesa does not draw the desktop on it yet; not run on this board
 touch = "untested"
 buttons = "untested"
 accelerometer = "untested" # the J81's M8 setup (apple-oscar, OrchardLinux/linux#32, firmware lib/firmware/apple/t7001-oscar.bin from the IPSW recipe) works on that board; the J82 shares its device tree and firmware image, but has not run it
