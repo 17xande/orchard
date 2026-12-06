@@ -26,6 +26,7 @@ recipe = "firmware.json" # Pins this board's public IPSW; converts nothing until
 
 [support]
 status = "supported"
+tested_by = ["ashtonamory"] # touch, buttons, Wi-Fi, battery, charging, speaker and microphone on RAM boots and installed Omarchy A (2026-12-03 to 12-05)
 
 # States: working, untested, missing, none (features.toml). Nothing here has run on
 # this board with Orchard: "untested" means a driver binds in its device tree
