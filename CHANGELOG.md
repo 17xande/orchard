@@ -17,10 +17,13 @@ is missing or empty.
   longer resets the tablet, and the touchscreen comes up and keeps working
   while swiping and drawing. The A12 touch bus fix also covers the other
   A12 and A12X devices (BjoernSchilberg).
-- iPad 8 (Wi-Fi): Wi-Fi, sleep, screen off, screen rotation, the speakers
-  and Bluetooth keyboards work. NetworkManager joins WPA2 networks and
-  reconnects a few seconds after waking; the screen follows the tablet's
-  orientation (BjoernSchilberg).
+- iPad 8 (Wi-Fi): Wi-Fi, sleep, screen off, screen rotation and the
+  speakers work. NetworkManager joins WPA2 networks and reconnects a few
+  seconds after waking, and the screen follows the tablet's orientation.
+  Speaker playback can stay stalled after waking until the sound modules
+  are reloaded. A Bluetooth keyboard pairs and types once the Bluetooth
+  controller is bound again after boot; at boot it starts without its
+  Patchram (BjoernSchilberg).
 - Every device with Broadcom Wi-Fi: the radio goes back to sleep 200 ms
   after traffic instead of staying awake for 2 s, which saves about 590 mW
   at idle on the iPad Pro 10.5-inch (grierj).
