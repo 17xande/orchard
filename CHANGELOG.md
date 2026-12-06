@@ -26,7 +26,12 @@ is missing or empty.
   longer falls back to copying frames, a failed copy no longer shows the
   boot logo, and the GPU starts when the first app opens it even if its
   firmware was not readable yet at boot (brkosebay).
-
+- iPhone 8 (Global): the touchscreen works the way it does on the iPhone 8
+  (GSM): it has the same controller, and 0xthe13's own working driver
+  showed the Global model needs the GSM model's touch protocol. With touch
+  working, owners can also set up Wi-Fi on the phone. Wi-Fi uses the same
+  shared port as on the iPhone 8 Plus, and 0xthe13's driver confirmed its
+  power and pins (0xthe13).
 - iPad Pro 2 (J120, J121, J207, J208): the desktop draws on the GPU, through
   Zink on the A10X's PowerVR GPU, without any extra boot option. Comes with
   the next Mesa update (johannSo; tested by grierj).
