@@ -141,6 +141,34 @@ is missing or empty.
   usable volume. The CS42L81 codec's speaker gain is set to -6 dB instead of
   its quiet -24 dB default, and the volume slider works on top of it
   (ozz1ee-dev).
+- iPad Pro 9.7-inch (J127, J128): it charges from Lightning at what the
+  source allows, up to 2.4 A: USB-C chargers, Apple and Anker bricks,
+  BC1.2 chargers and computers are each told apart. On the iPad Pro 2,
+  wall chargers no longer stay at 80 mA (danlovaj).
+- iPad Pro 9.7-inch and iPad Pro 2: a charger that drops out under load
+  is held 200 mA lower until it is unplugged, instead of falling to 80 mA
+  and climbing back every ten seconds or so, which charges faster.
+- iPad Pro 9.7-inch (J127, J128): all four speakers play, the headphone
+  jack works with plug detection, and video decodes in hardware (H.264
+  and HEVC) (danlovaj).
+- iPad Pro 2 (J120, J121, J207, J208): sleep no longer hangs with
+  Bluetooth turned off (grierj).
+- iPad Pro 2 and every other device whose sensors run on the AOP
+  co-processor: the sensors, auto-rotation and microphones come up on
+  every boot, instead of failing on most boots (grierj).
+- iPad Pro 2: the storage link saves power when idle, about 330 mW less;
+  the iPhone 7 and iPad 6 and 7 get storage link power saving too (grierj).
+- iPad Pro 2: `orchard launch` starts the installed system instead of
+  stopping at a black screen (johannSo).
+- Every A7 and A8 device: scrolling and redraws are much smoother, about
+  three times the frame rate when scrolling a terminal on an iPad mini 2
+  (cDurham).
+- iPhone 6s, iPhone 6s Plus and iPhone SE: the backlight goes dark when
+  the screen blanks or the desktop turns the display off, and comes back
+  at the same level; the iPads on the same display driver turn the
+  backlight off with the display too (jeroentrappers).
+- iPhone 7: changing colour settings, such as night light, before the
+  first frame no longer flashes a black or garbage picture (paulscalise1).
 
 ## [0.3.24] - 2026-12-05
 
