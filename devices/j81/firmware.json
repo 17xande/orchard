@@ -147,6 +147,12 @@
         "rootfs": "usr/standalone/firmware/oscar/coremotion-oscar2-ipad5b.image"
       },
       "sha256": "0632ab469645a70135958d9b214d6138dee6764a700263989fc302dd5b8300c5"
+    },
+    "adc-athena.bin.gz": {
+      "ipsw": {
+        "rootfs": "System/Library/PrivateFrameworks/H6ISPServices.framework/adc-athena.bin.gz"
+      },
+      "sha256": "6f3625a0352e08b598f9607c9d97560cb08b0e2ce4d62f8644818939378fc35e"
     }
   },
   "outputs": [
@@ -374,6 +380,16 @@
         {
           "step": "agx-g4p-border-from-kernelcache@1",
           "input": "kernelcache"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/isp-s5l8960x.bin",
+      "sha256": "d2775f8db51adbf391a4cacb4da0030917d12dd1c39367963359b4051669ed45",
+      "steps": [
+        {
+          "step": "gunzip@1",
+          "input": "adc-athena.bin.gz"
         }
       ]
     }
