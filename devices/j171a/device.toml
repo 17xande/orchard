@@ -26,23 +26,23 @@ recipe = "firmware.json" # iPadOS 17.7: Wi-Fi, Bluetooth, touch, AOP, PMP (iPadO
 
 [support]
 status = "supported"
+tested_by = ["BjoernSchilberg"] # RAM boots and installed Omarchy A on an iPad 8 (iPad11,6), 2026-12-05
 
-# States: working, untested, missing, none (features.toml). Nothing here has run on
-# this board with Orchard: "untested" means a driver binds through the shared A12
-# device tree, as it does on the iPhone XR.
+# States: working, untested, missing, none (features.toml). "untested" means a
+# driver binds through the shared A12 device tree, as it does on the iPhone XR.
 [features]
-display = "untested" # Boot loader's framebuffer, shared A12 file
+display = "working" # H11P display: modetest -s, -a -s and -s -P complete and the Omarchy desktop (labwc, Firefox) runs; the first mode set no longer resets the SoC (BjoernSchilberg, linux#205)
 screen_off = "untested" # omarchy-powerd darkens the PMIC backlight
 backlight = "untested" # PMIC D2652 level at 0x1e00, capped where iOS stops (shared A12 iPad file)
 gpu_desktop = "missing"
-touch = "untested" # apple_z2 on SPI3 (K1F19,9), firmware from iPadOS 17.7, calibrations from the ADT
+touch = "working" # apple_z2 on SPI3 (K1F19,9) at 2.67 MHz: 4606 frames in 50 s of swiping and 3426 in 45 s of drawing without a failed read on installed Omarchy A (BjoernSchilberg, linux#206)
 buttons = "untested" # power and volume-up through the SMC, volume-down on AP GPIO 137
 accelerometer = "untested" # on the AOP; mount matrix not measured yet
 gyroscope = "untested" # on the AOP; mount matrix not measured yet
 light_sensor = "missing"
 touch_id = "missing"
-storage_read = "untested"
-storage_write = "untested"
+storage_read = "working" # installed Omarchy A boots and runs from internal storage (BjoernSchilberg, linux#206 test)
+storage_write = "working" # Omarchy A installed to internal storage (BjoernSchilberg, linux#206 test)
 wifi = "untested" # BCM4355 C1 (magnoliaa), firmware from iPadOS 17.7
 bluetooth_input = "untested" # BCM4355 C1 on UART1, Patchram by the Wi-Fi module's vendor
 bluetooth_audio = "missing"
