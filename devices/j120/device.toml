@@ -33,7 +33,7 @@ tested_by = ["tompta1", "johannSo"]
 # integration changed since. "untested" means a driver binds in its device tree.
 [features]
 display = "working" # boot framebuffer (simpledrm); refresh 120, 60, 48, 30 or 24 Hz (48/30/24 Hz from linux#173, verified on the J207)
-screen_off = "missing"
+screen_off = "untested" # apple_pmic_bl + omarchy-powerd darkens and restores the panel, as verified on the J207
 backlight = "working"
 gpu_desktop = "working" # PowerVR Apple A10X through Zink, Labwc composites on the GPU, omarchy-gpu-probe passes, the GPU runtime-suspends at idle, no GPU errors in the kernel log (johannSo, linux#174, linux#188, mesa#58, 2026-12-05)
 touch = "working" # apple_z2 K1, K1F18,3
