@@ -32,11 +32,11 @@ status = "supported"
 # (tools/catalog/drivers.json), plus the display's boot console.
 [features]
 display = "untested"
-screen_off = "missing"
+screen_off = "untested" # the N51's device tree (s5l8960x-5s.dtsi), where omarchy-powerd darkens and lights the panel
 backlight = "untested"
 gpu_desktop = "untested" # the desktop draws in software by default; with powervr.exp_hw_support=1 the GPU driver binds on every A7 with the unit's own performance rows from m1n1, held in state 1 (OrchardLinux/linux#38), as on the J85; not yet run on this board
 touch = "untested" # the N51's touchscreen: same kernelcache personality (multi-touch,n51) and identical mtprops (C1F57,3); working on the N51, not yet run on this board
-buttons = "untested"
+buttons = "untested" # the N51's gpio-keys (s5l8960x-5s.dtsi), where all five work
 accelerometer = "missing"
 gyroscope = "missing"
 light_sensor = "missing"
