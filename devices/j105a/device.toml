@@ -27,11 +27,12 @@ recipe = "firmware.json" # Pins the tvOS 14.0.2 full OTA (Apple publishes no IPS
 
 [support]
 status = "supported"
+tested_by = ["Nokiazg"] # RAM boots through the palera1n route with hardware-check (2026-12-05, README.md)
 
-# States: working, untested, missing, none (features.toml). Nothing here has run
-# on this board yet: "untested" means a driver binds in its device tree, which
-# shares the storage, PMICs and boot framebuffer with the iPad Pro 2 (J120,
-# J207). Ethernet has no feature key; README.md tracks it.
+# States: working, untested, missing, none (features.toml). "working" was seen
+# on Nokiazg's J105a from RAM (2026-12-05); "untested" means a driver binds in
+# its device tree, which shares the storage, PMICs and boot framebuffer with
+# the iPad Pro 2 (J120, J207). Ethernet has no feature key; README.md tracks it.
 [features]
 display = "untested" # boot framebuffer (simpledrm) on HDMI: DisplayPort through an MCDP29xx converter the boot loader sets up
 screen_off = "missing"
