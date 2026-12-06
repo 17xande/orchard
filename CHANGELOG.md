@@ -13,6 +13,20 @@ is missing or empty.
 
 ### Devices
 
+- iPad 3: the GPU switches on, and the screen shows each finished frame
+  through the GPU's display controller instead of copying it. The screen,
+  the boot console, touch and auto-rotation now share one landscape layout,
+  so touch and rotation follow the screen in both orientations. The desktop
+  draws on the GPU once Mesa's 32-bit GPU driver ships (alistairreay).
+- iPhone 5: the kernel drives the A6's GPU with the firmware from the
+  phone's own iOS, offers it to apps, and changes frames in the screen's
+  vertical blank, without tearing. The desktop draws on it once Mesa's
+  32-bit GPU driver ships (brkosebay).
+- iPad mini (1st generation), iPad 3 and iPhone 5: turning the screen no
+  longer falls back to copying frames, a failed copy no longer shows the
+  boot logo, and the GPU starts when the first app opens it even if its
+  firmware was not readable yet at boot (brkosebay).
+
 - iPad Pro 2 (J120, J121, J207, J208): the desktop draws on the GPU, through
   Zink on the A10X's PowerVR GPU, without any extra boot option. Comes with
   the next Mesa update (johannSo; tested by grierj).

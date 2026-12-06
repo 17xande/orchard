@@ -74,6 +74,10 @@ Wi-Fi MAC address that goes into the nvram.
 
 ## Open work
 
+- GPU: the SGX543MP4 node is in the shared iPad 3 tree
+  ([linux#153](https://github.com/OrchardLinux/linux/pull/153), run on a J2A).
+  A recipe for `apple/sgx543.fw` needs orchard's firmware tool to read the
+  32-bit IMG3 kernelcache of an IPSW; it reads only IM4P ones today.
 - Boot orchard's clang build on the J1: find the loader's decompressor hooks
   for a clang zImage.
 - Cascadia [PR #35](https://github.com/rzxvx/Project-Cascadia/pull/35) and

@@ -13,3 +13,4 @@ stages = ["iBSS", "iBEC"]
 platform = "J1 on a Cascadia-based build (Linux 6.12 from RAM)"
 stages = "J1 boot chain from 9.3.5 / 13G36: kloader starts iBSS, then iBEC (devices/j1/README.md)"
 usb_phy = "J1 retains the S5L8940X PHY/controller compatibles; their path now also switches PMGR +0x1080/+0x1098 (S5L8940X offsets, not fatal) and programs a powered-down PHY, as Cascadia ad28ba4 does; awaits a J1 regression boot (docs/bring-up/p105-usb-handoff.md). Wi-Fi uses the separate apple,s5l8945x-usb1-phy."
+gpu = "SGX543MP4 through the shared apple-sgx driver (the A5's microkernel build, compatible apple,s5l8945x-sgx with the A5 fallback, linux#153): on a J2A all 4 cores came up (rev 1.2.2), the microkernel ran, 20 of 20 2D fills passed, and frames were shown by pointing the display controller at them (devices/j2a/README.md)."

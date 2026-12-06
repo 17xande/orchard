@@ -46,7 +46,10 @@ It also takes the GPU's microkernel out of the kernelcache:
 A6's GPU kext is another build than the A5's (class `SGXDriver543RC2`,
 `__data` 0x14eb4 and `__const` 0x300 bytes), so the A6 has its own file
 and the kernel driver its own offsets into it. It needs a tools release
-whose step takes that class.
+whose step takes that class. The kernel driver for it is in orchard's kernel
+since [linux#209](https://github.com/OrchardLinux/linux/pull/209) (Berkay's
+[linux#61](https://github.com/OrchardLinux/linux/pull/61)); the desktop draws
+on the GPU once the 32-bit SGX Mesa driver ships (mesa#32).
 
 For Mesa on kernel UAPI 3 the same peripheral recipe takes 168 bytes of the
 GL event program from the 12H321 system volume. The installer writes the
@@ -66,4 +69,7 @@ proximity calibration separately through the device tree.
 
 The iPhone5,1 (N41) is the same phone without the CDMA bands, which Linux
 does not drive. `s5l8950x-n41.dts` uses the same include, but no N41 has run
-it.
+it. Its GPU is in that include too; it has no GPU firmware recipe yet, because
+orchard's firmware tool reads only IM4P kernelcaches from an IPSW, not the
+32-bit IMG3 ones, so the hash of N41's `sgx543-s5l8950x.fw` could not be
+measured from its own IPSW.
