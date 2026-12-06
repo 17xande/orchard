@@ -151,6 +151,15 @@
       "usb_serial",
       "wifi"
     ],
+    "j105a": [
+      "bluetooth_audio",
+      "bluetooth_input",
+      "storage_read",
+      "storage_write",
+      "usb_network",
+      "usb_serial",
+      "wifi"
+    ],
     "j120": [
       "accelerometer",
       "audio_input",

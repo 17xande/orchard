@@ -135,8 +135,8 @@ is missing or empty.
   (BLTs-Ice).
 - Apple TV 4K (1st generation): a new device. It boots Linux from RAM
   through its hidden diagnostics port (with a breakout cable): USB serial,
-  SSH over USB, the internal storage and gigabit Ethernet work, and its
-  Bluetooth comes up (Nokiazg).
+  SSH over USB and the internal storage work, and its Ethernet port and
+  Bluetooth come up (Nokiazg).
 
 ## [0.3.24] - 2026-12-05
 

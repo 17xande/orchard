@@ -52,6 +52,7 @@ Every device Orchard installs on. ✅ works · ❌ doesn't work yet · – no su
 | [iPhone 7 (Qualcomm)](devices/d10.md) | A10 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | – |
 | [iPhone 7 Plus (Intel)](devices/d111.md) | A10 | ✅ | 🤔 | ✅ | ✅ | 🤔 | 🤔 | ✅ | 🤔 | ✅ | [tisDDM](https://github.com/tisDDM), [kfei](https://github.com/kfei) |
 | [iPhone 7 Plus (Qualcomm)](devices/d11.md) | A10 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | – |
+| [Apple TV 4K (1st generation)](devices/j105a.md) | A10X | 🤔 | ❌ | – | ❌ | 🤔 | ❌ | – | 🤔 | – | [Nokiazg](https://github.com/Nokiazg) |
 | [iPad Pro (10.5-inch, Cellular)](devices/j208.md) | A10X | ✅ | 🤔 | ✅ | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | – |
 | [iPad Pro (10.5-inch, Wi-Fi)](devices/j207.md) | A10X | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [grierj](https://github.com/grierj) |
 | [iPad Pro 2 (12.9-inch, Cellular)](devices/j121.md) | A10X | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | – |
@@ -101,7 +102,7 @@ Which A9 do I have? iOS doesn't show it. In DFU mode, `orchard install` names th
 | A9 | S8003 | `0x8003` | twister | 16384 | apple-16k | iBSS + iBEC | – | 5 | 5 | 5 |
 | A9X | S8001 | `0x8001` | twister | 16384 | apple-16k | iBSS + iBEC | – | 4 | 4 | 4 |
 | A10 | T8010 | `0x8010` | hurricane | 16384 | apple-16k | iBSS | – | 8 | 8 | 8 |
-| A10X | T8011 | `0x8011` | hurricane | 16384 | apple-16k | iBSS | – | 4 | 4 | 4 |
+| A10X | T8011 | `0x8011` | hurricane | 16384 | apple-16k | iBSS | – | 5 | 5 | 5 |
 | A11 | T8015 | `0x8015` | monsoon | 16384 | apple-16k | iBSS | – | 6 | 6 | 6 |
 | A12 | T8020 | `0x8020` | vortex | 16384 | apple-16k | iBSS | – | 10 | 10 | 10 |
 | A12X | T8027 | `0x8027` | vortex | 16384 | – | iBSS | – | 12 | 0 | 0 |
@@ -169,6 +170,7 @@ Which A9 do I have? iOS doesn't show it. In DFU mode, `orchard install` names th
 | A10 | iPad 7 (Cellular) | `j172` | iPad7,12 | supported | yes | checkm8-pongo | yes | yes | 21H16 |
 | A10 | iPad 6 (Wi-Fi) | `j71b` | iPad7,5 | supported | yes | checkm8-pongo | yes | yes | 21H461 |
 | A10 | iPad 6 (Cellular) | `j72b` | iPad7,6 | supported | yes | checkm8-pongo | yes | yes | 21H461 |
+| A10X | Apple TV 4K (1st generation) | `j105a` | AppleTV6,2 | supported | yes | checkm8-pongo | yes | yes | – |
 | A10X | iPad Pro 2 (12.9-inch, Wi-Fi) | `j120` | iPad7,1 | supported | yes | checkm8-pongo | yes | yes | 21H461 |
 | A10X | iPad Pro 2 (12.9-inch, Cellular) | `j121` | iPad7,2 | supported | yes | checkm8-pongo | yes | yes | 21H461 |
 | A10X | iPad Pro (10.5-inch, Wi-Fi) | `j207` | iPad7,3 | supported | yes | checkm8-pongo | yes | yes | 21H461 |
