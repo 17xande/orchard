@@ -30,6 +30,41 @@ is missing or empty.
   touch after a pause of up to 10 seconds answers in about 35 ms instead of
   about 100 ms, because the GPU stays powered for 10 seconds after the last
   frame, as on the A8 (cDurham).
+- iPhone 6, 6 Plus, 6s, 6s Plus and SE, iPod touch 6, iPad mini 4, iPad
+  Air 2, iPad 5 and iPad Pro 9.7-inch and 12.9-inch (1st generation), on
+  the GPU desktop: Google Maps in Firefox draws the whole map (roads,
+  areas, water, buildings) instead of only labels and pins. Comes with the
+  next Mesa update (brkosebay).
+- The same A8 and A9 devices, on the GPU desktop: game shaders that the
+  driver refused before now compile, so the parts of a scene they draw
+  (seen in Need for Speed Most Wanted's WebGL port) no longer go missing,
+  and small mipmap levels no longer pick up stale pixels. Comes with the
+  next Mesa update (brkosebay).
+- iPhone 6s, 6s Plus and SE, iPad 5 and iPad Pro 9.7-inch and 12.9-inch
+  (1st generation), on the GPU desktop: WebGPU in Firefox works; pages
+  render instead of stopping with "device lost" before the first frame,
+  and WebGPU games skip clear passes that a later pass overwrites anyway.
+  Comes with the next Mesa update (brkosebay, jeroentrappers).
+- Every device on the GPU desktop (A7 to A10): the desktop gives back the
+  memory of windows that have closed or resized after about 2 seconds,
+  instead of keeping up to 32 of their buffers. On an iPad 5 this freed
+  about 59 MB. Comes with the next Mesa update (brkosebay, cDurham).
+- The A8, A8X, A9 and A10 devices on the GPU desktop (iPhone 6 to 7 Plus,
+  iPhone SE, iPod touch 6 and 7, iPad mini 4, iPad Air 2, iPad 5 to 7 and
+  the iPad Pro 9.7-inch and 12.9-inch (1st generation)): every OpenGL
+  window, the desktop shell included, keeps 2 screen buffers instead of 4,
+  as on the A7: about 50 MB less memory for the shell alone, at the same
+  frame rate. Comes with the next Mesa update (brkosebay).
+- The A7, A8 and A9 devices, on the GPU desktop: Firefox rebuilds far fewer
+  GPU render targets while scrolling (about 80 % fewer on YouTube), GPU
+  memory left over from renders that stopped is given back after 2
+  seconds, and WebGL games with S3TC textures no longer keep a second copy
+  of every texture in memory (an estimated 90 to 170 MB in Need for Speed
+  Most Wanted). Comes with the next Mesa update (brkosebay).
+- Every device using OpenGL on Wayland: an app whose window buffer can't
+  be allocated when memory runs short gets an error and recovers, instead
+  of crashing at its next frame (upstream Mesa fix, brought in by
+  brkosebay). Comes with the next Mesa update.
 
 ## [0.3.24] - 2026-12-05
 
