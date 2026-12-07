@@ -11,6 +11,8 @@ install and run the full Omarchy A desktop
 ([compatibility](compatibility.md#does-my-device-work)).
 The [iPad 8 (J171a, J172a)](bring-up/j171a.md) page lists what is ready for
 its first boot.
+USB host over Lightning on the A12 is researched, not built:
+[USB host on the A12](bring-up/usb-host-a12.md).
 
 ## 1. Get the tool
 

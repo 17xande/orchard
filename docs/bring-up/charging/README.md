@@ -17,6 +17,7 @@ Reference files:
 | [brickid.md](brickid.md) | Apple USB-A divider table, port-type (BC1.2) table, measured signatures |
 | [usb-c.md](usb-c.md) | USB-C CC measurement, thresholds, iPadOS policy caps, Rp changes, PD lead |
 | [ios-firmware.md](ios-firmware.md) | How the iPadOS kernelcache was read, address anchors, iOS runtime observation |
+| [../usb-host-a12.md](../usb-host-a12.md) | USB host over Lightning on the A12: the Tristar on the AP's own I²C block, the FAN53740 accessory power, the plan |
 | [measurements.md](measurements.md) | Summarized hardware logs: current trials, signatures, events, latencies |
 | [experiments.md](experiments.md) | Open experiments and the per-device menu |
 
