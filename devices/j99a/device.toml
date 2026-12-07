@@ -57,4 +57,4 @@ usb_host = "missing"
 audio_output = "missing"
 audio_input = "missing"
 camera = "missing"
-video_decode_hevc = "missing"
+video_decode_hevc = "missing" # the kernel enables the VXD on every A9X (linux#134), but this board's firmware recipe has no vxd-deva.bin yet
