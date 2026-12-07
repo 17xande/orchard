@@ -86,6 +86,7 @@ startup and diagnostics in an example's `init` and `rootfs/`.
 | Identity, boot method, firmware recipe, feature states | orchard: `devices/BOARD/device.toml`, `firmware.json` |
 | Device tree, drivers | linux: the chip's shared `.dtsi` (on for every board with the hardware), the board's `.dts` only for what really differs |
 | Boot loader | m1n1 |
+| GPU kernel driver and Mesa | linux and mesa: which backend drives which chip, and how a feature moves between them, is in [the GPU porting guide](bring-up/gpu/porting.md) |
 
 `device.toml` fills in `[kernel]`, `[boot]`, `[firmware]`, `[support]` and
 `[features]` as bring-up goes. Installing becomes available by itself once the
