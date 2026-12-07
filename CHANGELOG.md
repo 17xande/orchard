@@ -85,6 +85,21 @@ is missing or empty.
 - iPhone 5: USB networking (SSH, file copies, downloads over the cable) is
   faster and no longer stalls at the end of a transfer (brkosebay).
 - iPhone 5: the built-in loudspeaker plays sound (brkosebay).
+- iPhone 5: the screen brightness can be changed, the touch screen, the
+  Home, Hold and Volume buttons and the ringer switch work, the battery
+  shows its charge, voltage and temperature, the phone charges from USB,
+  and the accelerometer and gyroscope report motion. Wi-Fi and Bluetooth
+  come up. Omarchy A's iPhone 5 brightness curve now has a backlight to
+  drive (brkosebay).
+- iPhone 5: Linux reads the built-in flash, read-only, and can mount the
+  iOS System partition (brkosebay).
+- iPhone 5: the CPU speed follows the load (brkosebay).
+- iPhone 5: the front and rear cameras capture video (brkosebay).
+- iPhone 5 and iPad mini (1st generation): a touch controller that stalls is
+  restarted a second later, and a finger left stuck down is lifted
+  (brkosebay).
+- iPhone 5 (GSM): Orchard builds for it too, with the same kernel and
+  device tree as the iPhone 5 (Global).
 - iPhone 6s Plus: the built-in microphones record in the desktop, with a
   +26 dB boost in their UCM profile (the codec has no microphone gain). The
   iPhone 6s shares the profile (ricktav).
