@@ -29,6 +29,10 @@ is missing or empty.
 - iPad 6 and 7 and iPhone 7: desktop graphics are back at full speed,
   about twice as fast in some apps, while browsers' WebGL keeps its safety
   checks. Comes with the next Mesa update (brkosebay).
+- Every Apple GPU: after the GPU restarts because a job hung, the device
+  stays usable instead of refusing new work. On A7 to A9, depth and stencil
+  memory a frame never loads is no longer allocated up front. Comes with the
+  next Mesa update.
 - iPhone XS, XS Max and XS Max (China): the screen follows the phone's
   orientation. The always-on processor now runs its firmware from the
   IPSW and serves the accelerometer, gyroscope, compass, barometer and
