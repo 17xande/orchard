@@ -125,6 +125,17 @@ is missing or empty.
   seconds, and WebGL games with S3TC textures no longer keep a second copy
   of every texture in memory (an estimated 90 to 170 MB in Need for Speed
   Most Wanted). Comes with the next Mesa update (brkosebay).
+- Every device on the GPU desktop (A7 to A10X): GTK 4 windows, such as
+  GNOME Web's, use less GPU memory. A window that was resized no longer
+  keeps its old buffers, and a window keeps 2 screen buffers instead of 4,
+  at the same frame rate. On an iPad mini 2 with GNOME Web this left about
+  80 MB more memory free. Comes with the next Mesa update (cDurham).
+- iPad 6 and 7 (A10) and iPad Pro 2 (A10X), on the GPU desktop: Chromium
+  draws WebGL, WebGPU and its pages on the GPU, and graphics are much
+  faster. On an iPad 6 the WebGL Aquarium runs at 31 instead of 17 frames
+  per second with 5,000 fish, and WebGPU samples at 60. Compiled shaders
+  are kept on disk, so pages load faster the second time. Comes with the
+  next Mesa update (ecooxai).
 - Every device using OpenGL on Wayland: an app whose window buffer can't
   be allocated when memory runs short gets an error and recovers, instead
   of crashing at its next frame (upstream Mesa fix, brought in by
