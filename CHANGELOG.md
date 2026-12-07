@@ -38,6 +38,9 @@ is missing or empty.
   such as a big initramfs, finish instead of stalling, reads from m1n1 of
   any size return the right data, and replies of certain sizes no longer
   hang the host (Etienne-T).
+- iPhone XR, XS, XS Max and iPad 8: USB serial and SSH over USB come back
+  after sleep. The USB controller is set up again on wake, as iOS does,
+  instead of staying off until a reboot.
 - iPhone XS Max: Omarchy A installs and starts from a usbliter8 board, with
   the display, touch, the buttons, internal storage, battery, charging and
   SSH over USB. Sleep doesn't work yet.
