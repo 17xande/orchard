@@ -13,6 +13,10 @@ is missing or empty.
 
 ### Devices
 
+- iPad 8 and iPhone XR: the GPU desktop is smoother. The kernel now tells
+  the GPU firmware when work is coming, as iOS does, so the GPU stays
+  powered while it has work instead of waiting up to 16 ms to power back
+  up for every drawing step (BjoernSchilberg).
 - iPad 6, iPad 7, iPhone 7, iPhone 7 Plus and iPod touch 7 (A10): the
   CPUs slow down from 80 °C instead of running flat out until the device
   resets itself. Under a long load on both cores an iPad 7 held 78-80 °C at
