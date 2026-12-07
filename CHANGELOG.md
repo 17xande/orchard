@@ -13,6 +13,19 @@ is missing or empty.
 
 ### Devices
 
+- iPhone XS, XS Max and XS Max (China): the screen follows the phone's
+  orientation. The always-on processor now runs its firmware from the
+  IPSW and serves the accelerometer, gyroscope, compass, barometer and
+  light sensor (17xande).
+- iPhone XS, XS Max and XS Max (China): the earpiece, the bottom
+  loudspeaker and the microphone work, with the XR's audio setup and the
+  codec's speaker-protection firmware from the IPSW (17xande).
+- iPhone 6s, 6s Plus, SE, iPad 5 and the A9X iPad Pros: the storage link
+  saves power when idle, about 85 mW on the iPhone 6s (FarzadHayat).
+- iPad Air 2: 3D work on the GPU is about 2.8 times faster. With the next
+  Mesa update, depth is also stored and reloaded correctly, the desktop
+  renders through Zink, and Firefox's WebRender no longer draws black
+  windows (thtro).
 - iPad 8 and every other device whose Bluetooth firmware depends on the
   Wi-Fi module's maker: Bluetooth loads its proper firmware at boot without
   a manual rebind, and the iPad Pro 2 models no longer lose Bluetooth when

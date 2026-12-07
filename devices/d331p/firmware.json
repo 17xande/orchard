@@ -164,6 +164,18 @@
         "zip": "Firmware/D331p_Multitouch.im4p"
       },
       "sha256": "8c64c3ce1e1f088801cd72528bcb4a56dd08f73677f7352081df11729f5834d3"
+    },
+    "aop.im4p": {
+      "ipsw": {
+        "zip": "Firmware/AOP/aopfw-iphone11aop.RELEASE.im4p"
+      },
+      "sha256": "683460b2c37a07ae2082217601849b422bf951a4131bc4b21b0261ada35942b4"
+    },
+    "D331P_CallanFirmware.im4p": {
+      "ipsw": {
+        "zip": "Firmware/D331P_CallanFirmware.im4p"
+      },
+      "sha256": "d7d893f17f361412925e06a9f6d56402fe468c0cb468b2b539a7c3bc6c27db40"
     }
   },
   "outputs": [
@@ -428,6 +440,29 @@
         {
           "step": "hidspi-from-mtfw@1",
           "profile": "C1R1FC1,1"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/aop-iphone11.bin",
+      "sha256": "c0ac94eb26f1e48f79c37e648cd6e3cfad64fc51a96e464818f03c294afbdf43",
+      "steps": [
+        {
+          "step": "im4p-payload@1",
+          "input": "aop.im4p"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/cs42l75-clp.bin",
+      "sha256": "82f084374f16e00a0737b8c40e4c273ba7ab93896e810ad4cc65e5a1419125ef",
+      "steps": [
+        {
+          "step": "im4p-payload@1",
+          "input": "D331P_CallanFirmware.im4p"
+        },
+        {
+          "step": "cs42l75-clp@1"
         }
       ]
     }

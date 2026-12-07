@@ -23,7 +23,7 @@ platform = "apple-16k"
 dtb = "t8020-d331" # arch/arm64/boot/dts/apple/<dtb>.dtb
 
 [firmware]
-recipe = "firmware.json" # iOS 17.7: BCM4377 Wi-Fi and Bluetooth (iOS 18's system image is encrypted)
+recipe = "firmware.json" # iOS 17.7: BCM4377 Wi-Fi and Bluetooth, the touchscreen, the AOP (aopfw-iphone11aop) and the CS42L75 speaker-protection firmware (iOS 18's system image is encrypted)
 
 [support]
 status = "supported"
@@ -38,9 +38,9 @@ backlight = "untested" # apple,dsi-bl, shared with the iPhone XS Max through t80
 gpu_desktop = "missing"
 touch = "untested" # apple_hidspi_ts XS variant (the iPhone X's controller), firmware from iOS 17.7
 buttons = "untested" # macsmc-input, shared A12 file
-accelerometer = "missing"
-gyroscope = "missing"
-light_sensor = "untested" # CT721 on the AOP's I2C, raw counts
+accelerometer = "untested" # on the AOP, shared t8020-xs.dtsi (linux#225); seen working on the iPhone XS Max
+gyroscope = "untested" # on the AOP, shared t8020-xs.dtsi (linux#225); seen working on the iPhone XS Max
+light_sensor = "untested" # CT721 through the AOP's als service (apple_aop_als, linux#224); seen working on the iPhone XS Max
 touch_id = "none" # Face ID
 storage_read = "untested"
 storage_write = "untested"
@@ -56,7 +56,7 @@ resume = "untested"
 usb_serial = "untested"
 usb_network = "untested"
 usb_host = "missing"
-audio_output = "missing"
-audio_input = "missing"
+audio_output = "untested" # card "iPhone XS Max Speakers", the XR's wiring through t8020-iphone-audio.dtsi (linux#226); seen working on the iPhone XS Max
+audio_input = "untested" # the CS42L75's microphones, as on the XR (linux#226); seen working on the iPhone XS Max
 camera = "missing"
 video_decode_hevc = "missing"
