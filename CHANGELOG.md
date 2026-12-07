@@ -13,6 +13,31 @@ is missing or empty.
 
 ### Devices
 
+- iPad 8 and every other device whose Bluetooth firmware depends on the
+  Wi-Fi module's maker: Bluetooth loads its proper firmware at boot without
+  a manual rebind, and the iPad Pro 2 models no longer lose Bluetooth when
+  the Wi-Fi driver starts late. Devices with one firmware for every module,
+  such as the iPad 6, iPad 5 and Apple TV 4K, skip the extra Bluetooth
+  restart (BjoernSchilberg).
+- iPhone XS Max: the desktop draws on the GPU (17xande).
+- iPhone XS, XS Max and XS Max (China): Bluetooth stays on over sleep, and
+  the screen lights in under 0.1 s after a wake instead of 2 s (17xande).
+- iPhone XS Max: the touchscreen answers about 1.4 s after a wake instead
+  of 2.7 s. The iPhone X, XR, XS, 11 and 12 touchscreens get the same
+  start-up sequence (17xande).
+- iPad Air: the panel switches off in sleep, so the tablet draws about
+  190 mA asleep instead of about 340 mA (ricktav).
+- iPhone 6s and every other device whose sensors run on the AOP (A9, A10
+  and A12): an open rotation sensor no longer wakes the device about 30
+  times a second in sleep (FarzadHayat).
+- Every 64-bit device (A7 and later): idle I2C controllers power down
+  between transfers, which saves power at idle (FarzadHayat).
+- iPad 6: units whose USB serial name comes out at exactly 64 bytes launch
+  again instead of failing with "no serial port for the device" (pawelwos).
+- Every A7 to A12 device and the 32-bit devices: large RAM-boot uploads,
+  such as a big initramfs, finish instead of stalling, reads from m1n1 of
+  any size return the right data, and replies of certain sizes no longer
+  hang the host (Etienne-T).
 - iPhone XS Max: Omarchy A installs and starts from a usbliter8 board, with
   the display, touch, the buttons, internal storage, battery, charging and
   SSH over USB. Sleep doesn't work yet.
@@ -35,9 +60,8 @@ is missing or empty.
 - iPad 8 (Wi-Fi): Wi-Fi, sleep, screen off, screen rotation, the
   gyroscope and the speakers work. NetworkManager joins WPA2 networks and
   reconnects a few seconds after waking, and the screen follows the
-  tablet's orientation. A Bluetooth keyboard pairs and types; until the kernel
-  takes OrchardLinux/linux#235, the Bluetooth controller starts without
-  its Patchram and has to be bound again after boot (BjoernSchilberg).
+  tablet's orientation. A Bluetooth keyboard pairs and types
+  (BjoernSchilberg).
 - iPad 8: the speakers play after every wake instead of staying silent
   until the sound modules are reloaded (BjoernSchilberg).
 - iPad Air 2: writing to storage right after a wake finishes at once

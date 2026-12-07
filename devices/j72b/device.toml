@@ -27,6 +27,7 @@ recipe = "firmware.json" # Relative to this device.toml; public recipe, not firm
 
 [support]
 status = "supported"
+tested_by = ["pawelwos"] # m1n1#27: orchard launch --palera1n starts the installed Omarchy A from storage; the m1n1 proxy enumerates in under a second with its 64-byte serial string (2026-12-06)
 
 # States: working, untested, missing, none (features.toml).
 [features]
@@ -41,7 +42,7 @@ accelerometer = "untested"
 gyroscope = "untested"
 light_sensor = "untested"
 touch_id = "missing"
-storage_read = "untested"
+storage_read = "working" # the installed Omarchy A starts from internal storage (pawelwos, m1n1#27 launch, 2026-12-06)
 storage_write = "untested"
 wifi = "untested"
 bluetooth_input = "untested" # Patchram follows the Wi-Fi module vendor (MUR/USI), as on J171
