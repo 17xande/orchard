@@ -76,8 +76,8 @@ rm /run/storage-fence-pause
 
 Removing the old acknowledgement first and then waiting for a new one confirms
 that an in-progress fence scan has finished. The wait ends after at most ten
-seconds: if no acknowledgement came, the watcher isn't running, and nothing
-sets the disk read-only again after `blockdev --setrw`.
+seconds; without an acknowledgement the watcher isn't running, and only a
+disk that appears again would be set read-only after `blockdev --setrw`.
 If you abort the procedure, remove `/run/storage-fence-pause` first
 (`rm -f /run/storage-fence-pause`); the pause file lives in RAM, so a reboot
 also clears it. After removing it, wait a few
