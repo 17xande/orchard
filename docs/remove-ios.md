@@ -20,8 +20,22 @@ orchard run hardware-check && orchard shell
 
 This starts Orchard's [hardware-check](../examples/hardware-check/) system from
 RAM and opens its root shell. Nothing needs to be installed on the device. The
-session sets every internal disk read-only as it appears (`blockdev --setro`);
-nothing is mounted.
+session sets every internal disk and partition read-only (`blockdev --setro`)
+the moment the kernel registers it (uevent helper), and a watcher re-checks all
+of them once a second, verifying with `blockdev --getro`. Nothing is mounted.
+Disks that appear late or are re-registered (for example after a controller
+reset) are covered by the same two mechanisms, but a node can be writable for a
+moment. Any failure is printed on the serial console and the USB shell and
+appended to `/run/storage-fence.warn` (cleared each time the fence resumes after a pause). Before you touch storage, check:
+
+```sh
+ls /run/storage-fence && cat /run/storage-fence.warn 2>/dev/null
+for d in /sys/class/block/nvme* /sys/class/block/asp*; do
+    [ -e "$d" ] && echo "${d##*/} $(blockdev --getro /dev/${d##*/})"
+done
+```
+
+`/run/storage-fence` exists only while every disk reads `1`.
 
 ## 2. Find the disk
 
@@ -45,14 +59,26 @@ sfdisk -l /dev/nvme0n1
 ```
 
 shows the partition table, usually a single `Apple APFS` partition that fills
-the disk. Lift the read-only flag on the disk, then delete every partition on
-it:
+the disk. Suspend the automatic fence, lift the read-only flag on the disk,
+then delete every partition on it. During this step all internal disks can be
+writable; do not access other namespaces:
 
 ```sh
+rm -f /run/storage-fence-paused
+touch /run/storage-fence-pause
+while [ ! -e /run/storage-fence-paused ]; do sleep 1; done
 blockdev --setrw /dev/nvme0n1
 sfdisk --delete /dev/nvme0n1
 sfdisk -l /dev/nvme0n1
+rm /run/storage-fence-pause
 ```
+
+Removing the old acknowledgement first and then waiting for a new one confirms
+that an in-progress fence scan has finished. If you abort the procedure, remove
+`/run/storage-fence-pause` first (`rm -f /run/storage-fence-pause`); the pause
+file lives in RAM, so a reboot also clears it. After removing it, wait a few
+seconds, then check that `/run/storage-fence` exists and that `blockdev --getro`
+prints `1` for each disk and partition before relying on the fence again.
 
 The last command shows an empty table. Keep the table itself: the installer
 needs a GPT, and an empty one is what it treats as a clean disk.

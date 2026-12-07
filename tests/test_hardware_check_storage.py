@@ -9,6 +9,11 @@ EXAMPLE = Path(__file__).resolve().parents[1] / 'examples/hardware-check/rootfs/
 
 
 class HardwareCheckStorage(unittest.TestCase):
+    def test_init_starts_the_persistent_storage_watcher(self):
+        init = (EXAMPLE.parents[1] / 'init').read_text()
+        self.assertIn('watch_internal_storage', init)
+        self.assertIn('watch_sftl', init)
+
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
@@ -22,10 +27,10 @@ class HardwareCheckStorage(unittest.TestCase):
 
         # Map the absolute RAM-root paths to the fixture. Only blockdev's
         # kernel ioctls and the one-second clock tick need substitutes.
-        for name in ('libexec/sftl-storage', 'bin/hardware-check'):
+        for name in ('libexec/sftl-storage', 'libexec/module-hotplug', 'bin/hardware-check'):
             source = (EXAMPLE / name).read_text()
             for path in ('/sys/class/block', '/proc/device-tree', '/proc/self/mountinfo', '/run/', '/dev/applesftl',
-                         '/dev/nvme', '/dev/${disk##*/}'):
+                         '/dev/nvme', '/dev/ttyGS0', '/dev/$name', '/dev/${disk##*/}', '/dev/${DEVNAME##*/}'):
                 source = source.replace(path, str(self.root) + path)
             source = source.replace('/usr/libexec/sftl-storage', str(self.root / 'sftl-storage'))
             (self.root / Path(name).name).write_text(source)
@@ -77,6 +82,118 @@ sleep() {
 watch_sftl
 ''')
         self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_nvme_watcher_retries_late_devices_and_failed_ioctl(self):
+        self.disk('nvme0n1')
+        result = self.run_shell('''
+set -eu
+. ./sftl-storage
+coldplug() { :; }
+sleep() {
+    case "$i" in
+        0) [ "$(cat dev/nvme0n1.ro)" = 1 ]
+           mkdir sys/class/block/nvme0n2 sys/class/block/nvme0n1p1
+           echo 0 > dev/nvme0n2.ro; echo 0 > dev/nvme0n1p1.ro
+           touch dev/nvme0n2.ignore ;;
+        1) [ ! -e run/storage-fence ]
+           [ "$(cat dev/nvme0n1p1.ro)" = 1 ]
+           rm dev/nvme0n2.ignore ;;
+        2) [ -e run/storage-fence ] && [ "$(cat dev/nvme0n2.ro)" = 1 ]; exit $? ;;
+    esac
+}
+watch_internal_storage
+''')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('WARNING: cannot make', result.stderr)
+
+    def test_watcher_acknowledges_pause_and_refences(self):
+        self.disk('asp0n1')
+        result = self.run_shell('''
+set -eu
+. ./sftl-storage
+coldplug() { :; }
+sleep() {
+    case "$i" in
+        0) touch run/storage-fence-pause ;;
+        1) [ -e run/storage-fence-paused ] && [ ! -e run/storage-fence ]
+           echo 0 > dev/asp0n1.ro; rm run/storage-fence-pause ;;
+        2) [ ! -e run/storage-fence-paused ] && [ "$(cat dev/asp0n1.ro)" = 1 ]; exit $? ;;
+    esac
+}
+watch_internal_storage
+''')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('fence suspended', result.stderr)
+
+    def test_hotplug_helper_fences_new_internal_block_devices(self):
+        self.disk('nvme0n2')
+        self.disk('sda')
+        result = self.run_shell('''
+for dev in nvme0n2 sda; do
+    ( ACTION=add SUBSYSTEM=block DEVNAME=$dev . ./module-hotplug )
+done
+[ "$(cat dev/nvme0n2.ro)" = 1 ] && [ "$(cat dev/sda.ro)" = 0 ]
+touch run/storage-fence-pause; echo 0 > dev/nvme0n2.ro
+( ACTION=add SUBSYSTEM=block DEVNAME=nvme0n2 . ./module-hotplug )
+[ "$(cat dev/nvme0n2.ro)" = 0 ]
+''')
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_warning_is_recorded_once_per_state_change(self):
+        self.disk('nvme0n1')
+        (self.root / 'dev/nvme0n1.ignore').touch()
+        result = self.run_shell('''
+set -eu
+. ./sftl-storage
+coldplug() { :; }
+sleep() {
+    case "$i" in
+        3) [ "$(grep -c nvme0n1 run/storage-fence.warn)" = 1 ]
+           rm dev/nvme0n1.ignore ;;
+        5) [ -e run/storage-fence ]; echo 0 > dev/nvme0n1.ro; touch dev/nvme0n1.ignore ;;
+        7) [ "$(grep -c nvme0n1 run/storage-fence.warn)" = 2 ]; exit $? ;;
+    esac
+}
+watch_internal_storage
+''')
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_warning_drops_the_marker_and_bounds_the_tty_write(self):
+        self.disk('nvme0n1')
+        script = (EXAMPLE / 'libexec/sftl-storage').read_text()
+        # The tty write can block for good with no host on the ACM port.
+        self.assertIn("timeout 2 sh -c 'echo \"$1\" > /dev/ttyGS0'", script)
+        self.assertIn('2>/dev/null &', script)
+        result = self.run_shell('''
+set -eu
+. ./sftl-storage
+echo 1 > run/storage-fence
+fence_warn "x"
+[ ! -e run/storage-fence ] && grep -q x run/storage-fence.warn
+''')
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_sftl_watcher_warns_once_per_failure(self):
+        self.disk('applesftl0')
+        (self.root / 'dev/applesftl0.ignore').touch()
+        result = self.run_shell('''
+set -eu
+. ./sftl-storage
+sleep() { [ "$i" = 4 ] && { [ "$(grep -c SFTL run/storage-fence.warn)" = 1 ]; exit $?; } || true; }
+watch_sftl
+''')
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_pause_procedure_clears_stale_acknowledgement_and_explains_abort(self):
+        doc = (EXAMPLE.parents[3] / 'docs/remove-ios.md').read_text()
+        self.assertLess(doc.index('rm -f /run/storage-fence-paused'),
+                        doc.index('touch /run/storage-fence-pause'))
+        self.assertIn('If you abort the procedure', doc)
+
+    def test_init_orders_the_watchers_and_says_why(self):
+        init = (EXAMPLE.parents[1] / 'init').read_text()
+        self.assertLess(init.index('watch_sftl'), init.index('watch_internal_storage'))
+        self.assertIn('never returns, on purpose', init)
 
     def test_report_waits_for_verified_readonly_and_reads_full_block(self):
         self.disk('applesftl0', ro=1, data=bytes(4096))
