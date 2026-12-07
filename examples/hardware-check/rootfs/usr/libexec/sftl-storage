@@ -4,6 +4,84 @@ is_p105() {
         tr '\000' '\n' < /proc/device-tree/compatible | grep -Fxq apple,p105ap
 }
 
+# Warnings go where the user looks: the serial console, the USB shell's tty
+# when it exists, and a file the recovery procedure can read. A warning means
+# the fence cannot be trusted, so drop the marker first: a tty write can block
+# for good when no host has the ACM port open (the 8 KiB buffer fills), so it
+# runs in the background under a timeout.
+fence_warn() {
+    rm -f /run/storage-fence
+    echo "WARNING: $*" >&2
+    echo "WARNING: $*" >> /run/storage-fence.warn 2>/dev/null || true
+    if [ -c /dev/ttyGS0 ]; then
+        timeout 2 sh -c 'echo "$1" > /dev/ttyGS0' sh "WARNING: $*" 2>/dev/null &
+    fi
+}
+
+# Check every namespace and partition, including ones registered after boot
+# or re-registered by a controller reset. Verify with BLKROGET: do not claim
+# success from a BLKROSET alone. A node is reported once per failure, not on
+# every pass ($fence_warned lists the nodes already reported).
+fence_warned=' '
+internal_readonly() {
+    found=0
+    status=0
+    for disk in /sys/class/block/nvme* /sys/class/block/asp*; do
+        [ -e "$disk" ] || continue
+        found=1
+        name=${disk##*/}
+        node=/dev/$name
+        if [ "$(blockdev --getro "$node" 2>/dev/null)" != 1 ]; then
+            blockdev --setro "$node" 2>/dev/null || true
+        fi
+        if [ "$(blockdev --getro "$node" 2>/dev/null)" = 1 ]; then
+            case "$fence_warned" in *" $name "*) fence_warned=${fence_warned%" $name "*}" "${fence_warned#*" $name "} ;; esac
+            continue
+        fi
+        case "$fence_warned" in
+            *" $name "*) ;;
+            *) fence_warned="$fence_warned$name "
+               fence_warn "cannot make $node read-only; internal storage may be writable" ;;
+        esac
+        status=1
+    done
+    [ "$found" = 1 ] && [ "$status" = 0 ]
+}
+
+# The recovery procedure may deliberately suspend this fence to edit a disk
+# (touch /run/storage-fence-pause; /run is a tmpfs, so a reboot clears it).
+# The watcher acknowledges with /run/storage-fence-paused after any scan in
+# progress has finished. Otherwise it keeps checking every second.
+watch_internal_storage() {
+    i=0
+    paused=0
+    while :; do
+        if [ -e /run/storage-fence-pause ]; then
+            rm -f /run/storage-fence
+            if [ "$paused" = 0 ]; then
+                fence_warn "internal storage read-only fence suspended"
+                paused=1
+            fi
+            : > /run/storage-fence-paused
+        else
+            if [ "$paused" = 1 ]; then
+                # Warnings from before the pause no longer describe the disks.
+                fence_warned=' '
+                : > /run/storage-fence.warn
+            fi
+            rm -f /run/storage-fence-paused
+            paused=0
+            if internal_readonly; then
+                echo "$i" > /run/storage-fence
+            else
+                rm -f /run/storage-fence
+            fi
+        fi
+        sleep 1
+        i=$((i + 1))
+    done
+}
+
 # BLKROGET checks the live block device. In fence mode also set BLKROSET
 # and check again. Attempt every registered partition even if one fails.
 sftl_readonly() (
@@ -55,12 +133,17 @@ sftl_probe_state() (
 # including after coldplug has finished. Keep the serial shell independent.
 watch_sftl() {
     i=0
+    sftl_warned=0
     while :; do
         if sftl_readonly fence; then
+            sftl_warned=0
             [ -e /run/storage-fence ] || echo "$i" > /run/storage-fence
         else
             rm -f /run/storage-fence
-            if [ "$i" -lt 60 ]; then coldplug; fi
+            if [ -e /sys/class/block/applesftl0 ] && [ "$sftl_warned" = 0 ]; then
+                sftl_warned=1
+                fence_warn "cannot verify SFTL disk and partitions read-only"
+            fi
         fi
         sleep 1
         i=$((i + 1))

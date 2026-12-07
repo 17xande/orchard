@@ -1,4 +1,13 @@
 #!/bin/sh
-# Kernel uevent helper: load the driver for a device that appears after boot.
+# Kernel uevent helper: load the driver for a device that appears after boot,
+# and make an internal disk read-only the moment it is registered (the
+# watcher in sftl-storage verifies this and covers boards without a helper).
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+if [ "${SUBSYSTEM:-}" = block ] && [ "${ACTION:-}" = add ]; then
+    case "${DEVNAME:-}" in
+        nvme*|asp*)
+            [ -e /run/storage-fence-pause ] || blockdev --setro "/dev/${DEVNAME##*/}" 2>/dev/null || true ;;
+    esac
+fi
 [ -n "${MODALIAS:-}" ] && exec /bin/modprobe -qb "$MODALIAS"
 exit 0
