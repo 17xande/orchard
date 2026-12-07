@@ -196,21 +196,16 @@ final class VMHardware {
             }
         }
     }
-    // The tablet's buttons. Power is the machine's GPIO Power key (QEMU presses
-    // and releases it); Home and the volume keys come from their own virtual
+    // The tablet's buttons, Power among them, come from their own virtual
     // button device ("buttons", simulator/vm), apart from the typing keyboard,
     // as a tablet's buttons are: it stays up in sleep and wakes the system.
+    // Each is pressed and released as the window's button is, so Power can be
+    // held (the power daemon's long press) as on a tablet.
     func button(_ name: String, down: Bool) {
         touchQueue.async { [weak self] in
             guard let self, self.ensureInputConnection() else { return }
-            let command: [String: Any]
-            if name == "power" {
-                guard down else { return }
-                command = ["execute": "system_powerdown"]
-            } else {
-                let event: [String: Any] = ["type": "key", "data": ["down": down, "key": ["type": "qcode", "data": name]]]
-                command = ["execute": "input-send-event", "arguments": ["events": [event]]]
-            }
+            let event: [String: Any] = ["type": "key", "data": ["down": down, "key": ["type": "qcode", "data": name]]]
+            let command: [String: Any] = ["execute": "input-send-event", "arguments": ["events": [event]]]
             if !self.inputCommand(command) { close(self.touchFD); self.touchFD = -1 }
         }
     }
