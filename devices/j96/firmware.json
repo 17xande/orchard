@@ -140,6 +140,12 @@
         }
       },
       "sha256": "1d996c85affa1f37a07c6454dd5d3a383d4855206d113c9599200d79b6467ff8"
+    },
+    "adc-athena.bin.gz": {
+      "ipsw": {
+        "rootfs": "System/Library/PrivateFrameworks/H6ISPServices.framework/adc-athena.bin.gz"
+      },
+      "sha256": "6f3625a0352e08b598f9607c9d97560cb08b0e2ce4d62f8644818939378fc35e"
     }
   },
   "outputs": [
@@ -333,6 +339,16 @@
         {
           "step": "agx-g4p-border-from-kernelcache@1",
           "input": "kernelcache-n102ap-16G77"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/isp-s5l8960x.bin",
+      "sha256": "d2775f8db51adbf391a4cacb4da0030917d12dd1c39367963359b4051669ed45",
+      "steps": [
+        {
+          "step": "gunzip@1",
+          "input": "adc-athena.bin.gz"
         }
       ]
     }

@@ -13,6 +13,22 @@ is missing or empty.
 
 ### Devices
 
+- iPhone 6s and 6s Plus: the cellular modem starts. It boots its firmware
+  (the boot loader comes from the IPSW) and answers QMI. With a userspace
+  activation tool that is not part of Orchard yet, an iPhone 6s registered
+  on LTE, sent SMS and carried mobile data at about 33 Mbit/s. The kernel
+  appends the uplink trailer Apple's modem firmware needs when the rmnet
+  link asks for it (jeroentrappers).
+- iPhone SE: the loudspeaker, the built-in microphones, the earpiece, the
+  headset codec and both cameras with the torch work (Yojx21).
+- iPhone 6 and 6 Plus: the ambient light sensor and the vibration motor
+  work, the light sensor with the unit's own calibration (tcballard).
+- iPhone 6, 6 Plus and iPad mini 4: the cameras are described, driven by
+  the same camera driver as the iPad Air 2, with the ISP firmware from
+  the IPSW (tcballard).
+- iPad 6 and 7 and iPhone 7: desktop graphics are back at full speed,
+  about twice as fast in some apps, while browsers' WebGL keeps its safety
+  checks. Comes with the next Mesa update (brkosebay).
 - iPhone XS, XS Max and XS Max (China): the screen follows the phone's
   orientation. The always-on processor now runs its firmware from the
   IPSW and serves the accelerometer, gyroscope, compass, barometer and

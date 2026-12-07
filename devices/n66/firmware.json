@@ -291,6 +291,12 @@
         "rootfs": "System/Library/PrivateFrameworks/H6ISPServices.framework/adc-poseidon.bin.gz"
       },
       "sha256": "657160226f42bf71af7bb463e0c9dcb0232c41004b76d2f296a15b9a31162d52"
+    },
+    "Mav13.bbfw": {
+      "ipsw": {
+        "zip": "Firmware/Mav13-12.00.00.Release.bbfw"
+      },
+      "sha256": "685900a77e62845e13e74386fe3c6d519b670685c112410376dfac6784a007bb"
     }
   },
   "outputs": [
@@ -725,6 +731,17 @@
         {
           "step": "gunzip@1",
           "input": "adc-poseidon.bin.gz"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/mav13/sbl1.mbn",
+      "sha256": "0f301222f2e863b3cb367d3431a63404c112174890baecb85c18dc0075d9fe35",
+      "steps": [
+        {
+          "step": "zip-member@1",
+          "input": "Mav13.bbfw",
+          "member": "sbl1.mbn"
         }
       ]
     }

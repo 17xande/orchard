@@ -374,9 +374,9 @@ class Glance(unittest.TestCase):
     def test_features_no_board_has_are_named_from_the_data(self):
         section, _ = self.table()
         line = next(line for line in section.splitlines() if line.startswith('Not working on any device yet:'))
-        for label in ('cellular', 'Touch ID'):
-            self.assertIn(label, line)
+        self.assertIn('Touch ID', line)
         self.assertNotIn('touchscreen', line.lower())
+        self.assertNotIn('cellular', line.lower())  # working on the iPhone 6s (n71m)
         self.assertNotIn('camera', line.lower())  # working on the iPhone 7 Plus (d111)
         self.assertEqual(tool().in_a_sentence('Bluetooth audio'), 'Bluetooth audio')
         self.assertEqual(tool().in_a_sentence('Wi-Fi'), 'Wi-Fi')
