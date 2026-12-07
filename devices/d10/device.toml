@@ -63,3 +63,4 @@ audio_output = "untested" # Loudspeakers on MCA1 through the Maggie FPGA (maggie
 audio_input = "untested" # The four built-in microphones on the CS42L71 codec (MCA0). Recorded on a D10 booted from RAM (linux#73), not yet on a desktop
 camera = "untested" # Rear and front cameras on the A10 ISP (t8010_isp), isp-t8010.bin from the recipe. Streamed on a D10 booted from RAM (linux#86)
 video_decode_hevc = "untested" # VXD on for every A10; vxd-deva.bin from the recipe
+# Thermal: die temperature sensors and CPU throttling from 80 C (critical 105 C) for every A10 since linux#263; not tried on this board yet (tested on the J171)

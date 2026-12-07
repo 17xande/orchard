@@ -60,3 +60,4 @@ audio_output = "untested" # The iPhone 7's loudspeakers, from the shared t8010-7
 audio_input = "untested" # The iPhone 7's four microphones on the CS42L71 codec, from the shared t8010-7.dtsi; not tried on a 7 Plus yet
 camera = "untested" # The three cameras as on the D111 (linux#157), firmware from the recipe; the Qualcomm model's own ADT sensor-type is not read yet, it uses the D111's platform id
 video_decode_hevc = "untested" # VXD on for every A10; vxd-deva.bin from the recipe
+# Thermal: die temperature sensors and CPU throttling from 80 C (critical 105 C) for every A10 since linux#263; not tried on this board yet (tested on the J171)

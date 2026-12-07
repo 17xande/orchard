@@ -13,6 +13,20 @@ is missing or empty.
 
 ### Devices
 
+- iPad 6, iPad 7, iPhone 7, iPhone 7 Plus and iPod touch 7 (A10): the
+  CPUs slow down from 80 °C instead of running flat out until the device
+  resets itself. Under a long load on both cores an iPad 7 held 78-80 °C at
+  about 1.8 GHz for 5 minutes, where it used to reset. At 105 °C the device
+  shuts down. The chip's temperatures appear in the hardware sensors. On the
+  A9 the same sensors now report the hottest reading of each interval
+  (ricktav).
+- iPhone X, XS and XS Max: after sleep the touchscreen works the moment
+  the screen comes on, instead of about 1.4 s later (17xande).
+- iPhone XR and XS Max: Wi-Fi comes back from sleep without loading its
+  firmware again or creating a new interface (17xande).
+- Devices whose Bluetooth firmware depends on the Wi-Fi module: Bluetooth
+  no longer restarts a second time in a rare race at boot, and stays off
+  when it was unbound by hand (grierj).
 - iPhone 6s and 6s Plus: the cellular modem starts. It boots its firmware
   (the boot loader comes from the IPSW) and answers QMI. With a userspace
   activation tool that is not part of Orchard yet, an iPhone 6s registered
