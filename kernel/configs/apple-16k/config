@@ -6352,6 +6352,7 @@ CONFIG_AMS_CT709=m
 # CONFIG_APDS9306 is not set
 # CONFIG_APDS9960 is not set
 # CONFIG_APDS9999 is not set
+CONFIG_APPLE_AOP_ALS=m
 # CONFIG_AS73211 is not set
 # CONFIG_BH1745 is not set
 # CONFIG_BH1750 is not set

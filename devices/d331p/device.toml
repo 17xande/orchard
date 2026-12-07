@@ -25,7 +25,7 @@ platform = "apple-16k"
 dtb = "t8020-d331p" # arch/arm64/boot/dts/apple/<dtb>.dtb
 
 [firmware]
-recipe = "firmware.json" # iOS 17.7: BCM4377 Wi-Fi and Bluetooth (iOS 18's system image is encrypted)
+recipe = "firmware.json" # iOS 17.7: BCM4377 Wi-Fi and Bluetooth, the touchscreen, the AOP (aopfw-iphone11aop) and the CS42L75 speaker-protection firmware (iOS 18's system image is encrypted)
 
 [support]
 status = "supported"
@@ -40,9 +40,9 @@ backlight = "working" # apple,dsi-bl over DSI (DCS 0x51, 11-bit), range 139-2047
 gpu_desktop = "working" # with the GPU firmware loaded by iBoot (as on the XR): simpledrm pads its rows to 64 bytes (stride 4992, linux#222), so labwc enables the output and the desktop draws on the GPU (gpu-probe: Apple A12 (G11P 11)); installed Omarchy A (17xande, 2026-12-06)
 touch = "working" # apple_hidspi_ts XS variant (the iPhone X's controller), firmware from iOS 17.7; PIN typed on the lock screen; firmware loads on the first try in about 1.4 s at boot, after a rebind and after three sleeps (linux#237; before: second try, about 2.7 s) (17xande, 2026-12-06)
 buttons = "working" # power, volume up and down, and the ring/silent switch as KEY_MUTE, through macsmc-input (checked with the input device, 2026-12-06)
-accelerometer = "missing"
-gyroscope = "missing"
-light_sensor = "working" # CT721 on the AOP's I2C, six raw channels: near 0 covered, hundreds in room light, thousands in bright light (2026-12-06)
+accelerometer = "working" # on the AOP, which runs its firmware from the IPSW (linux#225): 1 g on the expected axis upright, on its left side and flat, and the desktop rotates with the phone (17xande, installed Omarchy A, 2026-12-06)
+gyroscope = "working" # on the AOP: follows a turn; the AOP's compass follows the turn too and its barometer reads 84.5 kPa (about 1700 m up) (17xande, linux#225, 2026-12-06)
+light_sensor = "working" # CT721 through the AOP's als service (apple_aop_als, linux#224): six raw channels, 7-10 covered, hundreds in room light, 500-1176 uncovered; lux needs Apple's calibration, whose location is unknown (17xande, 2026-12-06)
 touch_id = "none" # Face ID
 storage_read = "working"
 storage_write = "working" # installed system runs read-write from NVMe
@@ -58,7 +58,7 @@ resume = "missing"
 usb_serial = "working"
 usb_network = "working" # SSH over USB
 usb_host = "missing"
-audio_output = "missing"
-audio_input = "missing"
+audio_output = "working" # card "iPhone XS Max Speakers" (linux#226): tones from the earpiece (right) and the bottom loudspeaker (left), about -51 to -6 dBFS without errors, through the CS42L75 codec with its speaker-protection firmware from the IPSW (17xande, installed Omarchy A, 2026-12-06)
+audio_input = "working" # the microphone records through the CS42L75 (raw level low, as on the XR); positions assumed as on the XR (17xande, linux#226, 2026-12-06)
 camera = "missing"
 video_decode_hevc = "missing"
