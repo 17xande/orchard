@@ -15,7 +15,10 @@ is missing or empty.
 
 - iPhone XS Max: Omarchy A installs and starts from a usbliter8 board, with
   the display, touch, the buttons, internal storage, battery, charging and
-  SSH over USB. Wi-Fi, Bluetooth and sleep don't work yet.
+  SSH over USB. Sleep doesn't work yet.
+- iPhone XS, XS Max and XS Max (China): the Wi-Fi and Bluetooth chip
+  powers on, so Wi-Fi finds networks and the Bluetooth controller comes
+  up, and the brightness slider and screen dimming work (17xande).
 - iPhone 6 Plus: the loudspeaker and the microphone work. The iPhone 6
   gets the same audio, with its own speaker calibration (Plus2z).
 - iPad Pro 9.7-inch, 10.5-inch and 12.9-inch (1st and 2nd generation):
@@ -32,11 +35,23 @@ is missing or empty.
 - iPad 8 (Wi-Fi): Wi-Fi, sleep, screen off, screen rotation, the
   gyroscope and the speakers work. NetworkManager joins WPA2 networks and
   reconnects a few seconds after waking, and the screen follows the
-  tablet's orientation.
-  Speaker playback can stay stalled after waking until the sound modules
-  are reloaded. A Bluetooth keyboard pairs and types; until the kernel
+  tablet's orientation. A Bluetooth keyboard pairs and types; until the kernel
   takes OrchardLinux/linux#235, the Bluetooth controller starts without
   its Patchram and has to be bound again after boot (BjoernSchilberg).
+- iPad 8: the speakers play after every wake instead of staying silent
+  until the sound modules are reloaded (BjoernSchilberg).
+- iPad Air 2: writing to storage right after a wake finishes at once
+  instead of stalling for more than a minute (thtro).
+- iPad Air 2: idle GPU memory can be given back when the system runs low,
+  as on the A7 and A8 iPads (thtro).
+- iPad Air: the rear and front cameras work (ricktav).
+- iPad Air 2: the rear and front cameras and both built-in microphones
+  work (ricktav).
+- iPad mini 4: the two light sensors work, as input for automatic
+  brightness (markus-barta).
+- Every 32-bit device (iPhone 5 and the other A5 and A6 boards): the
+  kernel reads the live Apple device tree m1n1 hands over, which the
+  installer needs to identify the device (brkosebay).
 - Every device with Broadcom Wi-Fi: the radio goes back to sleep 200 ms
   after traffic instead of staying awake for 2 s, which saves about 590 mW
   at idle on the iPad Pro 10.5-inch (grierj).
