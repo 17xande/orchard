@@ -166,6 +166,17 @@
       ]
     },
     {
+      "destination": "lib/firmware/apple/t7000-smartio.bin",
+      "sha256": "60936dc7f4f7a4642375bd4033f645e2c4ea3b137a3f5acca0e142cf27a028a6",
+      "steps": [
+        {
+          "step": "smartio-from-kernelcache@2",
+          "input": "kernelcache",
+          "kext": "com.apple.driver.AppleT7000SmartIO"
+        }
+      ]
+    },
+    {
       "destination": "lib/firmware/brcm/brcmfmac4345-pcie.apple,tempranillo-CORO-m-3.10.txt",
       "sha256": "3298a2430e685943e601cd1e70abe2a80dbd09d7a003f0f5daa741a6d1a3dd2e",
       "steps": [
