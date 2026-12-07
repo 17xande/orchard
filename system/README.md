@@ -16,7 +16,10 @@ modules of its platform (the platform layer, `orchard.image.platform`):
   them, under the board's device tree compatible, so a desktop keeps its
   content clear of them. `corner_radius` is in points (`scale` physical
   pixels each); `outline` is the lit area as an SVG path in physical pixels,
-  held upright, y down. Both come from Apple (the device tree's
+  held upright, y down. `notch`, where the screen has one, is the notch's
+  `left` and `right` ends on the top edge and its `bottom`, in the same
+  physical pixels, worked out from that outline (the straight runs of its
+  top edge either side of the notch). Both come from Apple (the device tree's
   `display-corner-radius`, Xcode's framebuffer mask) through
   `devices/<board>/screen.json` (`tools/catalog/generate screens`). A board
   without an entry has a plain rectangular screen.

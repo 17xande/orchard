@@ -146,12 +146,29 @@ class PlatformLayer(unittest.TestCase):
         # The iPhone X (A11): Apple's outline, notch and corners; its device tree gives no radius.
         self.assertEqual((entries['apple,d22']['width'], entries['apple,d22']['height']), (1125, 2436))
         self.assertNotIn('corner_radius', entries['apple,d22'])
+        # Its notch, from the straight runs of the outline's top edge either side of it.
+        self.assertEqual(entries['apple,d22']['notch'], {'left': 226, 'right': 911, 'bottom': 90})
         # A square screen has no entry.
         self.assertNotIn('apple,j71b', entries)
         # Only boards of this platform with a device tree compatible.
         compatibles = {c for board in self.boards for c in tomllib.loads(
             (ROOT / 'devices' / board / 'device.toml').read_text())['device'].get('dt_compatible', [])}
         self.assertLessEqual(set(entries), compatibles)
+
+    def test_the_notch_comes_from_the_outline(self):
+        # Every notched mask Apple gives, and the screens without a notch.
+        expected = {'d22': (226, 911, 90), 'd331': (283, 959, 90), 'n841': (167, 661, 66),
+                    'j317': None, 'j320': None}
+        for board, notch in expected.items():
+            screen = json.loads((ROOT / 'devices' / board / 'screen.json').read_text())
+            found = platform.outline_notch(screen['outline'], screen['width'], screen['height'])
+            self.assertEqual(found and (found['left'], found['right'], found['bottom']), notch, board)
+
+    def test_a_rectangle_or_a_straight_top_edge_has_no_notch(self):
+        self.assertIsNone(platform.outline_notch('M0 0 L100 0 L100 200 L0 200 Z', 100, 200))
+        self.assertIsNone(platform.outline_notch('M0 50 L0 200 L100 200 L100 50 Z', 100, 200))
+        notched = 'M0 0 L30 0 L30 10 L70 10 L70 0 L100 0 L100 200 L0 200 Z'
+        self.assertEqual(platform.outline_notch(notched, 100, 200), {'left': 30, 'right': 70, 'bottom': 10})
 
     def test_a_missing_board_dtb_is_an_error(self):
         (self.bundle / 'dtbs/t8010-j71b.dtb').unlink()
