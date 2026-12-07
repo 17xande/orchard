@@ -1,0 +1,12 @@
+#!/bin/sh
+# Orchard Simulator, in the guest, as root: start the desktop session anew.
+# A plain greetd restart leaves the old Labwc holding the screen (its session
+# restarts it), and the new session then gives up; so the whole old session
+# goes first. The brackets keep pkill from matching this script's own line.
+systemctl stop greetd
+pkill -9 -f '[a]rch-ipad-login-session'
+pkill -9 -x labwc
+pkill -9 -x quickshell
+sleep 1
+rm -f /run/greetd.run
+systemctl start greetd

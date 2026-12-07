@@ -23,21 +23,25 @@ on a tablet), and your `~/.ssh/id_*.pub` keys for SSH.
 
 ## What it runs, and what it does not
 
-- **Real:** everything above the kernel is the release, unchanged, as an
-  install puts it on a tablet: the release's root image, the account it
-  declares, and the boot options of an installed system
-  (`quiet fbcon=map:9 vt.global_cursor_default=0`). The simulator adds no
-  setting, session change or service of its own.
+- **Real:** everything above the kernel is the release, as an install puts
+  it on a tablet: the release's root image, the account it declares, and the
+  boot options of an installed system
+  (`quiet fbcon=map:9 vt.global_cursor_default=0`). One setting is the
+  simulator's: the tablets' GPU desktop (Labwc on GLES2, the shell and apps
+  on OpenGL, with their animations) on Mesa's software OpenGL, since the VM
+  has no Apple GPU and the release would otherwise start the software
+  desktop. A pacman hook keeps it across updates (`vm-support/simulator-gpu`).
 - **Not real:** the hardware. The kernel is the Podman machine's Fedora
-  kernel, not orchard's; the Apple drivers cannot run in a VM. So there is no
-  GPU, and Omarchy A starts the desktop it starts on a tablet without a GPU
-  driver (no animations); QEMU's virtual multitouch stands in for the Apple
-  touch controller, and two VM-only drivers stand in for the panel's
-  backlight and the accelerometer (see How it works). Hardware behaviour still
-  needs the tablet.
+  kernel, not orchard's; the Apple drivers cannot run in a VM. The GPU desktop
+  draws in software, slower than on a tablet; QEMU's virtual multitouch
+  stands in for the Apple touch controller, and two VM-only drivers stand in
+  for the panel's backlight and the accelerometer (see How it works).
+  Hardware behaviour still needs the tablet.
 
-`simulator/run` prints which release the disk holds and says when a newer
-nightly is out. Nothing updates on its own; to move to it:
+`simulator/run` brings the simulator to the newest nightly the way a tablet
+updates, with pacman in the guest (`simulator/update` does the same while it
+runs): usually only the omarchy-a package, under a minute. A new disk is only
+for one that is broken:
 
 ```sh
 simulator/vm stop && simulator/setup --replace     # or: simulator/setup --replace v0.3.1

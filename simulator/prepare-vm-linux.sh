@@ -72,7 +72,14 @@ account['ssh_keys'] = [k for k in sys.argv[3].splitlines() if k.strip()]
 device.set_account(root, account, values['password'], values['pin'])
 PY2
 
-# Nothing else of the system changes: no session, sleep or service of the simulator's.
+# The GPU desktop on Mesa's software OpenGL: the VM has no Apple GPU, so the release would
+# pick the software desktop, which has no animations (vm-support/simulator-gpu; a pacman hook
+# keeps it across updates). And the session restart simulator/update uses.
+install -D -m 0755 "$ROOT/simulator/vm-support/simulator-gpu" "$MOUNT/usr/local/libexec/orchard-simulator-gpu"
+install -D -m 0644 "$ROOT/simulator/vm-support/simulator-gpu.hook" "$MOUNT/etc/pacman.d/hooks/orchard-simulator-gpu.hook"
+install -D -m 0755 "$ROOT/simulator/vm-support/simulator-restart-session" "$MOUNT/usr/local/libexec/orchard-simulator-restart-session"
+sh "$ROOT/simulator/vm-support/simulator-gpu" "$MOUNT"
+# Nothing else of the system changes: no sleep or service of the simulator's.
 # The VM stands in for the hardware only (kernel, modules, the drivers of vm-support/).
 sync
 umount "$MOUNT"
