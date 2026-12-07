@@ -66,7 +66,8 @@ writable; do not access other namespaces:
 ```sh
 rm -f /run/storage-fence-paused
 touch /run/storage-fence-pause
-while [ ! -e /run/storage-fence-paused ]; do sleep 1; done
+i=0
+while [ ! -e /run/storage-fence-paused ] && [ "$i" -lt 10 ]; do sleep 1; i=$((i + 1)); done
 blockdev --setrw /dev/nvme0n1
 sfdisk --delete /dev/nvme0n1
 sfdisk -l /dev/nvme0n1
@@ -74,9 +75,12 @@ rm /run/storage-fence-pause
 ```
 
 Removing the old acknowledgement first and then waiting for a new one confirms
-that an in-progress fence scan has finished. If you abort the procedure, remove
-`/run/storage-fence-pause` first (`rm -f /run/storage-fence-pause`); the pause
-file lives in RAM, so a reboot also clears it. After removing it, wait a few
+that an in-progress fence scan has finished. The wait ends after at most ten
+seconds: if no acknowledgement came, the watcher isn't running, and nothing
+sets the disk read-only again after `blockdev --setrw`.
+If you abort the procedure, remove `/run/storage-fence-pause` first
+(`rm -f /run/storage-fence-pause`); the pause file lives in RAM, so a reboot
+also clears it. After removing it, wait a few
 seconds, then check that `/run/storage-fence` exists and that `blockdev --getro`
 prints `1` for each disk and partition before relying on the fence again.
 
