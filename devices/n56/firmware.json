@@ -81,6 +81,12 @@
       },
       "device": "/usr/sbin/BlueTool",
       "sha256": "0a51f90b476cff613e5ea8ce9be841b152241cab661eaf20aeb6d26912ebf918"
+    },
+    "adc-athena.bin.gz": {
+      "ipsw": {
+        "rootfs": "System/Library/PrivateFrameworks/H6ISPServices.framework/adc-athena.bin.gz"
+      },
+      "sha256": "6f3625a0352e08b598f9607c9d97560cb08b0e2ce4d62f8644818939378fc35e"
     }
   },
   "outputs": [
@@ -229,6 +235,16 @@
         {
           "step": "bluetool-hcd@1",
           "input": "BlueTool"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/isp-s5l8960x.bin",
+      "sha256": "d2775f8db51adbf391a4cacb4da0030917d12dd1c39367963359b4051669ed45",
+      "steps": [
+        {
+          "step": "gunzip@1",
+          "input": "adc-athena.bin.gz"
         }
       ]
     }
