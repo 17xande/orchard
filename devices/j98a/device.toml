@@ -21,7 +21,7 @@ platform = "apple-16k"
 dtb = "s8001-j98a" # arch/arm64/boot/dts/apple/<dtb>.dtb
 
 [firmware]
-recipe = "firmware.json" # Pins this board's public IPSW; makes the Wi-Fi, Bluetooth and SmartIO firmware.
+recipe = "firmware.json" # Pins this board's public IPSW; makes the Wi-Fi, Bluetooth, SmartIO and video decoder firmware.
 
 [support]
 status = "supported"
@@ -57,4 +57,4 @@ usb_host = "missing"
 audio_output = "missing"
 audio_input = "missing"
 camera = "missing"
-video_decode_hevc = "missing" # the kernel enables the VXD on every A9X (linux#134), but this board's firmware recipe has no vxd-deva.bin yet
+video_decode_hevc = "untested" # apple-vxd with the VXD firmware from this board's own 20H392 kernelcache, the same bytes as the J127's (linux#134)

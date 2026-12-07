@@ -145,6 +145,7 @@ The CLI used to do that; it isn't needed for recipes any more.
 | `trx-add-nvram@1` | `input` (TRX), `nvram` (additional recipe input), `placeholder_mac` (`02:00:00:00:00:00`) | Broadcom USB TRX with stripped/padded NVRAM, the placeholder address, length token and recomputed CRC; existing nonzero NVRAM and embedded device MACs are refused |
 | `sgx543-from-kernelcache@1` | `input` (32-bit Mach-O), `build` | Cascadia's 64-byte `SGX543FW` header plus IMGSGX543 `__data` and `__const`; the output hash pins all bytes and addresses |
 | `smartio-from-kernelcache@1` | `input` (kernelcache) | SmartIO coprocessor firmware |
+| `smartio-from-kernelcache@2` | `input` (kernelcache), `kext` (the SmartIO kext's bundle id, e.g. `com.apple.driver.AppleS8000SmartIO`, `com.apple.driver.AppleT8015SmartIO`) | SmartIO coprocessor firmware from the named kext, for chips whose kext isn't `@1`'s |
 | `vxd-firmware-from-kernelcache@1` | `input` (kernelcache) | the VXD (DEVA) video decoder firmware from AppleD5500 |
 | `ave2-firmware-from-kernelcache@1` | `input` (kernelcache) | the AVE2 video encoder firmware from AppleAVE2: the image, one per chip family, whose hash is the output's |
 | `agx-g9p-firmware-from-kernelcache@1` | `input` (kernelcache) | the A10 GPU firmware from AGXFirmwareKextG9PRTBuddy |
@@ -156,6 +157,8 @@ The CLI used to do that; it isn't needed for recipes any more.
 | `im4p-payload@1` | `input` | the payload of an IM4P container |
 | `h4isp-from-services@1` | `input` (armv7s dyld cache), optional `module` | `h4isp-firmware.bin` when `module` is omitted, or the set-file for the named iOS module (e.g. `8111_01XX`). Each output is checked against its size, header and recipe SHA-256. |
 | `gunzip@1` | `input` | the contents of a gzip file, every member, each checked against its CRC and length |
+| `zip-member@1` | `input` (a ZIP archive, e.g. the baseband's `.bbfw`), `member` | one member of the ZIP, checked against its CRC (the iPhone 6s modem's `sbl1.mbn`); needs orchard (tools) 0.3.23 or later |
+| `cs42l75-clp@1` | `input` (`Firmware/<Board>_CallanFirmware.im4p`) | the CS42L75 audio codec's speaker-protection firmware (iPhone 8 Plus, XR, XS, XS Max) |
 | `isp-setfiles-from-dyld-cache@1` | `input` (the dyld cache file with `H6ISP.mediacapture`'s `__TEXT`), `data` (additional recipe input: the file with its `__DATA`), `module` (as in the set-file's name, `9611_01XX`) | an A9 camera set-file: the array H6ISP's selector stores next to the name `/usr/local/share/firmware/isp/<module>.dat`, inside the image's `__DATA` sections, 0x14 to 0x20000 bytes, starting with the module id and version in BCD. Found by that name, not by address; the cache files may be up to 1 GiB |
 | `aop-image@1` | `coprocessor` | one image (`AOP`, `AOP_ext`) of an AOP firmware container, the OSSerializeBinary payload of `Firmware/AOP/aopfw-*.im4p` |
 | `z2fw-from-mtprops@1` | `input`, `profile`, `packet`, `load_address`, `hbpp_version` | Z2 touch firmware with calibration records |

@@ -72,11 +72,15 @@ does not drive. `s5l8950x-n41.dts` uses the same include, but no N41 has run
 it. Its GPU is in that include too; it has no GPU firmware recipe yet, because
 orchard's firmware tool reads only IM4P kernelcaches from an IPSW, not the
 32-bit IMG3 ones, so the hash of N41's `sgx543-s5l8950x.fw` could not be
-measured from its own IPSW. Orchard builds its kernel and device tree like the
-N42's, but N41 has no peripheral firmware recipe: its Wi-Fi, Bluetooth, touch
-and camera firmware live on the 8.4.1 system volume, a compressed disk image
-`orchard fw ls` cannot read at random from the IPSW, so their hashes have not
-been measured. Until then those features stay "missing" in its `device.toml`.
+measured from its own IPSW. The kernel builds its device tree, but Orchard
+doesn't build or boot the N41 yet: its `boot.json` has no 8.4.1 (12H321)
+build and no keys for that build's iBSS, iBEC and DeviceTree, which the
+`ibss-m1n1` route needs, and its Wi-Fi, Bluetooth, touch and camera firmware
+live on the 8.4.1 system volume, a compressed disk image `orchard fw ls`
+cannot read at random from the IPSW, so their hashes have not been measured.
+Once the keys are checked by decrypting each member (as for the N42) and a
+recipe pins that firmware, `devices/n41/device.toml` gets its `[kernel]`
+back.
 
 ## Unmerged code
 
