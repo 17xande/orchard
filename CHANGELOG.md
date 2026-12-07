@@ -299,6 +299,15 @@ is missing or empty.
   mask, so a desktop can keep content beside it and out of it when the
   phone is turned.
 
+### Simulator
+
+- The simulator starts the GPU desktop again, with its animations (on
+  software OpenGL), and stays on the newest Omarchy A nightly: starting it
+  updates it the way a tablet updates, usually in under a minute, instead of
+  rebuilding the disk from a 700 MB download. It no longer crashes on the
+  iPhone frame, shows no placeholder text before the desktop, and no longer
+  freezes (and drops its network) after a while.
+
 ## [0.3.24] - 2026-12-05
 
 ### Install & launch
@@ -503,7 +512,8 @@ is missing or empty.
   forced GPU desktop, sleep and no service of the simulator's inside. Power
   puts it to sleep and wakes it again, as a tablet's button does. The GPU and
   Software Desktop menu and turning the frame are gone with the service.
-- The simulator's screen comes back after sleep (it stayed dark after waking).
+- The simulator's screen comes back after sleep (it stayed dark after waking),
+  on the iPhone 7 too (it did not start as the iPhone 7).
 - The simulator's window darkens when the system turns the screen off, and
   Home wakes it from sleep, as on a tablet; typing and touch do not.
 

@@ -1,0 +1,10 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Path
+Target = usr/libexec/arch-ipad-login-session
+
+[Action]
+Description = Orchard Simulator: keeping the GPU desktop
+When = PostTransaction
+Exec = /usr/local/libexec/orchard-simulator-gpu

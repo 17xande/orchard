@@ -32,8 +32,10 @@ final class VMHardware {
     }
     // The panel's brightness: the VM backlight driver writes it into the page
     // of RAM the machine reserves for it (simulator/vm), as brightness,
-    // maximum and a counter; QEMU reads it out over its own socket, as a real
-    // panel shows it by going dark.
+    // maximum and a counter; QEMU copies it out over its own socket, as a real
+    // panel shows it by going dark. pmemsave reads guest RAM directly: the
+    // monitor's xp first waits on a vCPU while holding QEMU's main loop, and
+    // a vCPU that never answered froze QEMU, its network and every socket.
     var onBrightness: ((CGFloat) -> Void)?
     func start() {
         DispatchQueue.global(qos: .utility).async { [weak self] in
@@ -58,14 +60,16 @@ final class VMHardware {
                     while let reply = line() { if reply["event"] == nil { return reply } }
                     return nil
                 }
+                let copy = self.directory + "/panel.bytes"
                 if line() != nil, ask(["execute": "qmp_capabilities"]) != nil {
                     while true {
-                        guard let reply = ask(["execute": "human-monitor-command",
-                                               "arguments": ["command-line": "xp /2wx 0x13ffff000"]]),
-                              let text = reply["return"] as? String else { break }
-                        let words = text.split(whereSeparator: { $0.isWhitespace })
-                            .filter { $0.hasPrefix("0x") }.compactMap { UInt32($0.dropFirst(2), radix: 16) }
-                        if words.count == 2, words[1] > 0 {
+                        guard let reply = ask(["execute": "pmemsave",
+                                               "arguments": ["val": 0x13ffff000, "size": 8, "filename": copy]]),
+                              reply["return"] != nil,
+                              let bytes = FileManager.default.contents(atPath: copy), bytes.count == 8 else { break }
+                        // Two little-endian words: brightness, then maximum.
+                        let words = [0, 4].map { at in bytes[at..<at + 4].enumerated().reduce(UInt32(0)) { $0 | UInt32($1.element) << (8 * $1.offset) } }
+                        if words[1] > 0 {
                             let value = CGFloat(min(words[0], words[1])) / CGFloat(words[1])
                             if value != last {
                                 last = value

@@ -187,7 +187,13 @@ final class SimulatorView: NSView {
         addSubview(screen)
         if let directory = ProcessInfo.processInfo.environment["ORCHARD_VM_DIR"] {
             let display = GuestDisplay(qmpPath: directory + "/viewer.sock")
-            display.onFrame = { [weak self, weak display] in self?.screen.show(display?.image()) }
+            // Only the panel's own picture: QEMU puts up its placeholder ("Display
+            // output is not active", 640 x 480) while the guest has no output, where
+            // a real screen is simply dark.
+            display.onFrame = { [weak self, weak display] in
+                guard let self else { return }
+                self.screen.show(display?.image().flatMap { self.isPanelPicture($0) ? $0 : nil })
+            }
             display.onConnection = { [weak self] connected in
                 guard let self else { return }
                 if connected && !self.guestConnected { self.onConnect?() }
@@ -477,6 +483,14 @@ final class SimulatorView: NSView {
         }
     }
 
+    // A frame shaped like the device's panel (either way up), not QEMU's
+    // landscape placeholder.
+    private func isPanelPicture(_ image: CGImage) -> Bool {
+        let panel = profile.display.width / profile.display.height
+        let frame = CGFloat(image.width) / CGFloat(max(1, image.height))
+        return abs(frame - panel) / panel < 0.03 || abs(frame - 1 / panel) * panel < 0.03
+    }
+
     func testTouchSwipe(completion: @escaping () -> Void) {
         guard let window else { completion(); return }
         func event(_ type: NSEvent.EventType, _ y: CGFloat) -> NSEvent? {
@@ -711,6 +725,8 @@ final class GuestScreenView: NSView {
         // window usually has room for. Plain linear: trilinear blends in the
         // half-size mipmap and softens a frame shrunk only to about 3/4.
         layer?.minificationFilter = .linear
+        // Dark without a picture, as a panel that is off.
+        layer?.backgroundColor = NSColor.black.cgColor
         dim.backgroundColor = NSColor.black.cgColor
         dim.opacity = 0
         layer?.addSublayer(dim)

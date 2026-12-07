@@ -1,0 +1,54 @@
+#!/bin/sh
+# Brings the running simulator to the newest Omarchy A nightly the way a
+# tablet updates: pacman -Syu in the guest (the release's own [omarchy-a-nightly]
+# repository and the rest), usually only the omarchy-a package, under a minute.
+# Then the desktop starts anew. No disk is rebuilt and nothing is downloaded
+# twice; simulator/setup --replace is only for a disk that is broken.
+set -eu
+HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+D=$(CDPATH= cd -- "${ORCHARD_VM_DIR:-$HERE/../out/simulator/vm}" 2>/dev/null && pwd) || { echo 'No simulator disk: simulator/setup first.' >&2; exit 1; }
+"$HERE/vm" status >/dev/null 2>&1 || { echo 'The simulator is not running: simulator/run.' >&2; exit 1; }
+PASSWORD=$(sed -n 's/^password=//p' "$D/credentials")
+guest() {
+    ssh -p 2228 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+        -o LogLevel=ERROR -o ConnectTimeout=5 tablet@127.0.0.1 "$@"
+}
+
+# A booting guest refuses the connection until SSH is up (a minute at most).
+# A sleeping one takes it and never answers: one press of Power wakes it, as
+# on a tablet.
+asleep=
+for i in $(seq 1 30); do
+    error=$(guest true 2>&1) && break
+    case "$error" in *refused*) sleep 2 ;; *) asleep=1; break ;; esac
+done
+if [ -n "$asleep" ]; then
+    python3 - "$D/agent.sock" <<'PY'
+import json, socket, sys
+s = socket.socket(socket.AF_UNIX); s.settimeout(5); s.connect(sys.argv[1]); f = s.makefile('rw')
+f.readline()
+for command in ('qmp_capabilities', 'system_powerdown'):
+    f.write(json.dumps({'execute': command}) + '\n'); f.flush(); f.readline()
+PY
+    for i in 1 2 3 4 5 6 7 8 9 10; do guest true 2>/dev/null && break; sleep 1; done
+fi
+
+# Disks set up before the simulator kept its GPU desktop across updates get its pieces now.
+for piece in simulator-gpu simulator-restart-session; do
+    guest "test -x /usr/local/libexec/orchard-$piece" 2>/dev/null && continue
+    guest "cat > /tmp/orchard-$piece" < "$HERE/vm-support/$piece"
+    printf '%s\n' "$PASSWORD" | guest "sudo -S -p '' install -D -m 0755 /tmp/orchard-$piece /usr/local/libexec/orchard-$piece"
+done
+if ! guest 'test -f /etc/pacman.d/hooks/orchard-simulator-gpu.hook' 2>/dev/null; then
+    guest 'cat > /tmp/orchard-simulator-gpu.hook' < "$HERE/vm-support/simulator-gpu.hook"
+    printf '%s\n' "$PASSWORD" | guest "sudo -S -p '' install -D -m 0644 /tmp/orchard-simulator-gpu.hook /etc/pacman.d/hooks/orchard-simulator-gpu.hook"
+fi
+
+newest=$(curl -fsSL --max-time 10 https://github.com/OrchardLinux/omarchy-a/releases/download/nightly/latest.json |
+    python3 -c 'import json, sys; print(json.load(sys.stdin)["name"])')
+echo "Updating to Omarchy A $newest"
+# Sleep is held off while pacman runs: a guest that suspends mid-download breaks it.
+printf '%s\n' "$PASSWORD" | guest "sudo -S -p '' systemd-inhibit --what=sleep:idle --who='Orchard Simulator' --why=update \
+    sh -c 'pacman -Syu --noconfirm && /usr/local/libexec/orchard-simulator-gpu && /usr/local/libexec/orchard-simulator-restart-session'"
+printf '%s\n' "$newest" > "$D/release"
+echo "Omarchy A $newest; the desktop is starting."

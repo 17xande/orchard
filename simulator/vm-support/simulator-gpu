@@ -1,0 +1,10 @@
+#!/bin/sh
+# Orchard Simulator, in the guest: the tablets' GPU desktop (Labwc on GLES2,
+# the shell and apps on OpenGL) on Mesa's software OpenGL. The VM has no
+# Apple GPU, so the session's own probe would pick the software desktop,
+# which has no animations. This puts one line before Labwc starts; a pacman
+# hook runs it again whenever an update replaces the session script.
+session=${1:-}/usr/libexec/arch-ipad-login-session  # $1: a root other than /, for setup
+grep -q '# orchard-simulator-gpu$' "$session" && exit 0
+grep -q '^export OMARCHY_START_LOCKED=1$' "$session" || { echo "$session: no Labwc start to hook" >&2; exit 1; }
+sed -i '/^export OMARCHY_START_LOCKED=1$/i export WLR_RENDERER=gles2 WLR_RENDERER_ALLOW_SOFTWARE=1; unset QT_QUICK_BACKEND # orchard-simulator-gpu' "$session"
