@@ -272,6 +272,39 @@ def storage_modules(hardware, platform):
     return tuple(modules)
 
 
+def outline_notch(outline, width, height):
+    """{'left', 'right', 'bottom'} of the notch in Apple's OUTLINE (an SVG path in physical pixels
+    of the panel held upright, y down), or None for a screen without one. The top edge of a
+    notched mask is two straight runs, one either side of the notch: the notch spans from the
+    inner end of the left run to the inner end of the right run, down to the lowest point of
+    the outline between them in the top half, each to the nearest whole pixel."""
+    numbers = r'[-+]?(?:\d+\.?\d*|\.\d+)'
+    current, runs, points = None, [], []
+    for command, operands in re.findall(r'([MLCZ])([^MLCZ]*)', outline):
+        values = [float(value) for value in re.findall(numbers, operands)]
+        pairs = list(zip(values[0::2], values[1::2]))
+        if command == 'L' and current is not None:
+            for point in pairs:
+                if current[1] <= 0.5 and point[1] <= 0.5:
+                    runs.append(sorted((current[0], point[0])))
+                current = point
+        elif pairs:
+            current = pairs[-1]
+        points += pairs
+    middle = width / 2
+    if not runs or any(start < middle < end for start, end in runs):
+        return None
+    left = [end for start, end in runs if end <= middle]
+    right = [start for start, end in runs if start >= middle]
+    if not left or not right:
+        return None
+    left, right = max(left), min(right)
+    bottom = max((y for x, y in points if left <= x <= right and y < height / 2), default=0)
+    if bottom <= 0.5:
+        return None
+    return {'left': round(left), 'right': round(right), 'bottom': round(bottom)}
+
+
 def screens(hardware, board_dtbs):
     """usr/lib/orchard/screens.json: the screen shape of every board of the platform that
     Apple gives one for (devices/<board>/screen.json, from tools/catalog/generate screens),
@@ -287,10 +320,13 @@ def screens(hardware, board_dtbs):
         for compatible in described['device'].get('dt_compatible', []):
             entry = {'compatible': compatible, 'scale': screen['scale']}
             entry.update({key: screen[key] for key in ('corner_radius', 'width', 'height', 'outline') if key in screen})
+            notch = outline_notch(screen['outline'], screen['width'], screen['height']) if 'outline' in screen else None
+            if notch:
+                entry['notch'] = notch
             entries.append(entry)
     document = {'schema': 1,
-                'units': 'corner_radius: points (times scale for physical pixels); width, height and '
-                         'outline: physical pixels of the panel held upright, y down',
+                'units': 'corner_radius: points (times scale for physical pixels); width, height, '
+                         'outline and notch: physical pixels of the panel held upright, y down',
                 'screens': sorted(entries, key=lambda entry: entry['compatible'])}
     return (json.dumps(document, indent=1) + '\n').encode()
 

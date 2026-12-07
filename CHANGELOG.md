@@ -289,6 +289,11 @@ is missing or empty.
   backlight off with the display too (jeroentrappers).
 - iPhone 7: changing colour settings, such as night light, before the
   first frame no longer flashes a black or garbage picture (paulscalise1).
+- Notched iPhones (X, XS, XS Max, XR, 11, 11 Pro, 11 Pro Max): the screen
+  description in `/usr/lib/orchard/screens.json` now also says where the
+  notch is (its two ends and its depth), worked out from Apple's screen
+  mask, so a desktop can keep content beside it and out of it when the
+  phone is turned.
 
 ## [0.3.24] - 2026-12-05
 
