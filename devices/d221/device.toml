@@ -52,7 +52,7 @@ battery = "working" # macsmc-power; charge_now reads negative.
 charging = "missing"
 charging_control = "missing"
 suspend = "working" # s2idle via omarchy-powerd and logind: panel turns off, CLOCK_MONOTONIC pauses (11.1 s wall sleep, 0.79 s monotonic), suspend_stats success=2 fail=0 (edulmartins 2026-12-02; again on a fresh install from a Linux host, 2026-12-03)
-resume = "working" # Power button wakes and lights the panel in ~117 ms; brcmfmac reloads and reconnects Wi-Fi; apple-hidspi-ts reloads firmware in ~2.6 s and unlocks by touch (edulmartins 2026-12-02; again on a fresh install from a Linux host, 2026-12-03)
+resume = "working" # Power button wakes and lights the panel in ~117 ms; brcmfmac reloads and reconnects Wi-Fi; apple-hidspi-ts reloads firmware in ~2.6 s and unlocks by touch (edulmartins 2026-12-02; again on a fresh install from a Linux host, 2026-12-03); since linux#258 the touch firmware is kept asleep over s2idle instead of reloaded, as on the XS Max, not tried here yet
 usb_serial = "working"
 usb_network = "working" # SSH over USB networking to an installed Omarchy A (reported in Discord by oscar, 2026-12-02; GSM or Global not stated, recorded here)
 usb_host = "missing"

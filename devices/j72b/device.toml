@@ -60,3 +60,4 @@ audio_output = "untested"
 audio_input = "untested" # PDM controller, both built-in microphones
 camera = "missing"
 video_decode_hevc = "untested"
+# Thermal: die temperature sensors and CPU throttling from 80 C (critical 105 C) for every A10 since linux#263; not tried on this board yet (tested on the J171)
