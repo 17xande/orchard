@@ -29,8 +29,8 @@ Every device Orchard installs on. ✅ works · ❌ doesn't work yet · – no su
 | [iPhone 5s (Global)](devices/n53.md) | A7 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | – |
 | [iPad mini 4 (Cellular)](devices/j97.md) | A8 | ✅ | 🤔 | ✅ | ✅ | ❌ | ❌ | ✅ | 🤔 | ❌ | [kiteeiichi074](https://github.com/kiteeiichi074) |
 | [iPad mini 4 (Wi-Fi)](devices/j96.md) | A8 | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ✅ | ✅ | ❌ | [tcballard](https://github.com/tcballard) |
-| [iPhone 6](devices/n61.md) | A8 | 🤔 | 🤔 | ✅ | ✅ | 🤔 | ❌ | ✅ | 🤔 | ❌ | [amethyst-oak](https://github.com/amethyst-oak), [jeroentrappers](https://github.com/jeroentrappers), [tcballard](https://github.com/tcballard) |
-| [iPhone 6 Plus](devices/n56.md) | A8 | ✅ | 🤔 | ✅ | ✅ | 🤔 | ❌ | ✅ | 🤔 | ❌ | [treynaer](https://github.com/treynaer) |
+| [iPhone 6](devices/n61.md) | A8 | 🤔 | 🤔 | ✅ | ✅ | 🤔 | 🤔 | ✅ | 🤔 | ❌ | [amethyst-oak](https://github.com/amethyst-oak), [jeroentrappers](https://github.com/jeroentrappers), [tcballard](https://github.com/tcballard) |
+| [iPhone 6 Plus](devices/n56.md) | A8 | ✅ | 🤔 | ✅ | ✅ | 🤔 | ✅ | ✅ | 🤔 | ❌ | [treynaer](https://github.com/treynaer) |
 | [iPod touch 6](devices/n102.md) | A8 | ✅ | ✅ | ✅ | ✅ | 🤔 | ❌ | ✅ | ✅ | ❌ | [brkosebay](https://github.com/brkosebay) |
 | [iPad Air 2 (Cellular)](devices/j82.md) | A8X | 🤔 | ❌ | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | – |
 | [iPad Air 2 (Wi-Fi)](devices/j81.md) | A8X | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [ricktav](https://github.com/ricktav), [mattonik](https://github.com/mattonik) |
@@ -64,14 +64,14 @@ Every device Orchard installs on. ✅ works · ❌ doesn't work yet · – no su
 | [iPhone X (GSM)](devices/d221.md) | A11 | ✅ | ❌ | ✅ | ✅ | 🤔 | ❌ | ❌ | ✅ | ✅ | [edulmartins](https://github.com/edulmartins) |
 | [iPhone X (Global)](devices/d22.md) | A11 | 🤔 | ❌ | 🤔 | 🤔 | 🤔 | ❌ | ❌ | 🤔 | ✅ | – |
 | [iPad 8 (Cellular)](devices/j172a.md) | A12 | 🤔 | ❌ | 🤔 | 🤔 | 🤔 | 🤔 | ❌ | 🤔 | 🤔 | – |
-| [iPad 8 (Wi-Fi)](devices/j171a.md) | A12 | ✅ | ❌ | ✅ | 🤔 | 🤔 | 🤔 | ❌ | 🤔 | 🤔 | [BjoernSchilberg](https://github.com/BjoernSchilberg) |
+| [iPad 8 (Wi-Fi)](devices/j171a.md) | A12 | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | [BjoernSchilberg](https://github.com/BjoernSchilberg) |
 | [iPad Air 3 (Cellular)](devices/j218.md) | A12 | 🤔 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🤔 | ❌ | – |
 | [iPad Air 3 (Wi-Fi)](devices/j217.md) | A12 | 🤔 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🤔 | ❌ | – |
 | [iPad mini 5 (Cellular)](devices/j211.md) | A12 | 🤔 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🤔 | ❌ | – |
 | [iPad mini 5 (Wi-Fi)](devices/j210.md) | A12 | 🤔 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🤔 | ❌ | – |
 | [iPhone XR](devices/n841.md) | A12 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [henrikklee](https://github.com/henrikklee) |
 | [iPhone XS](devices/d321.md) | A12 | 🤔 | ❌ | 🤔 | 🤔 | 🤔 | ❌ | ❌ | 🤔 | ❌ | – |
-| [iPhone XS Max](devices/d331p.md) | A12 | 🤔 | ❌ | 🤔 | 🤔 | 🤔 | ❌ | ❌ | 🤔 | ❌ | – |
+| [iPhone XS Max](devices/d331p.md) | A12 | ✅ | ❌ | ✅ | ✅ | 🤔 | ❌ | ✅ | ❌ | ❌ | [17xande](https://github.com/17xande) |
 | [iPhone XS Max (China)](devices/d331.md) | A12 | 🤔 | ❌ | 🤔 | 🤔 | 🤔 | ❌ | ❌ | 🤔 | ❌ | – |
 | [iPad (Cellular, 9th generation)](devices/j182.md) | A13 | 🤔 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🤔 | ❌ | – |
 | [iPad (Wi-Fi, 9th generation)](devices/j181.md) | A13 | 🤔 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🤔 | ❌ | – |
