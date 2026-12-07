@@ -18,7 +18,8 @@ is missing or empty.
   activation tool that is not part of Orchard yet, an iPhone 6s registered
   on LTE, sent SMS and carried mobile data at about 33 Mbit/s. The kernel
   appends the uplink trailer Apple's modem firmware needs when the rmnet
-  link asks for it (jeroentrappers).
+  link asks for it (jeroentrappers). Building the iPhone 6s and 6s Plus
+  firmware needs orchard 0.3.23 or later.
 - iPhone SE: the loudspeaker, the built-in microphones, the earpiece, the
   headset codec and both cameras with the torch work (Yojx21).
 - iPhone 6 and 6 Plus: the ambient light sensor and the vibration motor
@@ -76,7 +77,8 @@ is missing or empty.
   instead of staying off until a reboot.
 - iPhone XS Max: Omarchy A installs and starts from a usbliter8 board, with
   the display, touch, the buttons, internal storage, battery, charging and
-  SSH over USB. Sleep doesn't work yet.
+  SSH over USB. It sleeps and wakes: three sleep/wake cycles came back with
+  the screen lit in under 0.1 s, touch, Bluetooth and Wi-Fi (17xande).
 - iPhone XS, XS Max and XS Max (China): the Wi-Fi and Bluetooth chip
   powers on, so Wi-Fi finds networks and the Bluetooth controller comes
   up, and the brightness slider and screen dimming work (17xande).
@@ -88,22 +90,18 @@ is missing or empty.
   cable is plugged in again (grierj).
 - iPhone 5: USB networking (SSH, file copies, downloads over the cable) is
   faster and no longer stalls at the end of a transfer (brkosebay).
-- iPhone 5: the built-in loudspeaker plays sound (brkosebay).
-- iPhone 5: the screen brightness can be changed, the touch screen, the
-  Home, Hold and Volume buttons and the ringer switch work, the battery
-  shows its charge, voltage and temperature, the phone charges from USB,
-  and the accelerometer and gyroscope report motion. Wi-Fi and Bluetooth
-  come up. Omarchy A's iPhone 5 brightness curve now has a backlight to
-  drive (brkosebay).
-- iPhone 5: Linux reads the built-in flash, read-only, and can mount the
-  iOS System partition (brkosebay).
-- iPhone 5: the CPU speed follows the load (brkosebay).
-- iPhone 5: the front and rear cameras capture video (brkosebay).
+- iPhone 5: the new kernel brings Berkay's iPhone 5 drivers, each seen
+  working on his development build and not yet run on a device in this
+  form: the built-in loudspeaker, screen brightness, the touch screen, the
+  Home, Hold and Volume buttons and the ringer switch, the battery's
+  charge, voltage and temperature, charging from USB, the accelerometer
+  and gyroscope, Wi-Fi and Bluetooth, reading the built-in flash
+  (read-only, with the iOS System partition mountable), CPU speed that
+  follows the load, and the front and rear cameras. Omarchy A's iPhone 5
+  brightness curve now has a backlight to drive (brkosebay).
 - iPhone 5 and iPad mini (1st generation): a touch controller that stalls is
   restarted a second later, and a finger left stuck down is lifted
   (brkosebay).
-- iPhone 5 (GSM): Orchard builds for it too, with the same kernel and
-  device tree as the iPhone 5 (Global).
 - iPhone 6s Plus: the built-in microphones record in the desktop, with a
   +26 dB boost in their UCM profile (the codec has no microphone gain). The
   iPhone 6s shares the profile (ricktav).
@@ -273,8 +271,11 @@ is missing or empty.
   is held 200 mA lower until it is unplugged, instead of falling to 80 mA
   and climbing back every ten seconds or so, which charges faster.
 - iPad Pro 9.7-inch (J127, J128): all four speakers play, the headphone
-  jack works with plug detection, and video decodes in hardware (H.264
-  and HEVC) (danlovaj).
+  jack works with plug detection, and the hardware video decoder is
+  described for H.264 and HEVC; decoding is not yet checked (danlovaj).
+- iPad Pro 12.9-inch (1st generation): the hardware video decoder gets
+  its firmware from the tablet's own IPSW, as on the 9.7-inch; decoding is
+  not yet checked.
 - iPad Pro 2 (J120, J121, J207, J208): sleep no longer hangs with
   Bluetooth turned off (grierj).
 - iPad Pro 2 and every other device whose sensors run on the AOP
