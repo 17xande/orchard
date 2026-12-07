@@ -299,6 +299,15 @@ is missing or empty.
   mask, so a desktop can keep content beside it and out of it when the
   phone is turned.
 
+### Simulator
+
+- The simulator starts the GPU desktop again, with its animations (on
+  software OpenGL), and stays on the newest Omarchy A nightly: starting it
+  updates it the way a tablet updates, usually in under a minute, instead of
+  rebuilding the disk from a 700 MB download. It no longer crashes on the
+  iPhone frame, shows no placeholder text before the desktop, and no longer
+  freezes (and drops its network) after a while.
+
 ## [0.3.24] - 2026-12-05
 
 ### Install & launch
