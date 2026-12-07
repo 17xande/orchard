@@ -13,6 +13,46 @@ is missing or empty.
 
 ### Devices
 
+- iPad 8 and every other device whose Bluetooth firmware depends on the
+  Wi-Fi module's maker: Bluetooth loads its proper firmware at boot without
+  a manual rebind, and the iPad Pro 2 models no longer lose Bluetooth when
+  the Wi-Fi driver starts late. Devices with one firmware for every module,
+  such as the iPad 6, iPad 5 and Apple TV 4K, skip the extra Bluetooth
+  restart (BjoernSchilberg).
+- iPhone XS Max: the desktop draws on the GPU (17xande).
+- iPhone XS, XS Max and XS Max (China): Bluetooth stays on over sleep, and
+  the screen lights in under 0.1 s after a wake instead of 2 s (17xande).
+- iPhone XS Max: the touchscreen answers about 1.4 s after a wake instead
+  of 2.7 s. The iPhone X, XR, XS, 11 and 12 touchscreens get the same
+  start-up sequence (17xande).
+- iPad Air: the panel switches off in sleep, so the tablet draws about
+  190 mA asleep instead of about 340 mA (ricktav).
+- iPhone 6s and every other device whose sensors run on the AOP (A9, A10
+  and A12): an open rotation sensor no longer wakes the device about 30
+  times a second in sleep (FarzadHayat).
+- Every 64-bit device (A7 and later): idle I2C controllers power down
+  between transfers, which saves power at idle (FarzadHayat).
+- iPad 6: units whose USB serial name comes out at exactly 64 bytes launch
+  again instead of failing with "no serial port for the device" (pawelwos).
+- Every A7 to A12 device and the 32-bit devices: large RAM-boot uploads,
+  such as a big initramfs, finish instead of stalling, reads from m1n1 of
+  any size return the right data, and replies of certain sizes no longer
+  hang the host (Etienne-T).
+- iPhone XS Max: Omarchy A installs and starts from a usbliter8 board, with
+  the display, touch, the buttons, internal storage, battery, charging and
+  SSH over USB. Sleep doesn't work yet.
+- iPhone XS, XS Max and XS Max (China): the Wi-Fi and Bluetooth chip
+  powers on, so Wi-Fi finds networks and the Bluetooth controller comes
+  up, and the brightness slider and screen dimming work (17xande).
+- iPhone 6 Plus: the loudspeaker and the microphone work. The iPhone 6
+  gets the same audio, with its own speaker calibration (Plus2z).
+- iPad Pro 9.7-inch, 10.5-inch and 12.9-inch (1st and 2nd generation):
+  the charge rate is kept across sleep, plugging or unplugging the cable
+  wakes the tablet, and charging no longer stays off after a wake until the
+  cable is plugged in again (grierj).
+- iPhone 5: USB networking (SSH, file copies, downloads over the cable) is
+  faster and no longer stalls at the end of a transfer (brkosebay).
+- iPhone 5: the built-in loudspeaker plays sound (brkosebay).
 - iPhone 6s Plus: the built-in microphones record in the desktop, with a
   +26 dB boost in their UCM profile (the codec has no microphone gain). The
   iPhone 6s shares the profile (ricktav).
@@ -20,6 +60,25 @@ is missing or empty.
   longer resets the tablet, and the touchscreen comes up and keeps working
   while swiping and drawing. The A12 touch bus fix also covers the other
   A12 and A12X devices (BjoernSchilberg).
+- iPad 8 (Wi-Fi): Wi-Fi, sleep, screen off, screen rotation, the
+  gyroscope and the speakers work. NetworkManager joins WPA2 networks and
+  reconnects a few seconds after waking, and the screen follows the
+  tablet's orientation. A Bluetooth keyboard pairs and types
+  (BjoernSchilberg).
+- iPad 8: the speakers play after every wake instead of staying silent
+  until the sound modules are reloaded (BjoernSchilberg).
+- iPad Air 2: writing to storage right after a wake finishes at once
+  instead of stalling for more than a minute (thtro).
+- iPad Air 2: idle GPU memory can be given back when the system runs low,
+  as on the A7 and A8 iPads (thtro).
+- iPad Air: the rear and front cameras work (ricktav).
+- iPad Air 2: the rear and front cameras and both built-in microphones
+  work (ricktav).
+- iPad mini 4: the two light sensors work, as input for automatic
+  brightness (markus-barta).
+- Every 32-bit device (iPhone 5 and the other A5 and A6 boards): the
+  kernel reads the live Apple device tree m1n1 hands over, which the
+  installer needs to identify the device (brkosebay).
 - Every device with Broadcom Wi-Fi: the radio goes back to sleep 200 ms
   after traffic instead of staying awake for 2 s, which saves about 590 mW
   at idle on the iPad Pro 10.5-inch (grierj).
@@ -117,6 +176,17 @@ is missing or empty.
   seconds, and WebGL games with S3TC textures no longer keep a second copy
   of every texture in memory (an estimated 90 to 170 MB in Need for Speed
   Most Wanted). Comes with the next Mesa update (brkosebay).
+- Every device on the GPU desktop (A7 to A10X): GTK 4 windows, such as
+  GNOME Web's, use less GPU memory. A window that was resized no longer
+  keeps its old buffers, and a window keeps 2 screen buffers instead of 4,
+  at the same frame rate. On an iPad mini 2 with GNOME Web this left about
+  80 MB more memory free. Comes with the next Mesa update (cDurham).
+- iPad 6 and 7 (A10) and iPad Pro 2 (A10X), on the GPU desktop: Chromium
+  draws WebGL, WebGPU and its pages on the GPU, and graphics are much
+  faster. On an iPad 6 the WebGL Aquarium runs at 31 instead of 17 frames
+  per second with 5,000 fish, and WebGPU samples at 60. Compiled shaders
+  are kept on disk, so pages load faster the second time. Comes with the
+  next Mesa update (ecooxai).
 - Every device using OpenGL on Wayland: an app whose window buffer can't
   be allocated when memory runs short gets an error and recovers, instead
   of crashing at its next frame (upstream Mesa fix, brought in by

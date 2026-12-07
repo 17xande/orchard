@@ -14,7 +14,7 @@ chip = 0x8960
 board = 0x0a
 
 [boot]
-methods = ["checkm8-pongo"] # checkra1n's device list (checkra.in); Orchard RAM boots through checkra1n/Pongo on a J85 (2026-11-22)
+methods = ["checkm8-pongo"] # checkra1n's device list (checkra.in); Orchard RAM boots through checkra1n/Pongo on a J85 (2026-11-22); an 89 MB initramfs uploads to m1n1 in about 5 s since m1n1 flushes its USB FIFOs on reset (m1n1#28, Etienne-T, 2026-12-06)
 entries = ["checkra1n"]
 
 [kernel]
