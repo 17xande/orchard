@@ -56,6 +56,9 @@ is missing or empty.
 - iPhone 5: USB networking (SSH, file copies, downloads over the cable) is
   faster and no longer stalls at the end of a transfer (brkosebay).
 - iPhone 5: the built-in loudspeaker plays sound (brkosebay).
+- iPhone 6s Plus: the built-in microphones record in the desktop, with a
+  +26 dB boost in their UCM profile (the codec has no microphone gain). The
+  iPhone 6s shares the profile (ricktav).
 - iPad 8 (Wi-Fi): the desktop runs. The first frame a desktop draws no
   longer resets the tablet, and the touchscreen comes up and keeps working
   while swiping and drawing. The A12 touch bus fix also covers the other
