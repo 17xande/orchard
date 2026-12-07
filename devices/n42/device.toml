@@ -40,28 +40,30 @@ status = "supported"
 # States follow the kernel orchard builds (OrchardLinux/linux `armv7`): it has
 # the A6, the iPhone 5's device tree with both cores, the framebuffer, the USB
 # gadget and the watchdog (OrchardLinux/linux#88). "working" was seen on one
-# iPhone5,2 from RAM. What Berkay's open kernel PRs bring is "missing" here,
-# with the PR that brings it, until that PR is in armv7.
+# iPhone5,2 from RAM. Berkay's peripheral work landed reworked in linux#252 to
+# #257 (from his linux#59, #60, #62, #63, #65, #66, #67): he saw each feature
+# below marked "untested" work on his development build, and the landed form
+# has not run on a device yet.
 [features]
 display = "working" # iBoot's 640x1136 scanout with fbcon: simpledrm since linux#110 (simplefb before).
 screen_off = "missing"
-backlight = "missing" # LM3534 backlight: OrchardLinux/linux#59 (not in armv7 yet); worked on its kernel.
+backlight = "untested" # LM3534 over the DWI (linux#254, from linux#59); brightness written and read back on Berkay's development build.
 gpu_desktop = "missing" # The SGX543MP3 driver and its device tree are in armv7 (linux#209, from linux#61): the A6 microkernel from apple/sgx543-s5l8950x.fw, a render node, flips at the display pipe's vblank; Berkay's working branch drew Mesa test cases and weston-simple-egl at 60 fps on it (2026-11-29), not this rebased kernel. Needs the 32-bit SGX Mesa driver (OrchardLinux/mesa#32).
-touch = "missing" # Z2 digitizer: OrchardLinux/linux#59 and #65 (not in armv7 yet).
-buttons = "missing" # gpio-keys for Home, Hold, Volume and Ringer: OrchardLinux/linux#59 (not in armv7 yet).
-accelerometer = "missing"
-gyroscope = "missing" # AP3GDL gyroscope: OrchardLinux/linux#63 (not in armv7 yet).
+touch = "untested" # Z2 digitizer booted by the kernel (linux#254, from linux#59), stall recovery (linux#256, from linux#65); 7,708 events over two slots on Berkay's development build.
+buttons = "untested" # gpio-keys for Home, Hold, Volume and the ringer switch as KEY_MUTE (linux#254, from linux#59).
+accelerometer = "untested" # LIS3DSH on I2C1 (linux#254); read on Berkay's rebased development stack (2026-12-04).
+gyroscope = "untested" # AP3GDL (linux#252 and #254, from linux#63); three axes on Berkay's development build.
 light_sensor = "missing"
 touch_id = "none"
-storage_read = "missing" # N42 NAND reader: OrchardLinux/linux#60 (not in armv7 yet); read on its kernel.
+storage_read = "untested" # Read-only H2FMI and the N42 SFTL layout (linux#255, from linux#60); System mounted read-only on Berkay's development build.
 storage_write = "missing" # Fenced N42 NAND writer: OrchardLinux/linux#69 (not in armv7 yet).
-wifi = "missing" # BCM4334 on HSIC: OrchardLinux/linux#59 (not in armv7 yet); WPA2, DHCP and HTTP on its kernel.
-bluetooth_input = "missing" # BCM4334 Bluetooth: OrchardLinux/linux#59 (not in armv7 yet).
+wifi = "untested" # BCM4334 on HSIC (linux#254, from linux#59); WPA2 on 5 GHz, DHCP and HTTP on Berkay's development build.
+bluetooth_input = "untested" # BCM4334 Bluetooth on UART3 (linux#254, from linux#59); hci0 up with an LE scan on Berkay's development build.
 bluetooth_audio = "missing"
 cellular = "missing"
-battery = "missing" # bq27540 over HDQ: OrchardLinux/linux#59 (not in armv7 yet); read on its kernel.
-charging = "missing" # D1972 charger: OrchardLinux/linux#59 and #62 (not in armv7 yet); m1n1 passes its USB input-limit calibration (OrchardLinux/m1n1#22).
-charging_control = "missing" # The charger driver runs disarmed: it logs and writes nothing.
+battery = "untested" # bq27540 over HDQ with Apple's transaction (linux#254, from linux#59); 4229 mV and 25.9 C read on Berkay's development build.
+charging = "untested" # D1972 in the shared charger (linux#254, from linux#59 and #62): fixed 1000 mA input target with sag backoff; Berkay's separate D1972 policy charged at +0.44 to +0.52 A.
+charging_control = "missing" # No charge limits yet; the thermal charge limits and per-unit input calibration from linux#62 are open work (contrib/brkosebay-d1972-charger).
 suspend = "missing"
 resume = "missing"
 usb_serial = "working" # ttyGS0 shell, no clk_ignore_unused.
@@ -69,5 +71,5 @@ usb_network = "working"
 usb_host = "missing"
 audio_output = "untested" # CS35L19 loudspeaker on I2C0 via the A6 audio path (OrchardLinux/linux#216); heard on a development build (brkosebay, linux#154), the landed form not yet tested
 audio_input = "missing"
-camera = "missing" # Front and rear cameras: OrchardLinux/linux#66 (not in armv7 yet).
+camera = "untested" # H4 ISP, front and rear (linux#257, from linux#66); both captured YUYV on Berkay's development build.
 video_decode_hevc = "missing"

@@ -1,5 +1,4 @@
-# iPhone 5 (GSM) (N41): identity from public sources
-# (tools/catalog/generate). No Orchard bring-up yet; see docs/device-bring-up.md.
+# iPhone 5 (GSM) (N41): identity and kernel.
 schema = 1
 kind = "hardware.device"
 
@@ -7,6 +6,7 @@ kind = "hardware.device"
 profile = "n41"
 name = "iPhone 5 (GSM)"
 apple_products = ["iPhone5,1"]
+dt_compatible = ["apple,n41ap"]
 
 [match.dfu]
 chip = 0x8950
@@ -15,3 +15,50 @@ board = 0x00
 [boot]
 methods = ["ibss-m1n1"]
 entries = ["pico-checkm8", "kdfu"]
+
+[kernel]
+platform = "apple-armv7"  # kernel/series/apple-armv7, kernel/configs/apple-armv7
+dtb = "s5l8950x-n41"      # arch/arm/boot/dts/apple/<dtb>.dtb
+
+[firmware]
+recipe = "firmware.json" # Pins this board's public IPSW; its peripheral firmware is not measured yet (devices/n42/README.md, N41).
+
+[support]
+status = "supported"
+
+# States: working, untested, missing, none (features.toml).
+# States follow the kernel orchard builds (OrchardLinux/linux `armv7`):
+# s5l8950x-n41.dts includes the iPhone 5 wiring it shares with the N42
+# (s5l8950x-5.dtsi, linux#88 and linux#252 to #257). No N41 has booted it, so
+# nothing is "working". Wi-Fi, Bluetooth, touch, the cameras and the GPU need
+# firmware from the N41's own iOS 8.4.1 system volume, which has no recipe
+# here yet (devices/n42/README.md, N41), so they are "missing".
+[features]
+display = "untested" # simpledrm on iBoot's 640x1136 scanout, fbcon (as the N42).
+screen_off = "missing"
+backlight = "untested" # LM3534 over the DWI (linux#254).
+gpu_desktop = "missing" # SGX543MP3 in s5l8950x.dtsi; no firmware recipe, no 32-bit SGX Mesa driver (OrchardLinux/mesa#32).
+touch = "missing" # Z2 digitizer in the shared wiring (linux#254, #256); needs N41's touch firmware packet, not fetched yet.
+buttons = "untested" # gpio-keys for Home, Hold, Volume and the ringer switch (linux#254).
+accelerometer = "untested" # LIS3DSH on I2C1 (linux#254).
+gyroscope = "untested" # AP3GDL (linux#252, #254).
+light_sensor = "missing"
+touch_id = "none"
+storage_read = "untested" # Read-only H2FMI and the iPhone 5 16 GB SFTL layout (linux#255).
+storage_write = "missing"
+wifi = "missing" # BCM4334 on HSIC (linux#254); needs N41's Wi-Fi firmware and NVRAM, not fetched yet.
+bluetooth_input = "missing" # BCM4334 on UART3 (linux#254); needs N41's patchram, not fetched yet.
+bluetooth_audio = "missing"
+cellular = "missing"
+battery = "untested" # bq27540 over HDQ (linux#254).
+charging = "untested" # D1972 in the shared charger (linux#254).
+charging_control = "missing"
+suspend = "missing"
+resume = "missing"
+usb_serial = "untested" # dwc2 gadget, ttyGS0 console.
+usb_network = "untested" # CDC Ethernet on the same gadget.
+usb_host = "missing"
+audio_output = "untested" # CS35L19 loudspeaker on I2C0 via the A6 audio path (linux#216).
+audio_input = "missing"
+camera = "missing" # H4 ISP, front and rear (linux#257); needs the ISP firmware and set-files, not fetched yet.
+video_decode_hevc = "missing"

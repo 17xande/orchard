@@ -1,0 +1,20 @@
+{
+  "schema": 2,
+  "device": "iPhone5,1",
+  "ipsw": {
+    "version": "10.3.4",
+    "build": "14G61",
+    "url": "https://updates.cdn-apple.com/2019/ios/091-25277-20190722-0C1B94DE-992C-11E9-A2EE-E2C9A77C2E40/iPhone_4.0_32bit_10.3.4_14G61_Restore.ipsw",
+    "bytes": 2000796302,
+    "sha256": "31b4e67cdeae511bd27ff8a2a285753f7ac9608b8d848e1dec68efc980108695"
+  },
+  "inputs": {
+    "DeviceTree": {
+      "ipsw": {
+        "zip": "Firmware/all_flash/DeviceTree.n41ap.img3"
+      },
+      "sha256": "1e4ca51bc73f4434c92cf0d77e7d0f2ec3e6eb208643f0365fc176b1872e1e53"
+    }
+  },
+  "outputs": []
+}

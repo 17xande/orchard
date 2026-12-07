@@ -31,7 +31,7 @@ image.
 | Wi-Fi | WPA2 on 5 GHz, DHCP, DNS and HTTP | BCM4334 on HSIC port 4. |
 | Bluetooth | the patchram loads, `hci0` answers | Not brought up or scanned yet. |
 | Battery | percentage, voltage, current, temperature, capacity and cycles | bq27540 over HDQ on UART5. |
-| Charger | VBUS online and the input limit read | The driver runs disarmed and writes nothing. |
+| Charger | +0.44 to +0.52 A into the battery with Berkay's separate D1972 policy | Landed instead as a D1972 entry of the shared charger (linux#254): a fixed 1000 mA input target with sag backoff, not yet run on a device. |
 | Touch | the kernel boots the digitizer; one-finger frames with moving coordinates | `/dev/input/event0` and multi-touch not checked yet. |
 | Buttons | gpio-keys probes | Presses not checked. |
 
@@ -72,4 +72,33 @@ does not drive. `s5l8950x-n41.dts` uses the same include, but no N41 has run
 it. Its GPU is in that include too; it has no GPU firmware recipe yet, because
 orchard's firmware tool reads only IM4P kernelcaches from an IPSW, not the
 32-bit IMG3 ones, so the hash of N41's `sgx543-s5l8950x.fw` could not be
-measured from its own IPSW.
+measured from its own IPSW. Orchard builds its kernel and device tree like the
+N42's, but N41 has no peripheral firmware recipe: its Wi-Fi, Bluetooth, touch
+and camera firmware live on the 8.4.1 system volume, a compressed disk image
+`orchard fw ls` cannot read at random from the IPSW, so their hashes have not
+been measured. Until then those features stay "missing" in its `device.toml`.
+
+## Unmerged code
+
+- `contrib/brkosebay-d1972-charger` (OrchardLinux/linux tag, Berkay's
+  linux#62): the D1972 charging policy as iOS runs it, with the per-unit
+  USB input-limit calibration (`apple,usb-input-limit-calibration`, passed
+  by m1n1) and the thermal charge limits (`apple,charge-limits = <900 570
+  420 270>`).
+- OrchardLinux/linux#69 (draft): the fenced N42 NAND writer and the
+  installation to NAND; tracked with the iPad 3's writer in
+  OrchardLinux/orchard#610.
+
+## Open work
+
+- The charger's input-limit calibration and charge limits as shared
+  features of the charger for every Dialog PMU, not D1972-only code.
+- Charging by detected source (Apple charger, BC1.2): needs the D1972's
+  data-monitor ADC channel described.
+- Bindings for `apple,pmu-d1972`, `apple,lm3534-backlight`, the DWI and
+  the HDQ block, with the A5 platform's.
+- Run the landed kernel on an N42 and move each "untested" feature in
+  `device.toml` to what it shows. The USB network speed-up (linux#248)
+  needs a measurement there too.
+- The iPhone 5c (N48, N49) is S5L8950X as well: the chip's blocks are in
+  `s5l8950x.dtsi`, but its wiring needs its own ADT.
