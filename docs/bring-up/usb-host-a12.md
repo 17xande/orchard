@@ -25,7 +25,7 @@ differ).
 
 - `devices/d331p/device.toml` has `usb_host = "missing"`. USB serial and USB
   network work in device mode (Source).
-- Of all boards, only the iPad 5 (j71t, A9X) has `usb_host = "working"`. The
+- Of all boards, only the iPad 5 (j71t, A9) has `usb_host = "working"`. The
   other iPad 5/6/7 boards share the hardware and are `untested`. Every iPhone
   is `missing`; the iPhone 7 notes say it needs the Tristar VBUS path on the
   D2333 PMU (Source).
